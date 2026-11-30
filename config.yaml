@@ -23,6 +23,12 @@ subjects:
     require: "has_simon == 1"
     allowed_trial_status: ["ok", "partial"]     # drop "exclude"
     min_trials_per_condition: 40                # after trial filtering; else drop from condition analyses
+  oddball:                                      # Phase 4a, Dec 1 (agreed: Chuong, pending team confirmation): as for Simon
+    require: "has_oddball == 1"
+    allowed_trial_status: ["ok", "partial"]     # drop "exclude" (1 subject); trial status describes the trial labels, so "exclude" matters only for condition-level analyses; applied to all Oddball analyses as for Simon
+  intervaltiming:                               # Phase 4a, Dec 1 (agreed: Chuong, pending team confirmation): as for Simon
+    require: "has_timing == 1"
+    allowed_trial_status: ["ok", "partial"]     # column trials_timing; "exclude" matters only for condition-level analyses (no Timing subject has it)
   rest_vs_simon: "subjects passing BOTH the rest and simon rules"
   clinical:
     missing_moca: "drop from MoCA analyses only"
@@ -181,6 +187,62 @@ phase2:
     sensitivity: "blink-cleaned Rest (phase2.blink_cleaning: BAD_blink windows excluded from back-fitting and from these measures) for Rest recordings with nICremoved == 0; Simon unchanged"
     test: "paired Wilcoxon signed-rank; rank-biserial r, Cohen's d_z, mean with 95% bootstrap CI (2000 resamples, random_seed)"
     fdr_family: "one Benjamini-Hochberg family 'P2.2 part 2' of 7 tests: mean |r| A-E (5) + E-runner-up-C share (1) + C-runner-up-E share (1)"
+
+# -------------------------------------------------------------
+# 6c. Phase 3: prediction (Dec 1, agreed: Chuong, pending team
+#     confirmation; set BEFORE any model was fitted)
+# -------------------------------------------------------------
+phase3:
+  target: "MoCA < 26 (impaired = 1) vs MoCA >= 26 (= 0); binary because the smaller class has >= 40 subjects (57 / 78)"
+  sample: "subjects with Rest and Simon coverage (microstates_task.csv), conflict.csv, behavior.csv and sex F or M: N = 135 (88 PD, 47 control; sub-P001 has no Rest features, sub-P069 sex 'F|M'). K4 sensitivity: the 134 of them with K4 features"
+  coding: "group PD = 1, control = 0; sex male = 1, female = 0; age in years"
+  models:                                 # nested; columns as in the feature files
+    M0: ["age", "sex", "group"]
+    M1: ["M0", "simon_err_inc", "simon_effect_rt"]                      # behavior.csv
+    M2: ["M1", "rest_cov_E", "rest_cov_B"]                              # microstates_task.csv
+    M3: ["M2", "simon_cov_E - rest_cov_E", "simon_conflict_n2_C", "simon_conflict_theta_E"]   # microstates_task.csv, conflict.csv
+  k4_sensitivity: "same models with K4-with-Central features: Central for E (rest_cov_Central, simon_cov_Central - rest_cov_Central, theta delta Central), K4 B for B, K4 C for C (N2 delta C); K4 condition features computed for P3.1 as conflict.csv (Simon cue epochs, simon_conditions rules) with templates_K4.fif; reported side by side, no tests"
+  classifier: "L2-regularized logistic regression (scikit-learn LogisticRegression, penalty l2, solver lbfgs)"
+  cv:
+    scheme: "repeated stratified 5-fold, 20 repeats, random_seed; stratified by the target; the SAME splits for every model"
+    folds_file: "results/features/phase3_folds.csv: subject_id, repeat (1-20), fold (1-5); written before any model is fitted and reused by Phase 4b"
+    inside_training_folds: "standardization (mean 0, SD 1) and the choice of C by inner stratified 3-fold CV"
+    c_grid: "10^-3 to 10^3, 13 values evenly spaced in log10 (proposed Dec 1, to confirm)"
+    inner_scoring: "ROC AUC (proposed Dec 1, to confirm)"
+  metrics: "AUC and Brier score of each subject's out-of-fold predicted probability averaged over the 20 repeats"
+  primary: "delta AUC = AUC(M3) - AUC(M2) on the repeat-averaged probabilities; 95% CI from 2000 bootstrap resamples of subjects (random_seed); NO other tests"
+  descriptive: "AUC and Brier of M0-M3; within PD (88; 46 impaired / 42 not) the same models without group, descriptive only; K4 side by side"
+  optional: "calibration plot; risk-coverage curve (selective prediction), only if time"
+
+# -------------------------------------------------------------
+# 6d. Phase 4: generalization and deep learning (Dec 1, agreed:
+#     Chuong, pending team confirmation; set BEFORE any result)
+# -------------------------------------------------------------
+phase4:
+  generalization:                         # 4a
+    tasks: ["Oddball", "IntervalTiming"]
+    subjects: "subjects.oddball / subjects.intervaltiming rules (as Simon), then recording QC as Simon (microstates.recording_qc, per task)"
+    templates: "K = 5 group templates applied without refitting (primary); K4-with-Central side by side (no tests)"
+    processing: "continuous recordings, as Rest / Simon: preprocessing.bandpass_hz, resample_hz, microstates.backfit, microstates.metrics"
+    tests_per_task:
+      within_subject: "Task - Rest coverage change for A-E (subjects passing both the task and Rest rules); sign-flip test of the mean change (10000 sign flips, random_seed; proposed Dec 1, to confirm)"
+      group: "PD - control in task coverage for A-E: OLS coverage ~ group + age + sex, HC3 standard errors (sex-complete sample)"
+      fdr_family: "Benjamini-Hochberg over these 10 tests, one family per task"
+      note: "use the same model code as the A1-A6 overall_analysis once integrated"
+    condition_level: "only if time: Oddball standard vs oddball (pre-cue locked), Timing short vs long (GO-locked)"
+  deep_learning:                          # 4b
+    model: "EEGNet-8,2 (Lawhern et al. 2018 defaults: F1 = 8, D = 2, F2 = 16, temporal kernel 64 samples = half the sampling rate, dropout 0.25 (their cross-subject setting), max-norm constraints as in the paper); plain PyTorch, no braindecode"
+    input: "Simon cue-locked epochs, correct trials as simon_conditions.keep_trials, -0.2 to 0.8 s, 64 channels (by name), resampled to 128 Hz"
+    targets:
+      primary: "MoCA < 26 (as phase3.target)"
+      secondary: "PD vs control"
+    subject_prediction: "mean of the subject's trial probabilities"
+    cv: "EXACTLY the Phase 3 subjects and folds, repeat 1 of phase3_folds.csv, matched by subject_id; one 5-fold run"
+    seed: "random_seed for torch, numpy and data order"
+    device: "MPS (Apple GPU), CPU fallback"
+    report: "AUC and Brier next to logistic M0-M3 on the same folds (repeat 1)"
+    training: "to fix in this config before the run (optimizer, learning rate, batch size, epochs / early stopping on subjects held out from the training folds)"
+    packages: "requirements-dl.txt (separate from requirements.txt); not installed yet"
 
 # -------------------------------------------------------------
 # 7. Outputs and naming

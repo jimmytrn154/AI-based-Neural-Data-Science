@@ -374,11 +374,11 @@ The error-cost links disappear and the RT-cost links weaken to borderline. Not a
 **Dependencies:**
 - P2.5 depends on P2.1–P2.3.
 - Novelty claims (P2.6) only for findings that survive P2.4.
-- Phase 3 starts after P2.2 and P2.4.
+- Phase 3 starts Dec 2 (P2.2 done; P2.4 verified except the interaction permutation).
 
-**Postponed (kept listed):** RT-sorted analysis of E; conflict adaptation; PCA trajectories (recovery pilot, C5); Phase 4 extensions.
+**Postponed (kept listed):** RT-sorted analysis of E; conflict adaptation; PCA trajectories (recovery pilot, C5). Phase 4 core (Oddball / Timing generalization, EEGNet) is no longer postponed: required since Dec 1.
 
-**Timeline:** (as of Nov 15) final presentation Monday Dec 7, 2026 (date filled Dec 1). The schedule from Dec 1 is in the Phase 3–4 plan below.
+**Timeline:** final presentation Monday Dec 7, 2026; the schedule from Dec 1 is in the Phase 3–4 plan below.
 
 ### Earlier Phase 2 placeholder items (Oct 26), for the record
 
@@ -388,7 +388,7 @@ The error-cost links disappear and the RT-cost links weaken to borderline. Not a
 - [ ] Fix the final feature set
 - [x] Go/no-go decision on the recovery analysis (Oct 23; reporting is P2.9)
 
-## Phase 3–4 plan (proposed Dec 1; owners pending confirmation)
+## Phase 3–4 plan (agreed Dec 1: Chuong, pending team confirmation; rules in `config.yaml` → `phase3`, `phase4`, `subjects.oddball`, `subjects.intervaltiming`)
 
 **Professor's feedback on the Phase 2 report (received by Dec 1):**
 - (a) We rely too much on statistical tests: **one FDR-corrected analysis per question** is enough, with robustness checks as backup.
@@ -416,44 +416,48 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 
 - **Target: MoCA < 26 (impaired) vs ≥ 26.** Rule: use the binary target if the smaller class has at least 40 subjects, otherwise continuous MoCA. Counts: 57 impaired / 78 not (135) → binary.
 - **Sample:** the 135 above (K4 sensitivity: 134).
-- **Nested models, features fixed in advance** (to be written in `config.yaml` before any model is fitted):
+- **Nested models, features fixed in advance** (`config.yaml` → `phase3.models`, written Dec 1 before any model was fitted):
 
 | Model | Features | Count |
 |---|---|---|
-| M0 | Age, sex | 2 |
-| M1 | M0 + Simon incongruent error rate, Simon RT effect | 4 |
-| M2 | M1 + Rest E coverage, Rest B coverage | 6 |
-| M3 | M2 + Simon − Rest E coverage change, N2 Δ(C), theta Δ(E) | 9 |
+| M0 | Age, sex, group (PD / control) | 3 |
+| M1 | M0 + Simon incongruent error rate, Simon RT effect | 5 |
+| M2 | M1 + Rest E coverage, Rest B coverage | 7 |
+| M3 | M2 + Simon − Rest E coverage change, N2 Δ(C), theta Δ(E) | 10 |
 
-- **Method:** L2-regularized logistic regression; repeated stratified 5-fold cross-validation (20 repeats, seed 42), the same splits for every model; scaling and choice of the regularization strength (inner 3-fold) inside the training folds only; AUC and Brier score on out-of-fold predictions.
-- **Primary result: ΔAUC of M3 vs. M2** with a bootstrap 95% CI (2,000 resamples of subjects, seed 42). **No other tests.** AUC and Brier of M0–M3 are reported descriptively.
+- **Method:** L2-regularized logistic regression; repeated stratified 5-fold cross-validation (20 repeats, seed 42), the **same splits for every model, saved to `results/features/phase3_folds.csv`** (subject_id → fold per repeat) before any model is fitted; scaling and the choice of C (inner 3-fold) inside the training folds only.
+- **Primary result: ΔAUC of M3 vs. M2**, where each subject's out-of-fold probability is averaged over the 20 repeats; 95% CI from 2,000 bootstrap resamples of subjects (seed 42). **No other tests.** AUC and Brier of M0–M3 are reported descriptively.
+- **Secondary, descriptive only:** the same models within PD (88; 46 impaired / 42 not), without group.
 - **Sensitivity (no extra tests):** the same models with K4-with-Central features (Central for E, K4 C for C), side by side.
 - **Optional, only if time:** calibration plot; selective prediction (risk–coverage curve).
-- **Caution:** impairment is much more common in PD (46 / 88) than in controls (11 / 47), so a model can partly detect PD. The planned models do not include group; whether to add it to M0 (or to report a within-PD analysis) is an **open decision**.
+- **PD confound handled (Dec 1):** impairment is much more common in PD (46 / 88) than in controls (11 / 47), so **group is in M0** and every EEG model must add information beyond it; the within-PD models are the descriptive check.
+- **Owners:** code (P3.1 feature table, P3.2 models) Chuong; design review, interpretation, slides and the optional calibration plot Minseo.
 
 ### Phase 4a: generalization to Oddball and Interval Timing (core)
 
 - Apply the **K5 templates without refitting** (and K4-with-Central as sensitivity) to the continuous Oddball and Timing recordings: same preprocessing (2–20 Hz, 250 Hz), smoothing, recording QC (template GEV robust z < −3) and metrics as Rest / Simon. Outputs `results/features/microstates_oddball.csv`, `microstates_timing.csv`.
 - Questions: do the two main group findings (PD lower E, higher B) and the task shift (E up from Rest) appear in each task?
-- Statistics: **A1/A2-style model only, one FDR family per task** (exact tests to copy from the A1–A6 code once integrated).
+- Statistics (`phase4.generalization.tests_per_task`), **one family of 10 tests per task**: Task − Rest coverage change for A–E (sign-flip) and PD − control task coverage for A–E (OLS with age and sex, HC3), Benjamini–Hochberg over the 10; same model code as A1–A6 once integrated.
 - Condition level only if time: Oddball standard vs. oddball (pre-cue locked), Timing short vs. long (GO-locked).
-- Needs first: Oddball / Timing subject rules in `config.yaml` (proposed: `has_<task> == 1`, `trials_<task>` in ok / partial, nInterp ≤ 6, recording QC as Simon) and the `trials_timing` column fix.
+- Subject rules in `config.yaml` (Dec 1): `has_<task> == 1`, `trials_<task>` in ok / partial, nInterp ≤ 6, recording QC as Simon ("exclude" trial status matters only for condition-level analyses; it removes one Oddball subject). `trials_timing` column fixed in `src/preprocess.py` (Dec 1): Oddball 145, Timing 139 before recording QC.
 - Effort: continuous back-fit and metrics about half a day of coding and checking (minutes of compute); condition level about one more day.
 
 ### Phase 4b: deep learning (core)
 
 - **Model:** EEGNet (Lawhern et al., 2018), **strictly subject-level cross-validation** (no person in both training and test).
-- **Proposed input: Simon cue-locked epochs**, correct trials, −0.2 to 0.8 s, 64 channels, resampled to 128 Hz. Why: it is the task our features come from, it has about 300 labelled trials per subject (the most training samples), and it allows the **same 135 subjects and the same folds as Phase 3**. Alternative: 2-s Rest windows (all subjects have Rest; matches M2).
-- **Proposed target: MoCA < 26**, to match Phase 3; PD vs. control as a secondary target. A subject's prediction = mean of its trial probabilities.
-- **Comparison:** with the Phase 3 logistic model (M3, and M0–M2) on the same subjects and folds, AUC and Brier; given the compute, one or a few repeats of the 5 folds, with the logistic model on the same repeats.
+- **Implementation:** plain PyTorch, Lawhern et al. (2018) EEGNet-8,2 defaults; no braindecode. Fixed seed; MPS (Apple GPU) with CPU fallback (`config.yaml` → `phase4.deep_learning`).
+- **Input: Simon cue-locked epochs**, correct trials, −0.2 to 0.8 s, 64 channels, 128 Hz. Why: it is the task our features come from, it has about 300 labelled trials per subject (the most training samples), and it allows the **same 135 subjects and the same folds as Phase 3**.
+- **Target: MoCA < 26** (primary), PD vs. control (secondary). A subject's prediction = mean of its trial probabilities.
+- **Comparison:** **exactly the Phase 3 subjects and folds (repeat 1 of `phase3_folds.csv`, matched by subject_id), one 5-fold run**; AUC and Brier next to the logistic M0–M3 on the same folds.
+- **Still to fix in config before the run:** training settings (optimizer, learning rate, batch size, epochs, early stopping).
 - **Expected limitation:** about 135 subjects is small for deep learning; published baselines on this dataset found classical methods beat deep ones (reference to add); trials from one person are not independent.
-- **Environment:** installing `torch` changes the shared environment → update `requirements.txt` after team agreement.
+- **Environment:** `requirements-dl.txt` (separate; `requirements.txt` unchanged); torch not installed yet.
 
 ### Remaining Phase 2 items (decision for each)
 
 | Item | Decision | Owner (pending confirmation) | By |
 |---|---|---|---|
-| P2.6 novelty literature check | **Finish, short version** (targeted searches; needed for the contribution slide) | Minseo | Dec 5 |
+| P2.6 novelty literature check | **Finish, short version** (needed for the contribution slide): literature search run by Chuong with a research agent; key papers checked and contribution statement written by Minseo | Chuong (search), Minseo (check, statement) | Dec 5 |
 | P2.5 error-trial E comparison | **Future work** (limitation on the slide); only if time, error-trial labels from the repo pipeline | Chuong (if time) | — |
 | P2.4 permutation of the C group × window interaction | **Finish** (extends Bohyeon's existing code) | Bohyeon | Dec 3 |
 | P2.1 meta-maps (Koenig 2024) | **Future work**; current P2.1 result goes on the "what is E" slide | — | — |
@@ -464,17 +468,18 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 | Task | Owner | Support |
 |---|---|---|
 | Config entries (Phase 3, Phase 4, Oddball / Timing rules), approved before results | Chuong | All |
-| Phase 3 feature table (K5 and K4) incl. K4 condition features | Chuong | Seonwoo (S4 code for the K4 conflict features) |
-| Phase 3 models and slide | Minseo (lead) | Bohyeon |
+| Phase 3 code: P3.1 feature table (K5 and K4, incl. K4 condition features) and P3.2 models | Chuong | Seonwoo (S4 code for the K4 conflict features) |
+| Phase 3 design review, interpretation, slides, optional calibration plot | Minseo | Bohyeon |
 | 4a back-fitting, metrics, QC for Oddball and Timing | Chuong | — |
 | 4a statistics (one FDR family per task) and figures | Bohyeon | — |
 | 4a condition level (if time) | Seonwoo | — |
 | 4b EEGNet | Seonwoo | Chuong (data loading) |
-| Integrate A1–A6 `overall_analysis`; robustness slide | Owner of A1–A6 (to name) | Chuong |
-| P2.6 novelty (short) | Minseo | — |
+| Integrate A1–A6 `overall_analysis`; robustness slide | Teammate who sent the A1–A6 PDFs (to name) | Chuong |
+| P2.6 novelty (short): research-agent literature search | Chuong | — |
+| P2.6: key papers checked; contribution statement | Minseo | — |
 | Final deck assembly and verification | Chuong | All |
 
-**Overload:** Minseo held P2.1, P2.5, P2.6 and Phase 3. Proposed rebalancing: P2.1 meta-maps and the P2.5 error-trial analysis become future work; Minseo keeps Phase 3 (lead) and a short P2.6; Bohyeon supports Phase 3; Seonwoo (finished P2.3, P2.5 support, P2.8) takes EEGNet.
+**Overload (resolved Dec 1):** Minseo held P2.1, P2.5, P2.6 and Phase 3. Now: P2.1 meta-maps and the P2.5 error-trial analysis are future work; Chuong writes the Phase 3 code and runs the P2.6 search; Minseo does the Phase 3 design review, interpretation and slides and the P2.6 check and statement; Bohyeon supports Phase 3; Seonwoo (finished P2.3, P2.5 support, P2.8) takes EEGNet.
 
 ### Schedule, Dec 1–7 (Dec 7 is a Monday)
 
@@ -495,7 +500,7 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 4. Phase 4b: one EEGNet 5-fold run on the Phase 3 subjects and folds, compared with the logistic model; if it fails, an honest "set up but not completed" slide.
 5. Limitations and future work slide (error trials, meta-maps, K4-without-Central, sample size).
 
-**Risks:** six days; 57 impaired subjects for 9 features (about 6 events per feature, regularization needed); impairment confounded with PD; EEGNet with 135 subjects is likely to underperform and is not yet installed; Oddball / Timing config rules and the A1–A6 code must arrive before the analyses that depend on them.
+**Risks:** six days; 57 impaired subjects for 10 features in M3 (about 6 events per feature, regularization needed); impairment confounded with PD; EEGNet with 135 subjects is likely to underperform and is not yet installed; Oddball / Timing config rules and the A1–A6 code must arrive before the analyses that depend on them.
 
 ## Phase 3: prediction
 
@@ -563,11 +568,15 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 | Nov 17 | P2.7 remaining reruns defined before any result (config `phase2.blink_sensitivity_reruns`): Rest-based group results (RQ1 mixed-model group terms, reorganization, RQ3 group models and correlations) with blink-cleaned Rest; P2-B7 / P2-B8 without the Simon recordings that had no eye component removed; a result holds if its sign and its side of FDR q = 0.05 are unchanged | Chuong |
 | Nov 17 | P2.2 part 1 defined before any result (config `phase2.probability_dependence`): N = 139 from `microstates_task.csv`; share of non-C time X / (100 − C) for A, B, D, E; redistribution excess reported with it (same null, not tested separately); CLR changes A–E and log(E/X) for X = A, B, D; paired Wilcoxon; one FDR family "P2.2" of 12 tests; blink-cleaned Rest as sensitivity | Chuong |
 | Nov 18 | P2.2 part 2 defined before any result (config `phase2.probability_dependence_part2`): per recording, mean \|r\| of all labelled samples with each template A–E (GFP peaks as reported sensitivity); runner-up template of each sample (best of the four other than its primary label): share of E samples with runner-up C and of C samples with runner-up E; Simon − Rest, paired Wilcoxon, N = 139; one FDR family "P2.2 part 2" of 7 tests; blink-cleaned Rest as sensitivity | Chuong |
-| Dec 1 | **Proposed, pending everyone's confirmation:** K = 5 stays the primary template, justified a priori: it recovers canonical A–D (r ≥ 0.97) and keeps C and D separate; the N2 conflict effect lives in C, which K = 4 merges with D. We don't claim K = 5 is statistically optimal | Proposed (all to confirm) |
-| Dec 1 | **Proposed:** K4-with-Central is the sensitivity solution; K4-without-Central goes in the limitations only (no E-like state; its templates are not from our pipeline) | Proposed (all to confirm) |
-| Dec 1 | **Proposed:** templates are not chosen by predictive performance (same problem as choosing by significance) | Proposed (all to confirm) |
-| Dec 1 | **Proposed:** after the professor's feedback, one FDR-corrected analysis per question with robustness checks as backup; final storyline follows the A1–A6 "overall_analysis" structure (one FDR family per analysis); P2.2 / P2.4 / P2.7 / P2.8 / K4 on one robustness slide | Proposed (all to confirm) |
-| Dec 1 | **Proposed:** Phase 3 primary analysis = ΔAUC of M3 vs. M2 (MoCA < 26; 135 subjects; L2 logistic; repeated stratified 5-fold × 20), no other tests; K4 side by side. Phase 4 core (Oddball / Timing generalization, EEGNet) now required. Remaining Phase 2: finish P2.6 (short), P2.4 interaction permutation, P2.9 slide; P2.5 error trials and P2.1 meta-maps become future work. Final presentation Monday Dec 7 | Proposed (all to confirm) |
+| Dec 1 | K = 5 stays the primary template, justified a priori: it recovers canonical A–D (r ≥ 0.97) and keeps C and D separate; the N2 conflict effect lives in C, which K = 4 merges with D. We don't claim K = 5 is statistically optimal | Agreed: Chuong, pending team confirmation |
+| Dec 1 | K4-with-Central is the sensitivity solution; K4-without-Central goes in the limitations only (no E-like state; its templates are not from our pipeline) | Agreed: Chuong, pending team confirmation |
+| Dec 1 | templates are not chosen by predictive performance (same problem as choosing by significance) | Agreed: Chuong, pending team confirmation |
+| Dec 1 | after the professor's feedback, one FDR-corrected analysis per question with robustness checks as backup; final storyline follows the A1–A6 "overall_analysis" structure (one FDR family per analysis); P2.2 / P2.4 / P2.7 / P2.8 / K4 on one robustness slide | Agreed: Chuong, pending team confirmation |
+| Dec 1 | Phase 3 primary analysis = ΔAUC of M3 vs. M2 (MoCA < 26; 135 subjects; L2 logistic; repeated stratified 5-fold × 20), no other tests; K4 side by side. Phase 4 core (Oddball / Timing generalization, EEGNet) now required. Remaining Phase 2: finish P2.6 (short), P2.4 interaction permutation, P2.9 slide; P2.5 error trials and P2.1 meta-maps become future work. Final presentation Monday Dec 7 | Agreed: Chuong, pending team confirmation |
+| Dec 1 | Phase 3 rules written to `config.yaml` (`phase3`) before any model: target MoCA < 26; N = 135 (K4: 134); M0 = age, sex, group; M1 + incongruent error rate, RT effect; M2 + Rest E, Rest B; M3 + Simon − Rest E change, N2 Δ(C), theta Δ(E); L2 logistic, repeated stratified 5-fold × 20 (seed 42), same splits for every model saved to `phase3_folds.csv`; scaling and inner 3-fold choice of C inside training folds; primary ΔAUC M3 vs. M2 on repeat-averaged out-of-fold probabilities, 95% CI from 2,000 subject bootstraps; no other tests; within-PD models and K4 descriptive only. C grid and inner scoring proposed, to confirm | Agreed: Chuong, pending team confirmation |
+| Dec 1 | Phase 4a rules written to `config.yaml` (`subjects.oddball`, `subjects.intervaltiming`, `phase4.generalization`): subject rules as Simon (has_task, trial status ok / partial, nInterp ≤ 6, recording QC); "exclude" matters only for condition-level analyses; per task one BH family of 10 tests (Task − Rest coverage change A–E by sign-flip; PD − control task coverage A–E, OLS age + sex, HC3); `trials_timing` column fixed in `src/preprocess.py` | Agreed: Chuong, pending team confirmation |
+| Dec 1 | Phase 4b rules written to `config.yaml` (`phase4.deep_learning`): plain-PyTorch EEGNet-8,2 (Lawhern 2018 defaults); Simon cue epochs, correct trials, −0.2–0.8 s, 64 channels, 128 Hz; target MoCA < 26 (PD vs. control secondary); subject = mean of trial probabilities; exactly the Phase 3 subjects and repeat-1 folds; one 5-fold run, fixed seed, MPS with CPU fallback; AUC / Brier next to logistic M0–M3. Training settings to fix before the run. Packages in `requirements-dl.txt` (torch not installed) | Agreed: Chuong, pending team confirmation |
+| Dec 1 | Owners: Phase 3 code Chuong; Phase 3 design review, interpretation, slides, optional calibration Minseo; P2.6 search by Chuong (research agent), papers checked and statement by Minseo; A1–A6 owner = teammate who sent the A1–A6 PDFs (to name); others as proposed | Agreed: Chuong, pending team confirmation |
 
 ## Blockers
 
@@ -620,3 +629,4 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 | Dec 1 | Chuong | Seonwoo's P2.3 and P2.8 received (`P2_3_Seonwoo/`, `P2_8_Seonwoo/`, dated Nov 18) and verified: P2.3 reruns byte-identical and agrees with Bohyeon's independent implementation (3e-14); no C↔E condition difference survives correction. P2.8 rerun gives the same FDR decisions in all 1,013 tests; PSDs match raw EEG (1.5e-13); N2 Δ(C), the C interaction, E-up and Rest E in PD survive alpha / aperiodic adjustment, not in every specification. P2.4 step 5 now verified. Dataset copies, the 427 MB sequence file and per-subject demographic files git-ignored | P2.5 (Minseo, Seonwoo); P2.4 interaction permutation; P2.1 meta-maps |
 | Dec 1 | Chuong | Seonwoo's P2.5 support package (`P2_5_Seonwoo/`) reviewed: all 5 tables reproduce (≤ 2e-12); Δ(E) vs. error rate null (p 0.63); errors 114 ms faster; E rises with RT in congruent trials (possible keypress-timing effect); late-window PD effect is post-selected; error-trial EEG not computed (Minseo's private file unavailable) | Error-trial labels from the repo pipeline; Minseo's P2.5 / P2.6 archive into the repo |
 | Dec 1 | Chuong | Phase 3–4 plan written after the professor's feedback (read-only feasibility checks: Phase 3 sample 135, MoCA < 26 57 / 78; K4 task coverage exists, K4 condition features missing; Oddball 145, Timing 139 with Simon-like rules; back-fitting takes minutes; torch not installed). Final date filled: Dec 7 | Team confirms owners and decisions; config entries |
+| Dec 1 | Chuong | Plan agreed: Phase 3 / 4a / 4b rules written to `config.yaml` before any result; `trials_timing` fix in `src/preprocess.py` (Oddball 145, Timing 139 pass the subject rules); `requirements-dl.txt` added (torch not installed); owners updated; teammates' P2.3 / P2.4 / P2.5 / P2.8 packages, P2.7 figure and slide draft committed (files with group / age / sex and dataset copies left out) | P3.1 feature table and folds file; Oddball / Timing back-fit (after review) |

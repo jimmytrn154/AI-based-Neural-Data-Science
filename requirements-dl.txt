@@ -1,0 +1,5 @@
+# Deep-learning packages for Phase 4b (EEGNet), kept separate from requirements.txt.
+# Install on top of requirements.txt only when Phase 4b starts:
+#   .venv/bin/python -m pip install -r requirements-dl.txt
+# Plain PyTorch implementation of EEGNet (no braindecode); MPS on Apple silicon, CPU fallback.
+torch==2.5.1

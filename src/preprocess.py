@@ -54,7 +54,8 @@ def select_subjects(task, cfg, subjects=None):
     counts.append((task_rules["require"], len(df)))
 
     if "allowed_trial_status" in task_rules:
-        status_col = f"trials_{task.lower()}"
+        # subjects.csv names the Interval Timing column trials_timing
+        status_col = "trials_timing" if task.lower() == "intervaltiming" else f"trials_{task.lower()}"
         allowed = task_rules["allowed_trial_status"]
         df = df[df[status_col].isin(allowed)]
         counts.append((f"{status_col} in {allowed}", len(df)))
