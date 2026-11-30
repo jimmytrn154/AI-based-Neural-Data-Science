@@ -27,7 +27,7 @@ Draft for the shared final deck. One section per slide. Every number comes from 
 - **Group results using Rest:** 39 of 40 RQ1 mixed-model terms and 106 of 108 RQ3 tests keep their conclusion. PD still has less E at rest (−4.07 points, q 0.010).
 - **Conflict contrasts without the 9 Simon recordings with no eye component removed:** P2-B7 6 of 6 hold. P2-B8: the main result holds (N2 Δ(C) PD − control +2.47 points, q 0.010); three borderline results (q 0.041–0.044) move to q 0.059–0.069 with unchanged estimates (fewer subjects, not blinks).
 
-**Figure:** none yet; table from `results/features/p2_7_blink_sensitivity.csv` [`PROGRESS.md`, P2.7 notes].
+**Figure:** `results/figures/chuong_p2_7_blink_sensitivity.png` (a: Rest → Simon change with and without blink cleaning; b: share of results that hold; c: conflict contrasts, FDR q before and after) [`results/features/p2_7_blink_sensitivity.csv`, `PROGRESS.md` P2.7 notes; code `notebooks/chuong_p2_7_figure.py`].
 
 **Speaking note:** The E increase and the group results do not depend on blink artefacts. The C decrease is partly sensitive, so we present it with that caveat.
 
