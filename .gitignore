@@ -22,3 +22,14 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .DS_Store
+
+# P2.4 per-subject files with group/age/sex (not committed)
+P2_4_bohyeon/results/p2_4_fixed_subjects.csv
+P2_4_bohyeon/results/p2_4_transition_surrogate.csv
+
+# Seonwoo P2.3 / P2.8 packages: dataset copies, >100 MB sequence file, per-subject demographics (not committed)
+P2_3_Seonwoo/01_data/
+P2_3_Seonwoo/03_results/features/p2_3_trial_label_sequences.csv
+P2_8_Seonwoo/01_data/
+P2_8_Seonwoo/03_results/intermediate/primary_conflict_model_input.csv
+P2_8_Seonwoo/03_results/tables/p2_8_exclusion_ledger.csv

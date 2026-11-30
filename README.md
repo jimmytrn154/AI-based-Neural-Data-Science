@@ -86,6 +86,36 @@ Phases 2–4 will be adjusted after the professor's feedback on October 26.
    - UPDRS within PD only.
    - Benjamini–Hochberg FDR correction. The summary features are primary; everything else is exploratory.
 
+### Why the analysis windows are called "N2" and "theta"
+
+The Simon condition analyses (RQ2, P2-B7, P2-B8, P2.3, P2.4, P2.8) summarize the stimulus-locked state probabilities in two time windows, fixed in `config.yaml` (`simon_conditions.windows_ms`) before any condition result was computed. Each window is named after the conflict-related EEG signature that the literature places in that interval. The Dataset Guide lists both as the main EEG signatures of this Simon task (see [Tasks](#tasks)).
+
+| Window | Time after stimulus | Named after | What that signature is known for |
+|---|---|---|---|
+| **N2** | 200–350 ms | The **N2** event-related potential: a negative deflection over fronto-central sites about 200–350 ms after the stimulus | Larger on incongruent than congruent trials in conflict tasks (Simon, flanker, Stroop); linked to **detecting** conflict (Folstein & Van Petten, 2008) |
+| **Theta** | 400–750 ms | **Midfrontal theta**: a burst of 4–7 Hz power at Cz/FCz after the stimulus | Stronger after conflict and errors; linked to **resolving** conflict and adjusting control (Cavanagh & Frank, 2014) |
+
+The windows split the trial into an early "detection" period and a later "resolution" period, so the same microstate measure can be compared between them (for example the group × window interaction in P2-B8).
+
+**The names are labels for time windows, not measurements.** We do not measure N2 amplitude or theta power in these windows; we measure microstate probabilities. "N2 window" means "200–350 ms after the stimulus", nothing more.
+
+**Measures within each window** (always incongruent minus congruent, correct trials only):
+
+| Name | Definition | Plain meaning |
+|---|---|---|
+| Δ(C), Δ(E) | P(state \| incongruent) − P(state \| congruent) in the window | How much conflict changes the share of time in state C or E |
+| D | Δ(E) − Δ(C) | One number for the "C down, E up" shift under conflict |
+
+So "theta Δ(E)" is the conflict change in state E at 400–750 ms, and "N2 D" is Δ(E) − Δ(C) at 200–350 ms.
+
+**Two cautions:**
+- **D is not microstate D.** The contrast D = Δ(E) − Δ(C) has nothing to do with state D, one of the five states A–E. The name comes from Bohyeon's P2-B7 script and is easy to misread.
+- **The theta window contains the keypress.** Median responses are about 500–560 ms, inside 400–750 ms, so effects in this window mix conflict resolution with response-related activity. State E itself peaks at the keypress (`results/figures/chuong_E_timecourse.png`).
+
+**References**
+- Folstein, J. R., & Van Petten, C. (2008). Influence of cognitive control and mismatch on the N2 component of the ERP: a review. *Psychophysiology*, 45(1), 152–170.
+- Cavanagh, J. F., & Frank, M. J. (2014). Frontal theta as a mechanism for cognitive control. *Trends in Cognitive Sciences*, 18(8), 414–421.
+
 ### Team roles (Phase 1)
 
 | Member | Responsibilities |

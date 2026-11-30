@@ -18,10 +18,10 @@ See `README.md` for the plan and `docs/proposal.tex` for the full proposal.
 | Phase | Window | Status | Notes |
 |---|---|---|---|
 | 1. Data structure (unsupervised) | Oct 20 → Oct 26 | ✅ | Progress presentation held (per team; the deck is not in the repo) |
-| 2. Consolidation | Oct 27 → about two weeks before the final | 🟨 | Phase 2 results presented Nov 9; plan revised Nov 15 after the professor's feedback (see Phase 2) |
-| 3. Prediction | After P2.2 and P2.4 | ⬜ | Planned (see Phase 3) |
-| 4. Extensions | Late semester | ⬜ | Placeholder |
-| Final presentation | Week 16 (date: [TO FILL]) | ⬜ | |
+| 2. Consolidation | Oct 27 → Dec 1 | 🟨 | Phase 2 results presented Nov 9; plan revised Nov 15; most tasks delivered and verified by Dec 1; remaining items decided in the Phase 3–4 plan |
+| 3. Prediction | Dec 1 → Dec 5 | ⬜ | Plan proposed Dec 1 (see Phase 3): one model comparison |
+| 4. Extensions (core now required) | Dec 1 → Dec 5 | ⬜ | Plan proposed Dec 1 (see Phase 4): generalization to Oddball and Interval Timing; EEGNet |
+| Final presentation | Monday Dec 7, 2026 | ⬜ | Deck frozen Dec 6 |
 
 ---
 
@@ -202,12 +202,12 @@ All numbers above were checked against the outputs on Nov 15 (`bohyeon 261112/RE
 |---|---|---|---|---|---|
 | P2.1 | E vs. normative templates | 1 | Minseo | 🟨 in progress (verified Nov 15) | Done (`P2_1/`, verified): full 5 × K matrices for all 12 sets; A–D controls (A, B match the same letter in 12/12 sets, C 11, D 10; \|r\| 0.83–0.99); within-set baseline between different classes (median 0.42–0.77, max 0.68–0.88); E's best match is the set's E-type map in 3 of 12 sets (Zanesco 2020 0.868, Zanesco 2021a 0.843 with runner-up F 0.775, Hwang 2025 0.513), and C in the six 4-class sets without E; Custo 2017 (A–G) included: our E matches their D (0.72), their E 0.08; Rest-only and Simon-only E give the same matches; common-channel correlation equals re-referencing to the common subset; interpolation diagnostic only. Remaining: Koenig 2024 meta-maps (not among the 12); native electrode coordinates; uncertainty (bootstrap over subjects' maps); account for eyes-closed vs. our eyes-open/task data |
 | P2.2 | Probability dependence: is E-up more than the compositional consequence of C-down? | 2 | Chuong | ✅ done (Nov 18) | Part 1 (Nov 17): E's share of non-C time rises and E rises in log-ratio terms, so E-up is more than a proportional redistribution of C's time. Part 2 (Nov 18): the fit to E rises on a non-competitive measure (mean \|r\|, q 0.012), and E samples are not more C-like in Simon, so E-up is not mainly relabelled C frames; small effects, not significant at GFP peaks. See the P2.2 notes below |
-| P2.3 | C↔E transitions | 3 | Seonwoo (pending confirmation) | ⬜ | C → E and E → C in the N2 and theta windows, incongruent vs. congruent; observed vs. expected given occurrences; directional asymmetry; where E segments come from |
-| P2.4 | Randomization / surrogate tests | 4 | Bohyeon | ⬜ | Group-label permutation for the P2-B7 / P2-B8 group results, Freedman–Lane for the age/sex-adjusted models and a max-statistic correction across the six P2-B8 group tests; within-subject sign-flip for condition contrasts; segment-shuffle or Markov surrogates for transitions; all on **one fixed sample** |
-| P2.5 | Brain-activity interpretation | 5 | Minseo, with Seonwoo (pending confirmation) | ⬜ | Trial level: correct vs. error incongruent trials, and reaction time; subject level: E increase vs. Simon error rate; then a cautious interpretation using P2.1–P2.3 |
+| P2.3 | C↔E transitions | 3 | Seonwoo | ✅ delivered Nov 18, verified Dec 1 | No C↔E incongruent − congruent difference survives correction (FWER p 0.060–0.90; see the P2.3 review note). Also delivered the per-trial sequences for P2.4. Plan: | C → E and E → C in the N2 and theta windows, incongruent vs. congruent; observed vs. expected given occurrences; directional asymmetry; where E segments come from |
+| P2.4 | Randomization / surrogate tests | 4 | Bohyeon | 🟨 delivered Nov 30, all steps verified Dec 1; group × window interaction not yet permuted | Result (see the P2.4 review note): N2 Δ(C) PD − control survives Freedman–Lane with max-statistic correction (p_FWER 0.004); N2 D and theta Δ(E) do not. Plan: | Group-label permutation for the P2-B7 / P2-B8 group results, Freedman–Lane for the age/sex-adjusted models and a max-statistic correction across the six P2-B8 group tests; within-subject sign-flip for condition contrasts; segment-shuffle or Markov surrogates for transitions; all on **one fixed sample** |
+| P2.5 | Brain-activity interpretation | 5 | Minseo, with Seonwoo | 🟨 Seonwoo's support part delivered and verified Dec 1; Minseo's analysis and the error-trial EEG comparison outstanding | Δ(E) does not predict error rate (p 0.63); E–RT link in congruent trials may be a keypress-timing effect (see the P2.5 review note). Plan: | Trial level: correct vs. error incongruent trials, and reaction time; subject level: E increase vs. Simon error rate; then a cautious interpretation using P2.1–P2.3 |
 | P2.6 | Novelty: what is new? | 6 | Minseo (pending confirmation) | ⬜ | Targeted literature check: microstates in PD (rest and task); microstates in conflict tasks (Simon, Stroop, flanker); rest-to-task microstate changes; extra classes in clinical groups. Then a "contribution" statement, with claims at the level the evidence supports |
 | P2.7 | Blink sensitivity | — | Chuong | ✅ done (Nov 17) | See the P2.7 notes below. RQ1 coverage: E holds in both checks; C's decrease weakens (FDR p 0.128 without the 33, 0.072 after cleaning). Group results with blink-cleaned Rest: all hold (PD less E at rest, coverage −4.07, FDR q 0.010; RQ3 still nothing significant). P2-B7 holds; P2-B8 keeps N2 Δ(C) and the C interaction, while three borderline results (q 0.041–0.044) move to q 0.059–0.069 with 9 fewer subjects and unchanged estimates |
-| P2.8 | Alpha control: spectral parameterization of Rest | — | Seonwoo (pending confirmation) | ⬜ | Periodic (alpha peak) and aperiodic Rest features; test whether the main results survive them |
+| P2.8 | Alpha control: spectral parameterization of Rest | — | Seonwoo | ✅ delivered Nov 18, verified Dec 1 | Main results survive alpha / aperiodic adjustment (N2 Δ(C) q 0.0068, Rest E q 0.0081) but not every specification (see the P2.8 review note). Plan: | Periodic (alpha peak) and aperiodic Rest features; test whether the main results survive them |
 | P2.9 | Recovery pilot: report the go/no-go result | — | Chuong | 🟨 slide drafted (Nov 18) | Result exists (`docs/recovery_pilot.md`: keep overall recovery and error effect, drop the conflict effect); it was not in the Nov 9 deck. Slide drafted in `docs/slides_chuong_final.md` (slide 3, with P2.2 part 1 and P2.7 slides); to add to the shared deck |
 
 **P2.7 note (Nov 15, from Bohyeon's outputs; report only).** Simon − Rest coverage change: mean [95% bootstrap CI], rank-biserial r, Cohen's d_z, FDR p (RQ1 family of 20 tests):
@@ -284,6 +284,72 @@ log(E/X): E/A +0.13 (q 0.11), E/B +0.26 (r 0.39, q 0.0003), E/D +0.16 (r 0.26, q
 - **Blink-cleaned Rest:** same conclusions (E +0.006, q 0.028; C −0.013, q 0.041; E → runner-up C q 0.043; C → runner-up E q 0.035).
 - **Conclusion for P2.2:** E-up is more than C-down redistributed (part 1) and is not mainly C frames being relabelled E (part 2). Caveat: small effects, and not significant at GFP peaks.
 
+**Review of Bohyeon's P2.4 delivery (`P2_4_bohyeon/`; received and reviewed Nov 30 by Chuong).** Code (3 scripts in `src/`, which import her verified B7/B8/`stats.py` from `bohyeon 261112/src`), 4 result tables, 9 figures; no README. Two per-subject tables hold group, age and sex (`p2_4_fixed_subjects.csv`, `p2_4_transition_surrogate.csv`) and are git-ignored. Fixed sample: the sex-complete 136 (89 PD, 47 control; sub-P069 out), as `phase2.group_sample`.
+
+*Verification (Chuong, in a scratch copy of her pipeline with the repo's `conflict.csv` and `subjects.csv`):* step 1 (fixed sample, B7/B8 rerun) reproduces her files exactly (largest difference 9e-14) and reproduces the committed B8 results (1e-15); step 2 (permutations, 10,000, seed 42) reproduces her table within 1e-15. Her own "reproducible with seed: False" flag is a floating-point artefact (exact-equality check; batched statistics differ by 3e-16). Step 5 (transition surrogates) needed Seonwoo's P2.3 files; with them (Dec 1) it reproduces her table within 9e-16 and agrees with Seonwoo's independent implementation (see the P2.3 review note).
+
+| P2.4 test | Result |
+|---|---|
+| Group differences, Freedman–Lane permutation (age, sex), max-statistic over the six P2-B8 group tests | **N2 Δ(C) PD − control survives** (+2.46 points, p_perm 0.0006, p_FWER 0.004). N2 D (p_FWER 0.054) and theta Δ(E) (0.087) do not; their unadjusted permutation p (0.013, 0.019) match the parametric ones |
+| Within-subject sign-flip vs. zero (PD, control: family of 12; all subjects: family of 6) | Same FDR decisions as the parametric tests. Significant: controls N2 Δ(C), N2 D, theta Δ(E); all subjects theta Δ(E) and theta D (q 0.019) |
+| P2-B7 on the fixed 136 (not permuted) | N2 PD − control in D q 0.025 (0.029 on 137); theta E − C q 0.010 |
+| Transition surrogates (constrained segment shuffle within trial pieces; 10,000) | Theta, both conditions: E → C more and C → E less often than chance (all subjects, z −10 to +12, q 0.0002). N2 incongruent: weaker, opposite direction (C → E more, q 0.006). No PD − control difference survives FDR (q ≥ 0.098) |
+
+- **Conclusion:** the main P2-B8 group result (N2 Δ(C)) survives permutation with family-wise correction; the other two group results do not, consistent with P2.7, where they were also the first to drop.
+- **Not covered:** the group × window interaction (C, q 0.002 parametric) and the unadjusted P2-B7 group test were not permutation-tested.
+- **Caveats:** sign-flip assumes symmetric contrasts; D is skewed (up to +1.59; she flags it). The segment shuffle also destroys stimulus-locked trends (P(C) and P(E) change across the window), so part of the theta E → C excess may reflect C rising late in the window rather than direct E → C dynamics; and the effect is the same in both conditions, so it is not conflict-specific.
+- **To ask:** a short README; a permutation test for the C group × window interaction. (The sequences and P2.3 tables came from Seonwoo's P2.3 package.)
+
+**Review of Seonwoo's P2.3 delivery (`P2_3_Seonwoo/`, dated Nov 18; reviewed Nov 30–Dec 1 by Chuong).** Code (`02_code/`), the per-trial sequences that P2.4 needed, result tables, four figures, bilingual reports and validation. N = 137, 43,988 correct trials; windows N2 200–348 ms and theta 400–748 ms. Null: within each trial window, the run labels are reordered in every possible way with no two equal neighbours (expected counts computed exactly). Primary measure: (observed − expected C→E or E→C) / all transitions, incongruent − congruent; sign-flip test with max-|t| correction over 4 tests (rule fixed in his `analysis_plan.json`, not in `config.yaml`).
+
+*Verification:* his package check passes (532 files); `run_p2_3.py` rerun gives all 10 tables byte-identical; his 7 unit tests pass. **Independent check:** Bohyeon's separate implementation (P2.4 step 5, enumeration) on his sequence file reproduces every observed count exactly and every expected count within 3e-14. Sequence file: 137 subjects, all `accuracy` 1, RT 150–1000 ms, −200 to 800 ms (251 samples per trial), labels A–E and −1; no group, age or sex.
+
+| Window | Direction | Incongruent − congruent (points) | FWER p |
+|---|---|---|---|
+| N2 | C → E | +0.34 [+0.06, +0.63] | 0.077 |
+| N2 | E → C | −0.34 [−0.63, −0.08] | 0.060 |
+| Theta | C → E | −0.06 [−0.23, +0.10] | 0.90 |
+| Theta | E → C | +0.25 [+0.05, +0.46] | 0.072 |
+
+- **Result: no C↔E condition difference survives correction.** The same holds with equal trial counts per condition and for the 14 secondary tests (outgoing probabilities, net direction, origin of E entries; N = 134). So the conflict-related C-down / E-up does not show up as more direct C → E switching. This is not evidence of no effect.
+- **Caveat:** the null shuffles order within the window, so it ignores time trends: in theta, P(C) rises from 0.22 to 0.29 and P(E) falls from 0.18 to 0.13 across the window (r ±0.97 with time). This matters for the "observed vs. chance" levels (P2.4 step 5) more than for the incongruent − congruent contrast.
+- **Limits:** correct trials only, so no error-trial labels for P2.5; the sequence file is 427 MB and stays out of git (`.gitignore`, as do `01_data/`, which holds dataset copies). Overlap with Bohyeon's `1115 bohyeon/transition_prob` is now settled in favour of this analysis (same question, documented method).
+
+**Review of Seonwoo's P2.5 support delivery (`P2_5_Seonwoo/`, dated Nov 30; reviewed Dec 1 by Chuong).** Partial P2.5, as he states: support analyses for Minseo, who leads P2.5. Code, 5 aggregate tables, 6 figures, reports; no per-subject rows (committable). Inputs: his P2.3 labels and trial tables, P2.8's `subjects.csv` and `microstates_task.csv` (identical to the repo's). Rules in his `analysis_plan.json` (exploratory, not in `config.yaml`). It also refers to Minseo's own P2.5/P2.6 archive (on Drive, not delivered to the repo).
+
+*Verification:* rerun from the P2.3 / P2.8 files in scratch: all 5 tables within 2e-12; his built-in replay of Minseo's archived numbers passes (proxy table exact, subject model within 1e-7). Trial selection matches `config.yaml` (correct, not bad, RT 150–1500 ms) for all 43,988 trials.
+
+| Analysis | Result |
+|---|---|
+| Correct trials: E in a window vs. RT (within-subject, per RT doubling; BH over 6) | Congruent: theta +2.87 points (q 8e-9), late 464–576 ms +2.60 (q 0.0003). Incongruent: none survives |
+| Error vs. correct incongruent RT (behavior only) | Errors 114 ms faster (137 subjects, 3,455 errors) |
+| Late-window E conflict effect, PD − control (age, sex; N = 136) | −2.69 points, p 0.002, **window chosen after looking at these data** |
+| Subject level: Δ(E) (Simon − Rest) vs. incongruent error rate (N = 135) | +0.09 points per point, p 0.63 (no link) |
+| Response-aligned proxy (correct labels shifted by RT) | E higher on incongruent around the keypress (−100 to +100 ms: +0.85 points, q 0.027); C lower before it |
+| Error vs. correct E (the core trial-level question) | **Not computed.** Only Minseo's archived estimate (−0.90 points, p 0.19, N = 135), from a private file not available to him |
+
+- **Main point:** E's change from Rest to Simon does not predict error rate, and the error-trial EEG comparison is still missing.
+- **Concern (Chuong): the E–RT link may be a timing effect.** The windows are stimulus-locked, the keypress falls inside the theta window (median RT about 500–560 ms) and E peaks at the keypress (`chuong_E_timecourse.png`). So RT can change E-in-window simply by moving the keypress, not through cognition. He notes motor and cognitive parts cannot be separated; a response-locked analysis is needed before interpreting it.
+- **Error-trial EEG:** P2.3 holds correct trials only. The error labels can be produced with the repo pipeline (the recovery pilot already back-fitted response-locked error trials, `notebooks/chuong_recovery.py`), with no private file needed.
+- **Samples differ across analyses** (138, 136, 135); report each with its N.
+
+**Review of Seonwoo's P2.8 delivery (`P2_8_Seonwoo/`, dated Nov 18; reviewed Dec 1 by Chuong).** Rest spectra (Welch, 4-s windows) of 149 recordings, FOOOF 1.1.1 at 2–40 Hz on a posterior ROI (P3, Pz, P4, O1, Oz, O2); alpha peak height, aperiodic exponent and offset added as covariates to the B8 group models, the RQ1 paired and mixed models and Rest group models. Fit quality rule R² ≥ 0.90 (his choice, in `analysis_plan.json`, not `config.yaml`) removes 28 of 149, so the samples are smaller: 111 for the conflict models, 113–119 for the Rest models.
+
+*Verification:* rerun from his PSDs in a separate environment (FOOOF installed in scratch, not in the project `.venv`): same samples and exclusions; primary results within 1e-5 (estimates) and 2e-5 (q); **no FDR decision changes in any of 1,013 tests**. Sensitivity runs differ up to 0.04 because FOOOF fits on thresholds depend on the scipy version (e.g. a 0.001-high alpha peak detected or not). **Independent check:** his PSDs recomputed from the raw Rest EEG with our loader (channels by name) for sub-C001 and sub-P040 match within 1.5e-13.
+
+| Result (primary, adjusted for alpha height, aperiodic exponent and offset) | Estimate | BH q |
+|---|---|---|
+| N2 Δ(C), PD − control (N = 111) | +2.71 points | 0.0068 |
+| C group × window interaction | −3.02 points | 0.0031 |
+| N2 D and theta Δ(E), PD − control | | 0.054, 0.066 (already not significant in this sample before adjustment) |
+| Simon − Rest E / C (N = 114) | +2.09 / −3.74 points | 0.0016 / 0.0115 |
+| Rest E, PD − control (mixed model, N = 113) | −3.93 points | 0.0081 (0.077 in the same sample before adjustment) |
+
+- **The main results survive alpha and aperiodic control:** the N2 Δ(C) group difference, the C interaction, the Rest → Simon E increase and less E at rest in PD.
+- **Caveats:** N2 Δ(C) is not significant in two of six alternative specifications (all-channel average q 0.064; only Rest recordings with eye components removed q 0.056). Adjustment *strengthens* several Rest group effects (E, and D and A in the mixed model), which may reflect the covariates differing by group rather than a cleaner estimate; report baseline and adjusted side by side. The blink-cleaned check was added after he saw the primary results (he says so).
+- **Not committed:** `01_data/` (subject table copy, 25 MB channel PSDs) and two per-subject tables with group, age and sex (`primary_conflict_model_input.csv`, `p2_8_exclusion_ledger.csv`).
+
+
 **Review of Bohyeon's Nov 15 delivery (`1115 bohyeon/`; reviewed Nov 16 by Chuong).** Results and figures only: no code, no README. Five analyses, all congruent vs. incongruent Simon trials with PD vs. control:
 
 | Folder | What it tests | Fits | Result | Caveat |
@@ -312,7 +378,7 @@ The error-cost links disappear and the RT-cost links weaken to borderline. Not a
 
 **Postponed (kept listed):** RT-sorted analysis of E; conflict adaptation; PCA trajectories (recovery pilot, C5); Phase 4 extensions.
 
-**Timeline:** today is Nov 15; final presentation in Week 16 (date: [TO FILL]). Target: Phase 2 done about two weeks before the final, then Phase 3.
+**Timeline:** (as of Nov 15) final presentation Monday Dec 7, 2026 (date filled Dec 1). The schedule from Dec 1 is in the Phase 3–4 plan below.
 
 ### Earlier Phase 2 placeholder items (Oct 26), for the record
 
@@ -322,21 +388,132 @@ The error-cost links disappear and the RT-cost links weaken to borderline. Not a
 - [ ] Fix the final feature set
 - [x] Go/no-go decision on the recovery analysis (Oct 23; reporting is P2.9)
 
-## Phase 3: prediction (planned; starts after P2.2 and P2.4)
+## Phase 3–4 plan (proposed Dec 1; owners pending confirmation)
 
-- [ ] Prediction study: demographics → behavior → Rest EEG → Rest + reorganization; EEG only
-- [ ] Calibration (Brier score, reliability), within-PD analysis, selective prediction
+**Professor's feedback on the Phase 2 report (received by Dec 1):**
+- (a) We rely too much on statistical tests: **one FDR-corrected analysis per question** is enough, with robustness checks as backup.
+- (b) Generalize to the **Oddball and Interval Timing** tasks.
+- (c) Include a **deep learning model** (e.g. EEGNet).
 
-## Phase 4: extensions (placeholder)
+So the core of Phase 4 (generalization and deep learning) is now required. The final storyline follows a teammate's A1–A6 "overall_analysis" structure (one FDR family per analysis); P2.2, P2.4, P2.7, P2.8 and K = 4 go on **one robustness slide**. Decisions are in the decision log (Dec 1, proposed).
 
-- [ ] Generalize to Oddball and Timing
-- [ ] Deep learning comparison (e.g., EEGNet)
-- [ ] Transition networks as brain networks
-- [ ] Optional: novelty P3; task-to-rest transfer
+### Feasibility checks (Dec 1; read-only)
 
-## Final presentation, Week 16 (placeholder)
+| Check | Result |
+|---|---|
+| Phase 3 sample (Rest and Simon coverage, `conflict.csv`, `behavior.csv`, sex F/M) | **135** (88 PD, 47 control). Not 136: sub-P001 is in the P2.4 sample but its Rest recording failed QC, so it has no Rest features |
+| MoCA < 26 / ≥ 26 (missing) | All 57 / 78 (0 missing); PD 46 / 42; control 11 / 36 |
+| K5 features for Phase 3 | All exist for all 135: `microstates_task.csv` (Rest E, Rest B, Simon E), `conflict.csv` (N2 Δ(C), theta Δ(E); committed only under `seonwoo_S1-S6_review/results/features/`), `behavior.csv` (incongruent error rate, RT effect; 0 missing) |
+| K4-with-Central features | **Task-level coverage exists** (`microstates_task_K4.csv`: A, B, C, Central; Rest 147, Simon 140 recordings; 134 of the 135). **No K4 condition-level file**: N2 Δ(C) and theta Δ(Central) need computing (Simon cue epochs back-fitted with `templates_K4.fif`) |
+| Teammate's A1–A6 (`src/overall_analysis`, `figures/overall_analysis/`, K4 variants) | **Not in the repo: to integrate.** The "PD: higher B" finding comes from it and is not yet verified here |
+| Oddball data | 146 continuous recordings, 146 trial tables, epochs `lock-precue`, `lock-gocue`, `lock-resp` (146 each, about 100 MB per file). With Simon-like rules: **145** (97 PD, 48 control; 144 sex-complete) |
+| Interval Timing data | 139 continuous recordings, 139 trial tables, epochs `lock-cue`, `lock-go`, `lock-resp` (139 each, about 106 MB per file). With Simon-like rules: **139** (94 PD, 45 control; 138 sex-complete). 134 subjects have all four tasks |
+| Config rules for Oddball / Timing | **Missing**: `config.yaml` has subject rules for Rest and Simon only; `select_subjects` also expects a `trials_intervaltiming` column, but the dataset uses `trials_timing` (small code fix) |
+| Compute (timed on sub-C002) | Continuous back-fit: Oddball 761 s of EEG in 1.5 s, Timing 1467 s in 2.6 s → a whole task in minutes. Epochs: Timing GO-locked (80 × 11 s) 1.5 s, Oddball pre-cue (240 × 3.5 s) 2.1 s. **The cost is coding and checking, not compute** |
+| Deep learning | `torch`, `braindecode`, `tensorflow` **not installed**; PyTorch installable for this Python (3.10). No CUDA; Apple M4 Pro (20-core GPU through PyTorch's MPS backend, 14 CPU cores, 24 GB RAM). Estimate for EEGNet on Simon cue epochs (135 subjects × about 300 trials, 64 channels × 128 samples, about 1.3 GB in memory): roughly 5–15 min per fold, **0.5–1.5 h per 5-fold run** (not measured, since torch is not installed) |
 
-- [ ] Final slides
+### Phase 3: prediction (primary analysis = one model comparison)
+
+- **Target: MoCA < 26 (impaired) vs ≥ 26.** Rule: use the binary target if the smaller class has at least 40 subjects, otherwise continuous MoCA. Counts: 57 impaired / 78 not (135) → binary.
+- **Sample:** the 135 above (K4 sensitivity: 134).
+- **Nested models, features fixed in advance** (to be written in `config.yaml` before any model is fitted):
+
+| Model | Features | Count |
+|---|---|---|
+| M0 | Age, sex | 2 |
+| M1 | M0 + Simon incongruent error rate, Simon RT effect | 4 |
+| M2 | M1 + Rest E coverage, Rest B coverage | 6 |
+| M3 | M2 + Simon − Rest E coverage change, N2 Δ(C), theta Δ(E) | 9 |
+
+- **Method:** L2-regularized logistic regression; repeated stratified 5-fold cross-validation (20 repeats, seed 42), the same splits for every model; scaling and choice of the regularization strength (inner 3-fold) inside the training folds only; AUC and Brier score on out-of-fold predictions.
+- **Primary result: ΔAUC of M3 vs. M2** with a bootstrap 95% CI (2,000 resamples of subjects, seed 42). **No other tests.** AUC and Brier of M0–M3 are reported descriptively.
+- **Sensitivity (no extra tests):** the same models with K4-with-Central features (Central for E, K4 C for C), side by side.
+- **Optional, only if time:** calibration plot; selective prediction (risk–coverage curve).
+- **Caution:** impairment is much more common in PD (46 / 88) than in controls (11 / 47), so a model can partly detect PD. The planned models do not include group; whether to add it to M0 (or to report a within-PD analysis) is an **open decision**.
+
+### Phase 4a: generalization to Oddball and Interval Timing (core)
+
+- Apply the **K5 templates without refitting** (and K4-with-Central as sensitivity) to the continuous Oddball and Timing recordings: same preprocessing (2–20 Hz, 250 Hz), smoothing, recording QC (template GEV robust z < −3) and metrics as Rest / Simon. Outputs `results/features/microstates_oddball.csv`, `microstates_timing.csv`.
+- Questions: do the two main group findings (PD lower E, higher B) and the task shift (E up from Rest) appear in each task?
+- Statistics: **A1/A2-style model only, one FDR family per task** (exact tests to copy from the A1–A6 code once integrated).
+- Condition level only if time: Oddball standard vs. oddball (pre-cue locked), Timing short vs. long (GO-locked).
+- Needs first: Oddball / Timing subject rules in `config.yaml` (proposed: `has_<task> == 1`, `trials_<task>` in ok / partial, nInterp ≤ 6, recording QC as Simon) and the `trials_timing` column fix.
+- Effort: continuous back-fit and metrics about half a day of coding and checking (minutes of compute); condition level about one more day.
+
+### Phase 4b: deep learning (core)
+
+- **Model:** EEGNet (Lawhern et al., 2018), **strictly subject-level cross-validation** (no person in both training and test).
+- **Proposed input: Simon cue-locked epochs**, correct trials, −0.2 to 0.8 s, 64 channels, resampled to 128 Hz. Why: it is the task our features come from, it has about 300 labelled trials per subject (the most training samples), and it allows the **same 135 subjects and the same folds as Phase 3**. Alternative: 2-s Rest windows (all subjects have Rest; matches M2).
+- **Proposed target: MoCA < 26**, to match Phase 3; PD vs. control as a secondary target. A subject's prediction = mean of its trial probabilities.
+- **Comparison:** with the Phase 3 logistic model (M3, and M0–M2) on the same subjects and folds, AUC and Brier; given the compute, one or a few repeats of the 5 folds, with the logistic model on the same repeats.
+- **Expected limitation:** about 135 subjects is small for deep learning; published baselines on this dataset found classical methods beat deep ones (reference to add); trials from one person are not independent.
+- **Environment:** installing `torch` changes the shared environment → update `requirements.txt` after team agreement.
+
+### Remaining Phase 2 items (decision for each)
+
+| Item | Decision | Owner (pending confirmation) | By |
+|---|---|---|---|
+| P2.6 novelty literature check | **Finish, short version** (targeted searches; needed for the contribution slide) | Minseo | Dec 5 |
+| P2.5 error-trial E comparison | **Future work** (limitation on the slide); only if time, error-trial labels from the repo pipeline | Chuong (if time) | — |
+| P2.4 permutation of the C group × window interaction | **Finish** (extends Bohyeon's existing code) | Bohyeon | Dec 3 |
+| P2.1 meta-maps (Koenig 2024) | **Future work**; current P2.1 result goes on the "what is E" slide | — | — |
+| P2.9 recovery slide | **Finish**: move the drafted slide into the shared deck | Chuong | Dec 4 |
+
+### Owners (all pending confirmation)
+
+| Task | Owner | Support |
+|---|---|---|
+| Config entries (Phase 3, Phase 4, Oddball / Timing rules), approved before results | Chuong | All |
+| Phase 3 feature table (K5 and K4) incl. K4 condition features | Chuong | Seonwoo (S4 code for the K4 conflict features) |
+| Phase 3 models and slide | Minseo (lead) | Bohyeon |
+| 4a back-fitting, metrics, QC for Oddball and Timing | Chuong | — |
+| 4a statistics (one FDR family per task) and figures | Bohyeon | — |
+| 4a condition level (if time) | Seonwoo | — |
+| 4b EEGNet | Seonwoo | Chuong (data loading) |
+| Integrate A1–A6 `overall_analysis`; robustness slide | Owner of A1–A6 (to name) | Chuong |
+| P2.6 novelty (short) | Minseo | — |
+| Final deck assembly and verification | Chuong | All |
+
+**Overload:** Minseo held P2.1, P2.5, P2.6 and Phase 3. Proposed rebalancing: P2.1 meta-maps and the P2.5 error-trial analysis become future work; Minseo keeps Phase 3 (lead) and a short P2.6; Bohyeon supports Phase 3; Seonwoo (finished P2.3, P2.5 support, P2.8) takes EEGNet.
+
+### Schedule, Dec 1–7 (Dec 7 is a Monday)
+
+| Day | Work |
+|---|---|
+| Tue Dec 1 | Plan review; owners confirm; config entries drafted and approved (Phase 3 features, Phase 4 rules); integrate A1–A6 code |
+| Wed Dec 2 | Phase 3 feature table (K5) and models (first run); Oddball / Timing back-fit and QC; install torch, EEGNet data loader; P2.4 interaction permutation |
+| Thu Dec 3 | Phase 3 primary result and K4 sensitivity (K4 condition features); 4a statistics per task; first EEGNet fold; P2.6 searches |
+| Fri Dec 4 | EEGNet full 5-fold and comparison with logistic; 4a figures; robustness slide; P2.9 slide into the deck |
+| Sat Dec 5 | Verification of every new result by Chuong; each owner drafts their slides; P2.6 contribution statement |
+| Sun Dec 6 | Full deck, rehearsal, freeze |
+| Mon Dec 7 | **Final presentation** |
+
+**Minimum deliverable (must exist even if everything else slips):**
+1. Phase 2 storyline (A1–A6) with one robustness slide.
+2. Phase 3: ΔAUC of M3 vs. M2 (K5) with its CI, plus AUC / Brier of M0–M3.
+3. Phase 4a: K5 task-level coverage for Oddball and Timing, one FDR family per task (E up from Rest; PD lower E, higher B).
+4. Phase 4b: one EEGNet 5-fold run on the Phase 3 subjects and folds, compared with the logistic model; if it fails, an honest "set up but not completed" slide.
+5. Limitations and future work slide (error trials, meta-maps, K4-without-Central, sample size).
+
+**Risks:** six days; 57 impaired subjects for 9 features (about 6 events per feature, regularization needed); impairment confounded with PD; EEGNet with 135 subjects is likely to underperform and is not yet installed; Oddball / Timing config rules and the A1–A6 code must arrive before the analyses that depend on them.
+
+## Phase 3: prediction
+
+- [ ] Config entries for Phase 3 (features, target rule, CV) approved before fitting
+- [ ] Feature table K5 (135) and K4-with-Central (134, incl. K4 condition features)
+- [ ] M0–M3, primary ΔAUC M3 vs. M2 with bootstrap CI; K4 side by side
+- [ ] Optional: calibration plot, risk–coverage curve
+
+## Phase 4: extensions (core now required)
+
+- [ ] 4a Oddball and Timing: config rules, back-fit K5 (and K4), metrics, QC; one FDR family per task
+- [ ] 4a condition level (if time)
+- [ ] 4b EEGNet: environment, data loader, subject-level CV, comparison with Phase 3
+- [ ] Not planned for the final: transition networks; novelty P3; task-to-rest transfer
+
+## Final presentation, Monday Dec 7, 2026
+
+- [ ] Final slides (deck frozen Dec 6)
 - [ ] Prompt histories collected for submission
 
 ---
@@ -386,6 +563,11 @@ The error-cost links disappear and the RT-cost links weaken to borderline. Not a
 | Nov 17 | P2.7 remaining reruns defined before any result (config `phase2.blink_sensitivity_reruns`): Rest-based group results (RQ1 mixed-model group terms, reorganization, RQ3 group models and correlations) with blink-cleaned Rest; P2-B7 / P2-B8 without the Simon recordings that had no eye component removed; a result holds if its sign and its side of FDR q = 0.05 are unchanged | Chuong |
 | Nov 17 | P2.2 part 1 defined before any result (config `phase2.probability_dependence`): N = 139 from `microstates_task.csv`; share of non-C time X / (100 − C) for A, B, D, E; redistribution excess reported with it (same null, not tested separately); CLR changes A–E and log(E/X) for X = A, B, D; paired Wilcoxon; one FDR family "P2.2" of 12 tests; blink-cleaned Rest as sensitivity | Chuong |
 | Nov 18 | P2.2 part 2 defined before any result (config `phase2.probability_dependence_part2`): per recording, mean \|r\| of all labelled samples with each template A–E (GFP peaks as reported sensitivity); runner-up template of each sample (best of the four other than its primary label): share of E samples with runner-up C and of C samples with runner-up E; Simon − Rest, paired Wilcoxon, N = 139; one FDR family "P2.2 part 2" of 7 tests; blink-cleaned Rest as sensitivity | Chuong |
+| Dec 1 | **Proposed, pending everyone's confirmation:** K = 5 stays the primary template, justified a priori: it recovers canonical A–D (r ≥ 0.97) and keeps C and D separate; the N2 conflict effect lives in C, which K = 4 merges with D. We don't claim K = 5 is statistically optimal | Proposed (all to confirm) |
+| Dec 1 | **Proposed:** K4-with-Central is the sensitivity solution; K4-without-Central goes in the limitations only (no E-like state; its templates are not from our pipeline) | Proposed (all to confirm) |
+| Dec 1 | **Proposed:** templates are not chosen by predictive performance (same problem as choosing by significance) | Proposed (all to confirm) |
+| Dec 1 | **Proposed:** after the professor's feedback, one FDR-corrected analysis per question with robustness checks as backup; final storyline follows the A1–A6 "overall_analysis" structure (one FDR family per analysis); P2.2 / P2.4 / P2.7 / P2.8 / K4 on one robustness slide | Proposed (all to confirm) |
+| Dec 1 | **Proposed:** Phase 3 primary analysis = ΔAUC of M3 vs. M2 (MoCA < 26; 135 subjects; L2 logistic; repeated stratified 5-fold × 20), no other tests; K4 side by side. Phase 4 core (Oddball / Timing generalization, EEGNet) now required. Remaining Phase 2: finish P2.6 (short), P2.4 interaction permutation, P2.9 slide; P2.5 error trials and P2.1 meta-maps become future work. Final presentation Monday Dec 7 | Proposed (all to confirm) |
 
 ## Blockers
 
@@ -406,7 +588,7 @@ The error-cost links disappear and the RT-cost links weaken to borderline. Not a
 | Nov 16 | P2-B8 FDR family: with all five states (family of 15, `1115 bohyeon/state_prob`) only N2 Δ(C) survives; theta Δ(E) (FDR p 0.044 in P2-B8) does not (0.17). Agree which family is primary | P2-B8, P2.4 | Team | No |
 | Nov 16 | Bohyeon's transition analysis (`1115 bohyeon/transition_prob`) overlaps P2.3 (Seonwoo, pending confirmation); one owner and one method needed | P2.3 | Team | No |
 | Nov 16 | Trial-count confounds in Bohyeon's Nov 15 delivery: raw run counts (`state_observed_runs`) not normalized; transition divergence vs. conflict costs (`JSD_behavior`) explained largely by transition count (see the review note in Phase 2) | P2.5 | Bohyeon | No |
-| Nov 18 | No one is assigned to produce the single-trial state sequences (cue-locked, A–E per sample) that the P2.4 segment-shuffle / Markov surrogates need; Seonwoo's S4 saved probabilities only, `results/labels/` has no trial structure, and P2.3's planned output is a summary table. Specified in `docs/TEAM_TASKS.md` (note after the Phase 2 table); first deliverable of P2.3 | Bohyeon (P2.4 transition surrogates), Seonwoo (P2.3) | Seonwoo to confirm (else Chuong writes the export) | No |
+| Nov 18 | No one is assigned to produce the single-trial state sequences (cue-locked, A–E per sample) that the P2.4 segment-shuffle / Markov surrogates need; Seonwoo's S4 saved probabilities only, `results/labels/` has no trial structure, and P2.3's planned output is a summary table. Specified in `docs/TEAM_TASKS.md` (note after the Phase 2 table); first deliverable of P2.3 | Bohyeon (P2.4 transition surrogates), Seonwoo (P2.3) | Seonwoo to confirm (else Chuong writes the export) | Yes (Dec 1): Seonwoo delivered `p2_3_trial_label_sequences.csv` with P2.3 (`P2_3_Seonwoo/`); verified, used by Bohyeon's P2.4 step 5 |
 
 ## Daily log
 
@@ -434,3 +616,7 @@ The error-cost links disappear and the RT-cost links weaken to borderline. Not a
 | Nov 17 | Chuong | P2.2 part 1 (definitions fixed in config first): E's share of non-C time +1.83 points (FDR q 0.0035), CLR E +0.18 (q 0.0003), E rises relative to B and D; proportional redistribution of C's time explains only about a third of E-up (expected +0.61 vs observed +1.80). Same with blink-cleaned Rest | P2.2 part 2 (spatial correlation over time, second-best labels) |
 | Nov 17 | Chuong | P2.7 done (rules fixed in config first): with blink-cleaned Rest, all RQ1 mixed-model and RQ3 results keep their conclusions (PD less E at rest, q 0.010); without the 9 Simon recordings lacking eye-component removal, P2-B7 holds and P2-B8 keeps N2 Δ(C) (q 0.010) and the C interaction, while three borderline results (q 0.041–0.044) move to 0.059–0.069 with unchanged estimates | P2.2 part 2 |
 | Nov 18 | Chuong | P2.2 part 2 (definitions fixed in config first): mean \|r\| with E rises (+0.007, q 0.012) while C, B, D fall; E samples have C as runner-up less often in Simon (q 0.035), and every state gains E as runner-up, so E-up is not mainly relabelled C frames; E not significant at GFP peaks (p 0.16). Same with blink-cleaned Rest. P2.2 done. P2.9: slide drafted with P2.2 and P2.7 slides (`docs/slides_chuong_final.md`) | Add slides to the shared deck; integration |
+| Nov 30 | Chuong | Bohyeon's P2.4 received (`P2_4_bohyeon/`) and reviewed: steps 1–2 reproduced (≤ 1e-13); N2 Δ(C) PD − control survives Freedman–Lane + max-statistic (p_FWER 0.004), N2 D and theta Δ(E) do not; sign-flip agrees with parametric tests. Transition surrogates (theta E → C excess in both conditions, no group difference) not verifiable: the per-trial sequences and P2.3 tables were not delivered. Two per-subject files with demographics git-ignored. P2.7 figure for slide 2 | Ask for the sequence file and P2.3 code; permutation for the C interaction |
+| Dec 1 | Chuong | Seonwoo's P2.3 and P2.8 received (`P2_3_Seonwoo/`, `P2_8_Seonwoo/`, dated Nov 18) and verified: P2.3 reruns byte-identical and agrees with Bohyeon's independent implementation (3e-14); no C↔E condition difference survives correction. P2.8 rerun gives the same FDR decisions in all 1,013 tests; PSDs match raw EEG (1.5e-13); N2 Δ(C), the C interaction, E-up and Rest E in PD survive alpha / aperiodic adjustment, not in every specification. P2.4 step 5 now verified. Dataset copies, the 427 MB sequence file and per-subject demographic files git-ignored | P2.5 (Minseo, Seonwoo); P2.4 interaction permutation; P2.1 meta-maps |
+| Dec 1 | Chuong | Seonwoo's P2.5 support package (`P2_5_Seonwoo/`) reviewed: all 5 tables reproduce (≤ 2e-12); Δ(E) vs. error rate null (p 0.63); errors 114 ms faster; E rises with RT in congruent trials (possible keypress-timing effect); late-window PD effect is post-selected; error-trial EEG not computed (Minseo's private file unavailable) | Error-trial labels from the repo pipeline; Minseo's P2.5 / P2.6 archive into the repo |
+| Dec 1 | Chuong | Phase 3–4 plan written after the professor's feedback (read-only feasibility checks: Phase 3 sample 135, MoCA < 26 57 / 78; K4 task coverage exists, K4 condition features missing; Oddball 145, Timing 139 with Simon-like rules; back-fitting takes minutes; torch not installed). Final date filled: Dec 7 | Team confirms owners and decisions; config entries |
