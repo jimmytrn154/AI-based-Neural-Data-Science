@@ -1,0 +1,9 @@
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+mne==1.12.1
+pycrostates==0.6.1
+h5py==3.16.0
+scikit-learn==1.7.2
+matplotlib==3.10.9
+PyYAML==6.0.3

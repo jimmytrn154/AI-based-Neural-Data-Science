@@ -1,0 +1,28 @@
+recipient,purpose,path,status,file_count,size_bytes
+Both,Single-trial sequence input,03_results/features/p2_3_trial_label_sequences.csv,INCLUDED,1,437847207
+Both,Trial identity and source mapping,03_results/features/p2_3_trial_index.csv,INCLUDED,1,3257561
+Both,Participant-level P2.3 features,03_results/tables/p2_3_ce_transitions.csv,INCLUDED,1,143476
+Bohyeon,Observed and expected transition benchmarks,03_results/tables/p2_3_transition_details.csv,INCLUDED,1,2134680
+Bohyeon,E-entry origins including unknown origins,03_results/tables/p2_3_E_origins.csv,INCLUDED,1,218072
+Bohyeon,Trial-level N2/theta observed and expected matrices,03_results/intermediate/trial_transition_counts.npz,INCLUDED,1,669920
+Bohyeon,Full epoch context and preserved trial labels,01_data/labels,INCLUDED,137,3025485
+Bohyeon,Primary statistics and family,03_results/tables/p2_3_primary_tests.csv,INCLUDED,1,1268
+Bohyeon,Secondary statistics and family,03_results/tables/p2_3_secondary_tests.csv,INCLUDED,1,3695
+Bohyeon,Fixed sample definitions,03_results/validation/analysis_samples.json,INCLUDED,1,10317
+Both,Source trial metadata,01_data/trial_info,INCLUDED,138,4295943
+Both,Source badEpoch and time metadata,01_data/epoch_metadata,INCLUDED,138,518955
+Both,CSV creation and full verification,02_code/export_trial_sequences.py,INCLUDED,1,13648
+Both,Memory-bounded loader,02_code/trial_sequence_loader.py,INCLUDED,1,1886
+Both,Transition/null definitions and frozen plan,02_code/transition_core.py,INCLUDED,1,7310
+Both,Windows tests and random seeds,02_code/analysis_plan.json,INCLUDED,1,3654
+Both,Full statistical reproduction runner,02_code/run_p2_3.py,INCLUDED,1,16339
+Both,Pinned analysis/export dependencies,02_code/requirements.txt,INCLUDED,1,91
+Chuong,Original extraction context and template,02_code/source_reference/extraction_context,INCLUDED,15,1277740
+Chuong,Pipeline provenance audit,03_results/validation/extraction_provenance_check.json,INCLUDED,1,21159
+Both,New validation report,03_results/validation/trial_sequence_validation.json,INCLUDED,1,1619
+Both,Per-subject source validation,03_results/validation/trial_source_checks.csv,INCLUDED,1,16089
+Both,Per-condition transition comparison,03_results/validation/csv_transition_agreement.csv,INCLUDED,1,34863
+Both,English sequence README,04_docs/TRIAL_SEQUENCES_README_EN.md,INCLUDED,1,8522
+Both,Korean sequence README,04_docs/TRIAL_SEQUENCES_README_KR.md,INCLUDED,1,8318
+Both,Short integration note,04_docs/TEAM_HANDOFF_EN.md,INCLUDED,1,5305
+Both,Figures and fully bilingual Word explanations,03_results/figures,INCLUDED,12,970135

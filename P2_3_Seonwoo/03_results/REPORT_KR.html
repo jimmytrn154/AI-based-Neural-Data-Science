@@ -1,0 +1,81 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>P2.3 C↔E 전이 분석</title><style>body{font-family:Arial,'Malgun Gothic',sans-serif;color:#20313a;max-width:1120px;margin:auto;padding:36px;line-height:1.65}h1{font-size:30px;margin:0 0 12px}h2{margin-top:36px;font-size:22px}table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0}th,td{padding:10px;border-bottom:1px solid #dbe2e6;text-align:left}th{background:#edf3f5}img{max-width:100%;height:auto}.lead{padding:18px;background:#edf5f4;border-left:5px solid #3d8b80}.small{font-size:13px;color:#52636c}a{color:#28648b}code{background:#f2f4f5;padding:2px 5px}</style><body><h1>P2.3 C↔E 전이 분석</h1><p class="small">Seonwoo Kim · 2026-11-18</p><div class="lead"><strong>이번 분석·다중비교 보정 기준에서 직접 C↔E 전이의 조건 차이를 확인하지 못함.</strong><br>137명 · 43,988개 정답 시행 · K=5 · 불일치−일치</div><h2>주 분석</h2><p>주 지표: (관찰 전이 수−기대 전이 수)/전체 전이 수의 조건 차이임. 95% CI는 개별 구간이며, 유의성 판단은 네 검정의 FWER 보정 p 기준임.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>시간창</th>
+      <th>방향</th>
+      <th>조건 차이 (%p)</th>
+      <th>개별 95% CI (%p)</th>
+      <th>FWER p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>N2</td>
+      <td>C → E</td>
+      <td>+0.336</td>
+      <td>[+0.060, +0.627]</td>
+      <td>0.0770</td>
+    </tr>
+    <tr>
+      <td>N2</td>
+      <td>E → C</td>
+      <td>-0.342</td>
+      <td>[-0.629, -0.077]</td>
+      <td>0.0600</td>
+    </tr>
+    <tr>
+      <td>THETA</td>
+      <td>C → E</td>
+      <td>-0.061</td>
+      <td>[-0.226, +0.103]</td>
+      <td>0.9009</td>
+    </tr>
+    <tr>
+      <td>THETA</td>
+      <td>E → C</td>
+      <td>+0.245</td>
+      <td>[+0.046, +0.456]</td>
+      <td>0.0719</td>
+    </tr>
+  </tbody>
+</table><p>기존 C 감소·E 증가를 직접 C→E 증가로 해석할 근거가 확보되지 않았음. 기존 점유량 결과의 무효나 조건 간 동등성을 뜻하지 않음.</p><h2>민감도·보조 분석</h2><p>보조 14개 검정(N=134), 조건별 시행 수를 맞춘 검정(N=137), 전체 18개 검정(N=134) 모두 보정 후 유의하지 않았음. 보조 분석의 제외 3명과 기대 전이 정의는 상세 보고서에 명시함.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Window</th>
+      <th>Direction</th>
+      <th>Main p (N=137)</th>
+      <th>Equal trials p (N=137)</th>
+      <th>18-test p (N=134)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>N2</td>
+      <td>C → E</td>
+      <td>0.0770</td>
+      <td>0.0796</td>
+      <td>0.3831</td>
+    </tr>
+    <tr>
+      <td>N2</td>
+      <td>E → C</td>
+      <td>0.0600</td>
+      <td>0.0580</td>
+      <td>0.2862</td>
+    </tr>
+    <tr>
+      <td>THETA</td>
+      <td>C → E</td>
+      <td>0.9009</td>
+      <td>0.8909</td>
+      <td>0.9993</td>
+    </tr>
+    <tr>
+      <td>THETA</td>
+      <td>E → C</td>
+      <td>0.0719</td>
+      <td>0.0760</td>
+      <td>0.2539</td>
+    </tr>
+  </tbody>
+</table><h2>C–E transition differences</h2><img src="figures/Figure_01_CE_transitions/Figure_01_CE_transitions.png" alt="C–E transition differences"><p class="small"><a href="figures/Figure_01_CE_transitions/Figure_01_CE_transitions.html">Vector figure HTML</a> · <a href="figures/Figure_01_CE_transitions/Figure_01_CE_transitions_Notes.docx">Word explanation</a></p><h2>Origins of E entries</h2><img src="figures/Figure_02_E_origins/Figure_02_E_origins.png" alt="Origins of E entries"><p class="small"><a href="figures/Figure_02_E_origins/Figure_02_E_origins.html">Vector figure HTML</a> · <a href="figures/Figure_02_E_origins/Figure_02_E_origins_Notes.docx">Word explanation</a></p><h2>Directional asymmetry</h2><img src="figures/Figure_03_Directional_asymmetry/Figure_03_Directional_asymmetry.png" alt="Directional asymmetry"><p class="small"><a href="figures/Figure_03_Directional_asymmetry/Figure_03_Directional_asymmetry.html">Vector figure HTML</a> · <a href="figures/Figure_03_Directional_asymmetry/Figure_03_Directional_asymmetry_Notes.docx">Word explanation</a></p><h2>Trial-count sensitivity</h2><img src="figures/Figure_04_Trial_count_sensitivity/Figure_04_Trial_count_sensitivity.png" alt="Trial-count sensitivity"><p class="small"><a href="figures/Figure_04_Trial_count_sensitivity/Figure_04_Trial_count_sensitivity.html">Vector figure HTML</a> · <a href="figures/Figure_04_Trial_count_sensitivity/Figure_04_Trial_count_sensitivity_Notes.docx">Word explanation</a></p><h2>상세 자료</h2><ul><li><a href="REPORT_KR.md">Full report</a></li><li><a href="../04_docs/METHODS_KR.md">Methods and limitations</a></li><li><a href="tables/p2_3_primary_tests.csv">Primary results CSV</a></li><li><a href="tables/p2_3_ce_transitions.csv">Subject-level features CSV</a></li><li><a href="validation/validation_summary.json">Validation summary</a></li></ul><p class="small">P2.4 remains the separate integrated team validation. This report covers P2.3 under the stated method.</p></body></html>

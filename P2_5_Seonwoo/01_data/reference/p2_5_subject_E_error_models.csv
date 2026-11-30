@@ -1,0 +1,6 @@
+n,n_PD,n_Control,predictor,outcome,slope,hc3_se,hc3_ci_low,hc3_ci_high,hc3_p,bootstrap_95_low,bootstrap_95_high,bootstrap_n,r_squared,analysis,covariates
+138,91,47,delta_E_pp,error_inc_pp,0.11819466,0.19172579,-0.25758099,0.49397031,0.53757934,-0.27947148,0.45565758,2000,0.21679942,Primary: sex-complete paired cohort,"PD,age_10,male"
+135,88,47,delta_E_pp,error_inc_pp,0.087246647,0.18175157,-0.26897989,0.44347318,0.63120434,-0.29520855,0.38267594,2000,0.23500691,Sensitivity: intersect P2.3 conflict cohort,"PD,age_10,male"
+138,91,47,delta_E_pp,error_inc_pp,0.11051585,0.20754317,-0.29626129,0.51729298,0.59438271,-0.31280025,0.46267744,2000,0.21693298,Sensitivity: include ΔC,"PD,age_10,male,delta_C_pp"
+138,91,47,delta_E_blinkclean_pp,error_inc_pp,0.089199235,0.19430398,-0.29162956,0.47002803,0.6461835,-0.30805511,0.42696943,2000,0.21582829,Sensitivity: blink-cleaned Rest,"PD,age_10,male"
+138,91,47,rest_cov_E,error_inc_pp,-0.32893881,0.19556891,-0.71224683,0.054369223,0.09257688,-0.71242858,0.076591471,2000,0.23338254,Exploratory: Rest E,"PD,age_10,male"

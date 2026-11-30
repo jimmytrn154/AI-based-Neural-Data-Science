@@ -1,0 +1,41 @@
+run,model,feature,optimizer,converged,n,log_likelihood,random_intercept_variance,warnings
+blink_cleaned_microstates,baseline,cov_A,lbfgs,True,113,-795.8993215329847,42.56904362166592,
+blink_cleaned_microstates,baseline,cov_B,powell,True,113,-756.8383071201836,25.211093878826844,lbfgs: Singular matrix
+blink_cleaned_microstates,baseline,cov_C,powell,True,113,-893.7344898547838,91.48500505445952,lbfgs: Singular matrix
+blink_cleaned_microstates,baseline,cov_D,lbfgs,True,113,-770.7499759713774,42.184350216623635,
+blink_cleaned_microstates,baseline,cov_E,lbfgs,True,113,-716.125699494645,25.06943441645532,
+blink_cleaned_microstates,baseline,meandur_A,lbfgs,True,113,-976.7307112061728,230.0239688336367,
+blink_cleaned_microstates,baseline,meandur_B,lbfgs,True,113,-945.8994559440048,126.53125479817261,Random effects covariance is singular
+blink_cleaned_microstates,baseline,meandur_C,powell,True,113,-1246.8125865050413,1314.6360051788972,lbfgs: Singular matrix
+blink_cleaned_microstates,baseline,meandur_D,powell,True,113,-986.5882693560131,200.53586657017487,lbfgs: Singular matrix
+blink_cleaned_microstates,baseline,meandur_E,powell,True,113,-916.3091183286135,102.34930792672242,lbfgs: Singular matrix
+blink_cleaned_microstates,baseline,occ_A,powell,True,113,-135.5197224440018,0.09772060828351939,lbfgs: Singular matrix
+blink_cleaned_microstates,baseline,occ_B,powell,True,113,-116.75677216767042,0.07286090326766771,lbfgs: Singular matrix
+blink_cleaned_microstates,baseline,occ_C,powell,True,113,-111.03018259792441,0.06497825851079939,lbfgs: Singular matrix
+blink_cleaned_microstates,baseline,occ_D,lbfgs,True,113,-131.86839709331696,0.21461461664833972,
+blink_cleaned_microstates,baseline,occ_E,lbfgs,True,113,-117.70547700498184,0.1580208807039071,
+blink_cleaned_microstates,baseline,gev_A,lbfgs,True,113,-675.7220761194069,14.263400050373983,
+blink_cleaned_microstates,baseline,gev_B,lbfgs,True,113,-675.6443648820732,9.784836169149077,Random effects covariance is singular
+blink_cleaned_microstates,baseline,gev_C,powell,True,113,-918.6152994368806,50.988774387892114,lbfgs: Singular matrix
+blink_cleaned_microstates,baseline,gev_D,powell,True,113,-700.5975221774886,13.39587261750359,lbfgs: Singular matrix
+blink_cleaned_microstates,baseline,gev_E,powell,True,113,-482.7518828607724,2.0029688165757378,lbfgs: Singular matrix
+blink_cleaned_microstates,full,cov_A,lbfgs,True,113,-783.5166204695313,36.83759690058959,
+blink_cleaned_microstates,full,cov_B,lbfgs,True,113,-747.5891037280189,26.608706111354763,
+blink_cleaned_microstates,full,cov_C,powell,True,113,-882.2890367851016,77.21701274360544,lbfgs: Singular matrix
+blink_cleaned_microstates,full,cov_D,lbfgs,True,113,-759.4816329106206,37.93510985527917,
+blink_cleaned_microstates,full,cov_E,lbfgs,True,113,-705.3805738410795,20.18682626245103,
+blink_cleaned_microstates,full,meandur_A,lbfgs,True,113,-969.4133318552151,209.59927400768942,
+blink_cleaned_microstates,full,meandur_B,powell,True,113,-944.5231819247808,128.2352071734023,lbfgs: Singular matrix
+blink_cleaned_microstates,full,meandur_C,powell,True,113,-1234.8924605826742,1075.5189262165277,lbfgs: Singular matrix
+blink_cleaned_microstates,full,meandur_D,lbfgs,True,113,-960.3109369398826,170.84059806110744,
+blink_cleaned_microstates,full,meandur_E,powell,True,113,-901.0020218371828,72.53993580270209,lbfgs: Singular matrix
+blink_cleaned_microstates,full,occ_A,powell,True,113,-120.35719063060048,0.08379523692406787,lbfgs: Singular matrix
+blink_cleaned_microstates,full,occ_B,powell,True,113,-103.06454594973081,0.08033006130597976,lbfgs: Singular matrix
+blink_cleaned_microstates,full,occ_C,powell,True,113,-107.81462810713197,0.06025848712628759,lbfgs: Singular matrix
+blink_cleaned_microstates,full,occ_D,lbfgs,True,113,-123.6034367404443,0.18308365231952817,
+blink_cleaned_microstates,full,occ_E,lbfgs,True,113,-105.48034530430914,0.1291338143942018,
+blink_cleaned_microstates,full,gev_A,lbfgs,True,113,-669.9381609761454,12.554233672723347,Random effects covariance is singular
+blink_cleaned_microstates,full,gev_B,powell,True,113,-671.4209599761139,10.250401406038563,lbfgs: Singular matrix
+blink_cleaned_microstates,full,gev_C,powell,True,113,-909.6788308825214,38.189426793395704,lbfgs: Singular matrix
+blink_cleaned_microstates,full,gev_D,powell,True,113,-682.3641035509675,11.780679620423083,lbfgs: Singular matrix
+blink_cleaned_microstates,full,gev_E,powell,True,113,-477.214089006897,1.8129569129322027,lbfgs: Singular matrix

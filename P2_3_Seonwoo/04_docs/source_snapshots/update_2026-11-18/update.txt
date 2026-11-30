@@ -1,0 +1,12 @@
+Source: https://drive.google.com/file/d/1tCTys8NWiuDQ7gUdGXEADUXgO_2ZATgn/view
+
+Hi both, I updated docs/TEAM_TASKS.md on GitHub (main, commit 74060f9). It fixes a gap for Phase 2.
+
+Problem: Bohyeon's P2.4 segment-shuffle / Markov surrogates need the state sequence (A–E) of every cue-locked trial. Nobody was assigned to produce these. Seonwoo's S4 saved state probabilities, not labels. The files in results/labels/ are continuous recordings with no trial structure. P2.3's planned output is only a summary table.
+
+Proposal: Seonwoo makes them as the first step of P2.3, since he wrote S4 and P2.3 needs the same sequences. They are one file, results/features/p2_3_trial_label_sequences.csv. The columns, trial rules and processing are in the new note "Single-trial state sequences" below the Phase 2 table. In short:
+
+one row per sample, with subject_id, trial, sample, time_ms, label (A–E, or −1 for unlabelled), condition, accuracy, rt_ms;
+the same trial filters and processing as the Simon conditions in config.yaml: 2–20 Hz, resample to 250 Hz, K = 5 back-fit;
+no group, age or sex, so it can be committed;
+send the script and a short README with it.

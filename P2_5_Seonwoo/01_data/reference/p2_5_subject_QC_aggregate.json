@@ -1,0 +1,18 @@
+{
+  "metadata_subjects": 149,
+  "task_feature_subjects": 149,
+  "behavior_subjects": 147,
+  "complete_rest_simon_E": 139,
+  "primary_covariate_complete_subjects": 138,
+  "primary_group_counts": {
+    "PD": 91,
+    "Control": 47
+  },
+  "P2_3_shared_subjects": 135,
+  "unadjusted_spearman_r": 0.0334490159438628,
+  "unadjusted_spearman_p": 0.6969271268091232,
+  "E_coverage_units": "percentage points (0-100), not proportions",
+  "error_rate_units": "percentage points (100 * errors/responded)",
+  "sample_note": "Primary adjusts for PD status, age, sex; P2.3 intersection is strictly sensitivity",
+  "private_file_not_for_public_git": "private_results/subject_level_private_DO_NOT_UPLOAD.csv"
+}

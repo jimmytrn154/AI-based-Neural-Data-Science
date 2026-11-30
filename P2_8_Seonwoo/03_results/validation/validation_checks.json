@@ -1,0 +1,27 @@
+{
+  "B8_9_reference_tests": {
+    "status": "PASS",
+    "max_estimate_error_pp": 8.909539772616881e-15
+  },
+  "RQ1_20_Wilcoxon_reference_tests": {
+    "status": "PASS",
+    "n": 139
+  },
+  "RQ1_60_mixed_reference_terms": {
+    "status": "PASS",
+    "n": 138,
+    "max_estimate_error": 2.0548007739762397e-12,
+    "max_p_error": 1.1521780932277625e-05
+  },
+  "FDR_family_sizes_and_values": "PASS",
+  "matched_samples_and_centered_mean_identity": "PASS",
+  "converged_mixed_fits": 100,
+  "EEG_only_features_and_absent_alpha": "PASS",
+  "synthetic_spectral_parameter_recovery": {
+    "status": "PASS",
+    "recovered_cf_hz": 10.001883117186853,
+    "recovered_exponent": 1.701878873327944
+  },
+  "149_channel_PSDs_checked_against_SciPy": "PASS",
+  "status": "PASS"
+}

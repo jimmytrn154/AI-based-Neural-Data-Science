@@ -1,0 +1,30 @@
+[
+  {
+    "figure": 1,
+    "paired_content_blocks": 19,
+    "korean_and_english_blocks_equal": true,
+    "numeric_table_shared": true,
+    "all_text_pairs_complete": true
+  },
+  {
+    "figure": 2,
+    "paired_content_blocks": 18,
+    "korean_and_english_blocks_equal": true,
+    "numeric_table_shared": true,
+    "all_text_pairs_complete": true
+  },
+  {
+    "figure": 3,
+    "paired_content_blocks": 19,
+    "korean_and_english_blocks_equal": true,
+    "numeric_table_shared": true,
+    "all_text_pairs_complete": true
+  },
+  {
+    "figure": 4,
+    "paired_content_blocks": 19,
+    "korean_and_english_blocks_equal": true,
+    "numeric_table_shared": true,
+    "all_text_pairs_complete": true
+  }
+]

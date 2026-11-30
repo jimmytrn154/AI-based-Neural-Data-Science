@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "figure_folders": 4,
+  "files_per_figure": [
+    "PNG 600 dpi",
+    "standalone vector HTML",
+    "Word with equivalent Korean and English sections"
+  ],
+  "docx_pages_each": 2,
+  "all_eight_docx_pages_visually_reviewed": true,
+  "all_four_figures_visually_reviewed": true,
+  "figure3_all_CIs_within_axes": true,
+  "signed_download_urls_in_package": false,
+  "replay": "PSD fitting and primary/sensitivity statistics exactly reproduced in a separate output directory",
+  "clinical_columns_in_spectral_table": false,
+  "raw_EEG_included": false,
+  "exact_analysis_PSDs_included": true,
+  "root_folders": {
+    "03_results": 32,
+    "01_data": 15,
+    "02_code": 16,
+    "04_docs": 12
+  }
+}

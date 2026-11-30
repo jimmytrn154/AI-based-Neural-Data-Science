@@ -1,0 +1,12 @@
+test_exact_dp_against_all_valid_words_up_to_length_seven (__main__.TransitionTests.test_exact_dp_against_all_valid_words_up_to_length_seven) ... ok
+test_missing_breaks_and_no_self_edges (__main__.TransitionTests.test_missing_breaks_and_no_self_edges) ... ok
+test_origins_include_censored_segments (__main__.TransitionTests.test_origins_include_censored_segments) ... ok
+test_sampler_preserves_counts_and_no_self (__main__.TransitionTests.test_sampler_preserves_counts_and_no_self) ... ok
+test_t_and_adjustment (__main__.TransitionTests.test_t_and_adjustment) ... ok
+test_trials_must_not_be_joined (__main__.TransitionTests.test_trials_must_not_be_joined) ... ok
+test_undefined_is_nan (__main__.TransitionTests.test_undefined_is_nan) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.332s
+
+OK

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "revision": "Source-validated trial sequences and accessible fully paired figure notes",
+  "date": "2026-11-18",
+  "source_task_commit": "74060f948c602ea68cdab2ed488f7fc97823b43f",
+  "required_handoff_items_present": 27,
+  "subjects": 137,
+  "trials": 43988,
+  "sample_rows": 11040988,
+  "source_TSVs": 137,
+  "source_epoch_metadata_files": 137,
+  "preserved_scientific_files": 160,
+  "original_figures_PNG_HTML_unchanged": true,
+  "original_statistical_tables_and_intermediates_unchanged": true,
+  "word_documents": 4,
+  "pages_per_document": 6,
+  "korean_english_content_fully_paired": true,
+  "all_word_pages_visually_reviewed": true,
+  "figure_directory_contents": "one PNG, one standalone HTML, one Word per figure",
+  "validation_reports": [
+    "trial_sequence_validation.json",
+    "extraction_provenance_check.json",
+    "unchanged_scientific_files.json",
+    "figure_notes_review.json"
+  ],
+  "historical_validation": "previous_figure_revision_validation.json preserves the preceding figure-only revision record",
+  "raw_EEG_refitted": false,
+  "clinical_demographics_in_new_export": false,
+  "error_trial_labels_included": false,
+  "external_messages_sent": false,
+  "GitHub_modified": false
+}

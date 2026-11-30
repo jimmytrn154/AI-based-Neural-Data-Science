@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "extracted_zip_only": true,
+  "executed_from_unrelated_directory": true,
+  "file_inventory": {
+    "status": "PASS",
+    "checked_files": 204,
+    "failures": []
+  },
+  "scientific_tables": [
+    {
+      "file": "p2_3_E_origins.csv",
+      "byte_identical": true,
+      "sha256": "e337766ed2ad0fed46d484d830253f6525341562dcb3719d22d67ca750d95474"
+    },
+    {
+      "file": "p2_3_ce_transitions.csv",
+      "byte_identical": true,
+      "sha256": "1478e4c2bd28abdc74c989588f67381e3759ccdd6c8d9abe29a850c21980a63b"
+    },
+    {
+      "file": "p2_3_equal_trial_sensitivity.csv",
+      "byte_identical": true,
+      "sha256": "ef3a1a4c7a2710a1048ae86256a3adbaf28a8f24acb3a1312ff1a67ceecc44df"
+    },
+    {
+      "file": "p2_3_equal_trial_subject_features.csv",
+      "byte_identical": true,
+      "sha256": "753740984e1ecb978b5a732b7c8c9d4c14c7e649fa528cbc19ea6393118bbeb8"
+    },
+    {
+      "file": "p2_3_global18_sensitivity.csv",
+      "byte_identical": true,
+      "sha256": "93cb6ee2b977b8f2eb44412a9a8da98bf283cd3f1bb33510a7755d00c1040b5a"
+    },
+    {
+      "file": "p2_3_primary_tests.csv",
+      "byte_identical": true,
+      "sha256": "4e64b8b5610bbc996d165a2453d93b3b42660feb9c8ff24a41df4ae522b9ee6b"
+    },
+    {
+      "file": "p2_3_secondary_tests.csv",
+      "byte_identical": true,
+      "sha256": "62ce337a2f373809d138ae6082330203a8fcfbc8ee52e8821a300e9799e45536"
+    },
+    {
+      "file": "p2_3_subject_qc.csv",
+      "byte_identical": true,
+      "sha256": "15d368f87934765e50d4d84a1cc4cc3eef158f7048b15ada82431594a710eaf2"
+    },
+    {
+      "file": "p2_3_transition_details.csv",
+      "byte_identical": true,
+      "sha256": "980a30b9280f487ade2d8e63c06fa3fc4e015b3910187c15445185b6cbec7d5d"
+    }
+  ],
+  "intermediate_arrays": [
+    {
+      "file": "signflip_maxT_nulls.npz",
+      "all_arrays_identical": true,
+      "arrays_checked": 4
+    },
+    {
+      "file": "trial_transition_counts.npz",
+      "all_arrays_identical": true,
+      "arrays_checked": 9
+    }
+  ],
+  "figures": [
+    {
+      "file": "seonwoo_p2_3_E_origins.png",
+      "byte_identical": true
+    },
+    {
+      "file": "seonwoo_p2_3_ce_transitions.png",
+      "byte_identical": true
+    },
+    {
+      "file": "seonwoo_p2_3_directional_asymmetry.png",
+      "byte_identical": true
+    },
+    {
+      "file": "seonwoo_p2_3_trial_balance.png",
+      "byte_identical": true
+    }
+  ],
+  "html_links": [
+    {
+      "file": "REPORT_EN.html",
+      "local_links": 9,
+      "missing": []
+    },
+    {
+      "file": "REPORT_KR.html",
+      "local_links": 9,
+      "missing": []
+    }
+  ],
+  "note": "Generated run time and elapsed-time metadata are intentionally not compared. No original archive or network is needed for the reproduced analysis."
+}

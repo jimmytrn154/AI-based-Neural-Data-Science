@@ -1,0 +1,61 @@
+run,model,feature,optimizer,converged,n,log_likelihood,random_intercept_variance,warnings
+primary,baseline,cov_A,lbfgs,True,113,-793.2691129199559,43.43755027545322,
+primary,baseline,cov_B,powell,True,113,-755.8819191041648,25.500462476808032,lbfgs: Singular matrix
+primary,baseline,cov_C,lbfgs,True,113,-893.1861676910523,96.3006863359513,
+primary,baseline,cov_D,lbfgs,True,113,-772.7553055841113,42.25132458597074,
+primary,baseline,cov_E,lbfgs,True,113,-713.0375993323166,25.205615518336142,
+primary,baseline,meandur_A,lbfgs,True,113,-976.2965093325499,228.74108802970147,
+primary,baseline,meandur_B,powell,True,113,-949.3994010805018,125.84631585106304,lbfgs: Singular matrix
+primary,baseline,meandur_C,lbfgs,True,113,-1246.785936832896,1523.6200511427548,Random effects covariance is singular
+primary,baseline,meandur_D,powell,True,113,-987.0816030387887,200.79838321665295,lbfgs: Singular matrix
+primary,baseline,meandur_E,powell,True,113,-913.9576732827657,102.33292278714838,lbfgs: Singular matrix
+primary,baseline,occ_A,powell,True,113,-132.534666455992,0.1010082686580476,lbfgs: Singular matrix
+primary,baseline,occ_B,powell,True,113,-111.59481500847369,0.07469812729761535,lbfgs: Singular matrix
+primary,baseline,occ_C,powell,True,113,-108.78805078937842,0.06270770367009025,lbfgs: Singular matrix
+primary,baseline,occ_D,lbfgs,True,113,-135.31392875098686,0.21481437776542042,
+primary,baseline,occ_E,lbfgs,True,113,-115.86766106009975,0.158418986486624,
+primary,baseline,gev_A,lbfgs,True,113,-675.0116866388548,13.724042308521671,
+primary,baseline,gev_B,powell,True,113,-685.4161706864279,9.141978134555048,lbfgs: Singular matrix
+primary,baseline,gev_C,powell,True,113,-922.6520918581939,62.47342254166563,lbfgs: Singular matrix
+primary,baseline,gev_D,powell,True,113,-699.9850900935198,13.374384711847364,lbfgs: Singular matrix
+primary,baseline,gev_E,powell,True,113,-483.0477109102321,1.9853615648699012,lbfgs: Singular matrix
+primary,full,cov_A,lbfgs,True,113,-780.9756107870153,36.87142021949788,
+primary,full,cov_B,lbfgs,True,113,-746.9736035463159,26.73557358507805,
+primary,full,cov_C,powell,True,113,-880.3704649008566,79.41151717822868,lbfgs: Singular matrix
+primary,full,cov_D,lbfgs,True,113,-760.683828821866,38.03415683496915,
+primary,full,cov_E,lbfgs,True,113,-702.149841993765,20.489639456108918,
+primary,full,meandur_A,lbfgs,True,113,-968.9745010019976,208.13327244721194,
+primary,full,meandur_B,powell,True,113,-948.116079585114,127.5669954693472,lbfgs: Singular matrix
+primary,full,meandur_C,lbfgs,True,113,-1233.5105815979452,1219.3185475743153,Random effects covariance is singular
+primary,full,meandur_D,lbfgs,True,113,-960.2224988461369,171.07274072416666,
+primary,full,meandur_E,powell,True,113,-898.5098380938787,72.68422300629364,lbfgs: Singular matrix
+primary,full,occ_A,powell,True,113,-117.23275551476854,0.08395490058939069,lbfgs: Singular matrix
+primary,full,occ_B,lbfgs,True,113,-97.60587739278083,0.0807056751298984,
+primary,full,occ_C,lbfgs,True,113,-105.4216103748031,0.05818850527745974,Random effects covariance is singular
+primary,full,occ_D,lbfgs,True,113,-126.64426205047312,0.1835601754486752,
+primary,full,occ_E,lbfgs,True,113,-103.39182795503461,0.13050813189204027,
+primary,full,gev_A,powell,True,113,-669.700339248903,12.183553680884435,lbfgs: Singular matrix
+primary,full,gev_B,powell,True,113,-682.985418201283,9.458977977736966,lbfgs: Singular matrix
+primary,full,gev_C,powell,True,113,-910.1249965581396,43.96281757225525,lbfgs: Singular matrix
+primary,full,gev_D,lbfgs,True,113,-681.8087937857954,11.740614408325605,Random effects covariance is singular
+primary,full,gev_E,powell,True,113,-477.49580000290166,1.791113113263478,lbfgs: Singular matrix
+original_reference,baseline,cov_A,lbfgs,True,138,-970.455067130641,42.35637676829428,
+original_reference,baseline,cov_B,powell,True,138,-936.1943805386964,27.24240776047623,lbfgs: Singular matrix
+original_reference,baseline,cov_C,lbfgs,True,138,-1094.818108835611,87.00832060661743,Random effects covariance is singular
+original_reference,baseline,cov_D,lbfgs,True,138,-939.5645515322196,41.38115619669457,
+original_reference,baseline,cov_E,lbfgs,True,138,-895.4082958450447,23.24602536047321,
+original_reference,baseline,meandur_A,lbfgs,True,138,-1190.4739655072808,227.00078740082205,
+original_reference,baseline,meandur_B,powell,True,138,-1169.8226243229306,142.19035008289447,lbfgs: Singular matrix
+original_reference,baseline,meandur_C,powell,True,138,-1516.7942223019052,1377.943352282286,lbfgs: Singular matrix
+original_reference,baseline,meandur_D,powell,True,138,-1192.2418530299435,184.61610927048494,lbfgs: Singular matrix
+original_reference,baseline,meandur_E,powell,True,138,-1143.178453937513,95.07872519539586,lbfgs: Singular matrix
+original_reference,baseline,occ_A,powell,True,138,-163.4506862532562,0.0957315038975071,lbfgs: Singular matrix
+original_reference,baseline,occ_B,powell,True,138,-141.42990193052788,0.07883106258047419,lbfgs: Singular matrix
+original_reference,baseline,occ_C,powell,True,138,-144.69299300144644,0.06342999378707134,lbfgs: Singular matrix
+original_reference,baseline,occ_D,lbfgs,True,138,-167.23079470869607,0.20915084835310804,
+original_reference,baseline,occ_E,lbfgs,True,138,-153.21227187628165,0.1483512927205635,
+original_reference,baseline,gev_A,powell,True,138,-828.3309372994047,11.764374526998477,lbfgs: Singular matrix
+original_reference,baseline,gev_B,powell,True,138,-833.7828551441539,8.136880196593463,lbfgs: Singular matrix
+original_reference,baseline,gev_C,powell,True,138,-1139.6518197191915,65.84727636129989,lbfgs: Singular matrix
+original_reference,baseline,gev_D,powell,True,138,-846.8264614495456,12.898060891080451,lbfgs: Singular matrix
+original_reference,baseline,gev_E,powell,True,138,-605.2620090272583,1.7807272854002583,lbfgs: Singular matrix

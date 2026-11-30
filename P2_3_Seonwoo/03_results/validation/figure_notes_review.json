@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "documents": [
+    {
+      "file": "03_results/figures/Figure_01_CE_transitions/Figure_01_CE_transitions_Notes.docx",
+      "sha256": "66998254b79e1c5a1d12e013b00afeb735bde6b7306d81c3e5a89cb135c834ef",
+      "pages": 6,
+      "korean_pages": [
+        1,
+        2,
+        3
+      ],
+      "english_pages": [
+        4,
+        5,
+        6
+      ],
+      "all_pages_rendered_and_visually_inspected": true,
+      "clipping_or_overlap_observed": false,
+      "paired_translation_content_reviewed": true,
+      "numbers_generated_from_saved_result_tables": true
+    },
+    {
+      "file": "03_results/figures/Figure_02_E_origins/Figure_02_E_origins_Notes.docx",
+      "sha256": "44f5bcbe3f0dba7d7469153f5f5034f607e76c9be9c37996a69681db7bd906e8",
+      "pages": 6,
+      "korean_pages": [
+        1,
+        2,
+        3
+      ],
+      "english_pages": [
+        4,
+        5,
+        6
+      ],
+      "all_pages_rendered_and_visually_inspected": true,
+      "clipping_or_overlap_observed": false,
+      "paired_translation_content_reviewed": true,
+      "numbers_generated_from_saved_result_tables": true
+    },
+    {
+      "file": "03_results/figures/Figure_03_Directional_asymmetry/Figure_03_Directional_asymmetry_Notes.docx",
+      "sha256": "21bf23e4782bbed8eb5572f5359216ed6700776ba299664c42d88479cbd844ce",
+      "pages": 6,
+      "korean_pages": [
+        1,
+        2,
+        3
+      ],
+      "english_pages": [
+        4,
+        5,
+        6
+      ],
+      "all_pages_rendered_and_visually_inspected": true,
+      "clipping_or_overlap_observed": false,
+      "paired_translation_content_reviewed": true,
+      "numbers_generated_from_saved_result_tables": true
+    },
+    {
+      "file": "03_results/figures/Figure_04_Trial_count_sensitivity/Figure_04_Trial_count_sensitivity_Notes.docx",
+      "sha256": "416d3af99ea2ad89cc4fe90433900ca752ec78154011f5f529df8974264c170a",
+      "pages": 6,
+      "korean_pages": [
+        1,
+        2,
+        3
+      ],
+      "english_pages": [
+        4,
+        5,
+        6
+      ],
+      "all_pages_rendered_and_visually_inspected": true,
+      "clipping_or_overlap_observed": false,
+      "paired_translation_content_reviewed": true,
+      "numbers_generated_from_saved_result_tables": true
+    }
+  ]
+}

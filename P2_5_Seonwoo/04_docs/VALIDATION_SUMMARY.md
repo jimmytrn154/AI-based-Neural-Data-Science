@@ -1,0 +1,2 @@
+# Validation
+137/137 participant joins passed; 43,988 correct labels matched original eligibility, row, condition and RT. 52,306 original trial table rows; 3,455 eligible incongruent error rows have metadata but no labels. Proxy aggregate replay and common-cohort regression replay both pass tolerance 1e−7. Group model N=136 (89 PD/47 Control); subject model N=135. Error EEG refit is not executed; optional raw stage only syntax checked. No participant-level result rows in this ZIP. `analysis_validation.json` records exact input hashes.

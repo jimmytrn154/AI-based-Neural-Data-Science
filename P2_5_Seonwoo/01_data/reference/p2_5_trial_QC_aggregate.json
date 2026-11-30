@@ -1,0 +1,19 @@
+{
+  "trial_source_subjects": 146,
+  "late_E_definition": "[464,576) ms among labeled EEG samples",
+  "correct_vs_error_restricted": "Incongruent, responded, nonbad; within-subject FE; error and correct both present",
+  "correct_vs_error_warning": "Selection of [464,576) window was post-hoc on same data; exploratory",
+  "unobserved_sub_C046": "Original user trialwise table covers 136/137 conflict cohort; P2.3 NPZ has correct-only trials and cannot replace error epochs",
+  "trial_models": [
+    {
+      "analysis": "Within-incongruent error vs correct, participant FE",
+      "n_subjects": 135,
+      "n_trials": 24213
+    },
+    {
+      "analysis": "Subject-paired late E PD vs Control interaction (adjusted)",
+      "n_subjects": 135,
+      "n_trials": 43279
+    }
+  ]
+}

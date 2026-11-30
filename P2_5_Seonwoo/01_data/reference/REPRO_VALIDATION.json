@@ -1,0 +1,21 @@
+{
+  "check_date": "2026-11-18",
+  "notebook_cells": 15,
+  "code_sources_match_exactly": true,
+  "privacy_aggregate_csv_check_pass": true,
+  "output_tables_verified": {
+    "subject_rows": 5,
+    "trial_rows": 2,
+    "response_proxy_rows": 6
+  },
+  "synthetic_or_input_QC": "Inputs 149/139/138/135 and original Simon rates verified by code/test_p2_5_core.py",
+  "analysis_recomputed_here": true,
+  "true_raw_eeg_reprocessing_done": false,
+  "P2_4_finished": false,
+  "limitations": [
+    "postselected late-E window",
+    "observational exploratory models",
+    "response proxy not original response-locked analysis",
+    "P2.4 pending"
+  ]
+}

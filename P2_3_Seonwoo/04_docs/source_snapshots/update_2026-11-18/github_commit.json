@@ -1,0 +1,30 @@
+{
+  "sha": "74060f948c602ea68cdab2ed488f7fc97823b43f",
+  "url": "https://github.com/jimmytrn154/AI-based-Neural-Data-Science/commit/74060f948c602ea68cdab2ed488f7fc97823b43f",
+  "commit": {
+    "author": {
+      "name": "jimmytrn154",
+      "email": "125101569+jimmytrn154@users.noreply.github.com",
+      "date": "2026-11-18T02:39:35Z"
+    },
+    "committer": {
+      "name": "jimmytrn154",
+      "email": "125101569+jimmytrn154@users.noreply.github.com",
+      "date": "2026-11-18T02:39:35Z"
+    },
+    "message": "docs: assign single-trial state sequences to P2.3 (needed by P2.4 surrogates)\n\nNobody was producing per-trial A-E sequences. Added as the first P2.3\ndeliverable (file, columns, processing rules) and logged in Blockers.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>",
+    "tree": {
+      "sha": "cfb8319c20ca4f8d4032bfb6c5e91bbd9851d10b",
+      "url": "https://api.github.com/repos/jimmytrn154/AI-based-Neural-Data-Science/git/trees/cfb8319c20ca4f8d4032bfb6c5e91bbd9851d10b"
+    },
+    "url": "https://api.github.com/repos/jimmytrn154/AI-based-Neural-Data-Science/git/commits/74060f948c602ea68cdab2ed488f7fc97823b43f",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  }
+}

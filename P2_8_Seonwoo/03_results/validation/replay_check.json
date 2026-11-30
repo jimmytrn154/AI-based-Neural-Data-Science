@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "file": "p2_8_alpha_control_tests.csv",
+      "rows": 1013,
+      "status": "exact match"
+    },
+    {
+      "file": "p2_8_covariate_vif.csv",
+      "rows": 6,
+      "status": "exact match"
+    },
+    {
+      "file": "p2_8_exclusion_ledger.csv",
+      "rows": 149,
+      "status": "exact match"
+    },
+    {
+      "file": "p2_8_leave_one_out.csv",
+      "rows": 999,
+      "status": "exact match"
+    },
+    {
+      "file": "p2_8_mixed_model_diagnostics.csv",
+      "rows": 60,
+      "status": "exact match"
+    },
+    {
+      "file": "p2_8_model_comparison.csv",
+      "rows": 423,
+      "status": "exact match"
+    },
+    {
+      "file": "p2_8_rest_spectral.csv",
+      "rows": 149,
+      "status": "exact match"
+    },
+    {
+      "file": "p2_8_sample_flow.csv",
+      "rows": 35,
+      "status": "exact match"
+    },
+    {
+      "file": "p2_8_sample_membership.csv",
+      "rows": 4093,
+      "status": "exact match"
+    },
+    {
+      "file": "p2_8_spectral_fits_long.csv",
+      "rows": 596,
+      "status": "exact match"
+    },
+    {
+      "file": "rest_spectral_models.npz",
+      "status": "all arrays exactly match"
+    }
+  ]
+}

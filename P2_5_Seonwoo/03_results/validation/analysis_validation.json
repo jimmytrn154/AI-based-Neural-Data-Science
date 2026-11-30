@@ -1,0 +1,19 @@
+{
+  "participants": 137,
+  "retained_correct_trials": 43988,
+  "all_trial_table_rows": 52306,
+  "eligible_incongruent_error_trials_with_metadata_only": 3455,
+  "metadata_alignment_checks_pass": 137,
+  "sex_complete_group_model_n": 136,
+  "subject_model_n": 135,
+  "proxy_prior_reproduced": true,
+  "subject_common_model_prior_reproduced": true,
+  "error_EEG_label_available": false,
+  "new_error_EEG_model_run": false,
+  "source_archives_sha256": {
+    "P2_3_Seonwoo_Team_Handoff_Updated.zip": "88affeb44e785c9a55879f02efe3a119f139f2a08a619e8357ca79f7f544775f",
+    "P2_8_Seonwoo_Team_Handoff.zip": "b8cadf9c0e89c68ca85d39902c956e48087c6f499cdf472af2f605bcb38b1453"
+  },
+  "p2_4_fixed_cohort_match": true,
+  "raw_error_refit_syntax_checked_only": true
+}

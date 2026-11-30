@@ -1,0 +1,194 @@
+# =============================================================
+# BME54701 project — shared configuration (Phase 1)
+# Decided Oct 20, 2026. Change ONLY by team agreement, and log
+# every change in PROGRESS.md (decision log).
+# =============================================================
+
+paths:
+  data_root: "/Users/trananhchuong/OneDrive - VINACADEMY LLC/AI-based Neural Data Science/Dataset_ALL"      # each person sets their own local path
+  results: "results"
+
+random_seed: 42                           # k-means, permutations, bootstrap, CV
+
+# -------------------------------------------------------------
+# 1. Subject selection (fixed BEFORE looking at results)
+# -------------------------------------------------------------
+subjects:
+  id_column: "subject_id"                 # never use orig_* columns
+  max_interpolated_channels: 6            # drop recording if EEG.etc.iowa.nInterp > 6
+  rest:
+    require: "has_rest == 1"
+    blink_sensitivity_flag: "nICremoved == 0"   # keep, but rerun Rest results without them
+  simon:
+    require: "has_simon == 1"
+    allowed_trial_status: ["ok", "partial"]     # drop "exclude"
+    min_trials_per_condition: 40                # after trial filtering; else drop from condition analyses
+  rest_vs_simon: "subjects passing BOTH the rest and simon rules"
+  clinical:
+    missing_moca: "drop from MoCA analyses only"
+    conflicting_sex_values: "treat as missing (e.g. 'F|M'); drop only from models with sex as covariate"
+    updrs: "PD group only"
+
+# -------------------------------------------------------------
+# 2. Preprocessing for microstates
+# -------------------------------------------------------------
+preprocessing:
+  bandpass_hz: [2.0, 20.0]                # MNE default zero-phase FIR; changed from 1-40 Hz on Oct 22 (muscle)
+  resample_hz: 250
+  reference: "average (already applied)"
+  continuous_segment: "whole recording"
+
+# -------------------------------------------------------------
+# 3. Microstate clustering
+# -------------------------------------------------------------
+microstates:
+  gfp_peak_outlier_sd: 3                  # drop GFP peaks > mean + 3 SD, per recording; mean and SD over the GFP values at the peaks
+  min_peak_distance_samples: 1            # pycrostates default: every local GFP maximum is a peak
+  peaks_per_subject_per_task: "min(n_rest, n_simon, 3000)"   # random sample, equal for both tasks
+  two_level_clustering: true              # individual k-means -> cluster individual maps at group level
+  algorithm: "modified k-means (polarity-invariant)"
+  n_init: 100
+  max_iter: 300
+  draft_templates:
+    n_subjects: 15                        # random sample stratified by group
+    k: 4
+  k_range: [4, 5, 6, 7]
+  primary_k: 5                            # Oct 23 team decision (decision log): only K = 5 recovers canonical A-D (r >= 0.97 with draft) with E separate; GEV gains flatten after K = 5. The rule below gave K = 4 (kept as sensitivity)
+  k_selection: >
+    Best mean rank across silhouette and Calinski-Harabasz (higher is
+    better); ties -> smaller K. Always report K = 4 and K = 5 as well.
+    Davies-Bouldin and Dunn were in the original rule but are degenerate with
+    pycrostates' distance (|1/r| - 1 explodes for near-orthogonal maps:
+    Davies-Bouldin ~1e15, Dunn ~0 at every K), so they are excluded (Oct 23).
+  k_selection_scores: ["silhouette", "calinski_harabasz"]
+  state_labels: "match maps to canonical A-D (E...) by visual inspection; fixed once, used everywhere"
+  labeling: "one-to-one (Hungarian) matching by polarity-invariant spatial correlation with the approved draft A-D; extra maps named E, F, G in order of explained variance; then visual confirmation"
+  confirmed_labels:                       # Oct 23, visually confirmed
+    5: ["A", "B", "C", "D", "E"]          # E = central maximum with opposite-sign temporal edges
+    4: ["A", "B", "C", "Central"]         # sensitivity; C at K = 4 includes canonical D
+  sensitivity_only_k: [6, 7]              # automatic labels, not confirmed
+  recording_qc:                           # added Oct 22
+    measure: "template GEV (recording's GFP peaks fitted to the group templates)"
+    robust_z: "(x - median) / (1.4826 * MAD), per task across recordings"
+    exclude_if_z_below: -3                # exclude that RECORDING from microstate analyses
+    procedure: "fit on full cohort -> flag -> refit once without flagged recordings -> stop"
+    log_excluded: ["subject_id", "group", "moca"]
+    sensitivity: "repeat analyses with the excluded recordings included"
+    per_k: true                           # QC applied separately for each K (template GEV depends on that K's templates)
+    refit_excludes: "subject"             # a subject with any flagged recording is left out of the template refit; its unflagged recordings are still back-fitted
+    gev_peaks: "all"                      # QC GEV uses all of a recording's GFP peaks (after the 3 SD cut), not the 3000-peak sample
+  backfit:
+    min_segment_length_samples: 5         # = 20 ms at 250 Hz
+    reject_edges: true
+    # Temporal smoothing (added Oct 22), values from the pycrostates 0.6.1
+    # segmentation tutorial (tutorials/segmentation/00_segmentation.py, tag 0.6.1):
+    # predict(raw, factor=10, half_window_size=10, min_segment_length=5, reject_edges=True).
+    # (The group-level tutorial uses half_window_size=8; we follow the segmentation one.)
+    smoothing_factor: 10                  # pycrostates `factor`; 0 = no smoothing (sensitivity analysis)
+    smoothing_half_window_samples: 10     # pycrostates `half_window_size`; window = 21 samples = 84 ms at 250 Hz
+  metrics: ["mean_duration", "occurrence", "coverage", "gev", "transition_matrix_no_self"]
+
+# -------------------------------------------------------------
+# 3b. Behavior (results/features/behavior.csv; confirmed Oct 24)
+# -------------------------------------------------------------
+behavior:
+  subjects: "trials_simon in subjects.simon.allowed_trial_status"
+  rt: "mean beh_rt (ms) over correct trials (beh_accuracy == 1); no RT limit for behavior features"
+  error_rate_primary: "errors / responded trials (beh_accuracy == 2 over beh_accuracy in {1, 2}): simon_err_con, simon_err_inc, simon_effect_err"
+  error_rate_guide: "errors / all trials (Dataset Guide definition): simon_err_con_all, simon_err_inc_all, simon_effect_err_all"
+  trial_counts: "simon_n_con / simon_n_inc count all trials of the condition; simon_nresp_con / simon_nresp_inc count responded trials"
+
+# -------------------------------------------------------------
+# 4. Simon condition-level analysis
+# -------------------------------------------------------------
+simon_conditions:
+  epochs: "lock-cue (ready-made)"
+  keep_trials: "beh_accuracy == 1 AND NOT badEpoch AND 150 <= beh_rt <= 1500 ms"
+  filter: "2-20 Hz (preprocessing.bandpass_hz) on the full -1.0 to 2.5 s epoch, then crop; applies to any epochs back-fitted to the templates, incl. the recovery pilot"
+  resample_before_backfit_hz: 250         # confirmed Oct 24: filter, then resample to preprocessing.resample_hz, then back-fit (as for the templates)
+  analysis_window_ms: [-200, 800]
+  erp_plot_lowpass_hz: 30                 # for ERP figures only
+  windows_ms:
+    n2: [200, 350]
+    theta: [400, 750]
+  permutation_test:
+    type: "paired cluster-based"
+    n_permutations: 5000
+    cluster_forming_p: 0.05
+
+# -------------------------------------------------------------
+# 5. Recovery pilot (exploratory)
+# -------------------------------------------------------------
+recovery:
+  epochs: "lock-resp (ready-made)"
+  filter: "same as simon_conditions.filter (2-20 Hz before back-fitting)"
+  baseline: "subject's mean state probabilities, cue-locked -200 to 0 ms"
+  reliability: "split-half (odd/even trials), Spearman-Brown corrected"
+  keep_if_reliability_at_least: 0.5
+
+# -------------------------------------------------------------
+# 6. Statistics
+# -------------------------------------------------------------
+statistics:
+  alpha: 0.05                             # two-sided
+  fdr: "Benjamini-Hochberg, q = 0.05, within each family (RQ1, RQ2, RQ3)"
+  primary_features:
+    - "reorganization_index (Jensen-Shannon, rest vs simon transitions)"
+    - "coverage_change per state (simon - rest)"
+    - "mean_duration per state (rest and simon)"
+    - "conflict_effect per window (n2, theta)"
+  within_subject: "Wilcoxon signed-rank (primary); mixed model metric ~ task*group + age + sex + (1|subject) (secondary)"
+  group_difference: "linear model feature ~ group + age + sex; Mann-Whitney as check"
+  clinical_association: "Spearman partial correlation controlling age; whole sample and PD only"
+  behavior_link: "Simon incongruent error rate"
+  effect_sizes: "rank-biserial r / Cohen's d; rho with 95% bootstrap CI (2000 resamples)"
+  report_n_at_every_step: true
+
+# -------------------------------------------------------------
+# 6b. Phase 2 (added Nov 15)
+# -------------------------------------------------------------
+phase2:
+  group_sample: "sex-complete"           # all Phase 2 group analyses (P2.4 onward) use subjects with sex recorded as F or M
+  group_sample_note: "Simon conflict features: 136 subjects; sub-P069 excluded because its sex is recorded as 'F|M' (see subjects.clinical.conflicting_sex_values)"
+  blink_cleaning:                         # P2.7, set Nov 15 BEFORE any coverage result was computed
+    applies_to: "Rest recordings with nICremoved == 0 (no eye component removed by ICA)"
+    data: "preprocessed as for back-fitting (preprocessing.bandpass_hz, resample_hz)"
+    channels: ["Fp1", "Fp2"]
+    window_s: 0.5                         # sliding window
+    threshold_uv_peak_to_peak: 100        # a window exceeding this at Fp1 or Fp2 is marked BAD_blink
+    action: "mark the whole window BAD_blink; excluded from back-fitting (reject_by_annotation); Rest metrics recomputed"
+    justification: "in Rest recordings WITH eye components removed, the median subject's 99th-percentile 0.5-s Fp peak-to-peak is 48 uV and stays below ~100 uV in 3 of 4 subjects (median 0% of time above 100 uV), so > 100 uV is rare without blinks; in the 33 recordings without eye-component removal the median 99th percentile is 79 uV (upper quartile 178 uV)"
+  blink_sensitivity_reruns:               # P2.7 remaining reruns, set Nov 17 BEFORE any rerun result was computed
+    rest_based: "rerun with Rest features from results/features/microstates_rest_blinkclean.csv (Simon unchanged): RQ1 mixed-model group terms (B2), reorganization index (B3), RQ3 group models and correlations (B6); Bohyeon's scripts unchanged; the primary run is reproduced first with the same scripts"
+    conflict_contrasts: "P2-B7 and P2-B8 rerun excluding Simon recordings with nICremoved == 0 (no eye component removed); conflict.csv unchanged otherwise"
+    holds_if: "same sign and the same side of FDR q = 0.05 as the primary result"
+  probability_dependence:                 # P2.2 part 1, set Nov 17 BEFORE any result was computed
+    data: "results/features/microstates_task.csv, coverage (%), subjects with Rest and Simon coverage (N = 139, as RQ1)"
+    sensitivity: "Rest coverage from results/features/microstates_rest_blinkclean.csv (Simon unchanged)"
+    redistribution_null: "expected change of X in {A, B, D, E} if the coverage C loses is shared out in proportion to Rest coverage: -dC * X_rest / (100 - C_rest); excess = observed - expected; reported (mean, bootstrap CI), not tested separately: excess = (100 - C_simon) * change in share, the same null as the share test"
+    share: "X / (100 - C) for X in {A, B, D, E}, Simon vs Rest"
+    log_ratios:
+      clr: "centred log-ratio of the five coverages, Simon - Rest, for A-E"
+      pairwise: "log(E / X) for X in {A, B, D}, Simon - Rest"
+    test: "paired Wilcoxon signed-rank (statistics.within_subject); rank-biserial r, Cohen's d_z, mean with 95% bootstrap CI (2000 resamples, random_seed)"
+    fdr_family: "one Benjamini-Hochberg family 'P2.2' of 12 tests: share (4) + CLR (5) + pairwise log-ratio (3)"
+  probability_dependence_part2:           # P2.2 part 2, set Nov 18 BEFORE any result was computed
+    data: "continuous Rest and Simon recordings preprocessed as for back-fitting (preprocessing.bandpass_hz, resample_hz); K = 5 templates; primary (smoothed) labels from results/labels/; subjects as part 1 (N = 139)"
+    correlation: "absolute spatial correlation of each sample with each template (polarity-invariant, as pycrostates predict); channels picked by template channel name"
+    spatial_correlation: "mean |r| with each template A-E over all labelled samples (label >= 0), per recording; Simon - Rest"
+    spatial_correlation_sensitivity: "the same mean over GFP peaks only (microstates.gfp_peak_outlier_sd cut); reported, not in the FDR family"
+    second_best: "runner-up = template with the highest |r| among the four other than the sample's primary label; per recording: share of E-labelled samples whose runner-up is C, and share of C-labelled samples whose runner-up is E; Simon - Rest. The full runner-up distribution for every label is reported without tests"
+    sensitivity: "blink-cleaned Rest (phase2.blink_cleaning: BAD_blink windows excluded from back-fitting and from these measures) for Rest recordings with nICremoved == 0; Simon unchanged"
+    test: "paired Wilcoxon signed-rank; rank-biserial r, Cohen's d_z, mean with 95% bootstrap CI (2000 resamples, random_seed)"
+    fdr_family: "one Benjamini-Hochberg family 'P2.2 part 2' of 7 tests: mean |r| A-E (5) + E-runner-up-C share (1) + C-runner-up-E share (1)"
+
+# -------------------------------------------------------------
+# 7. Outputs and naming
+# -------------------------------------------------------------
+outputs:
+  feature_tables: "results/features/<analysis>.csv, one row per subject_id"
+  column_names: "<task>_<metric>_<state>, e.g. rest_meandur_A, simon_cov_B"
+  templates: "results/templates/templates_K<k>.fif"
+  labels: "results/labels/<subject_id>_task-<Task>_labels.npy"
+  figures: "results/figures/<owner>_<analysis>.png"
+  environment: "pip freeze > requirements.txt on day 1; everyone installs from it"

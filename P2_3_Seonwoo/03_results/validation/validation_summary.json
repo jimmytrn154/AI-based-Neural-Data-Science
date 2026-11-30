@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "n_subjects": 137,
+  "n_trials": 43988,
+  "all_input_file_sha256_match": true,
+  "baseline_transition_cells_checked": 20550,
+  "baseline_count_and_denominator_mismatches": 0,
+  "max_baseline_probability_error": 1.1102230246251565e-16,
+  "baseline_observed_run_counts_checked": 2740,
+  "baseline_run_count_mismatches": 0,
+  "independent_sample_vs_run_transition_checks": 87976,
+  "exact_null_preserves_total_transitions": true,
+  "exact_null_is_reversal_symmetric": true,
+  "E_origin_accounting_passes": true,
+  "primary_subjects": 137,
+  "secondary_subjects": 134,
+  "known_undefined_metrics": "See analysis_samples.json and p2_3_subject_qc.csv. Undefined values are not zeros."
+}

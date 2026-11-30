@@ -1,0 +1,96 @@
+{
+  "task": "P2.8 Rest alpha control",
+  "owner": "Seonwoo Kim",
+  "date": "2026-11-18",
+  "status": "specified before spectral fitting and outcome comparisons",
+  "seed": 42,
+  "upstream_commit": "c38656534e922c6bf732809069d691c2c60efe9e",
+  "unchanged_upstream_config": true,
+  "spectra": {
+    "input": "149 continuous Rest .set/.fdt pairs; supplied 0.1 Hz high-pass and average reference",
+    "additional_filter": "none; do not apply microstate 2-20 Hz bandpass to spectral estimation",
+    "sampling_hz": 500,
+    "welch_window_s": 4,
+    "overlap_fraction": 0.5,
+    "window": "hamming",
+    "detrend": "constant",
+    "primary_average": "median with SciPy bias correction",
+    "sensitivity_average": "mean",
+    "avoid_boundary_crossing": true,
+    "minimum_unique_usable_seconds": 60,
+    "primary_roi": [
+      "P3",
+      "Pz",
+      "P4",
+      "O1",
+      "Oz",
+      "O2"
+    ],
+    "roi_average": "arithmetic mean of channel PSDs in linear power",
+    "sensitivity_roi": [
+      "Pz",
+      "all64"
+    ],
+    "stored_frequency_range_hz": [
+      0.5,
+      45.0
+    ]
+  },
+  "parameterization": {
+    "implementation": "fooof 1.1.1",
+    "fit_range_hz": [
+      2,
+      40
+    ],
+    "aperiodic_mode": "fixed",
+    "peak_width_limits_hz": [
+      1,
+      8
+    ],
+    "max_n_peaks": 6,
+    "min_peak_height_log10": 0.1,
+    "peak_threshold_sd": 2.0,
+    "alpha_centers_hz": [
+      8,
+      13
+    ],
+    "select_alpha_peak": "highest FOOOF peak power among center frequencies in [8,13]",
+    "no_alpha_peak": "height=0 and presence=0; center frequency and bandwidth remain missing",
+    "primary_qc": {
+      "r_squared_min": 0.9,
+      "mean_absolute_error_max_log10": 0.15,
+      "all_parameters_finite": true
+    },
+    "qc_note": "Operational analysis thresholds, not universal validated clinical cutoffs; all finite converged fits are a sensitivity."
+  },
+  "primary_nuisance": [
+    "alpha_peak_height_log10",
+    "aperiodic_exponent",
+    "aperiodic_offset_log10"
+  ],
+  "sample_rule": "Same subjects in each baseline/adjusted comparison. F or M only for all group models, as shared config; no outcome-based exclusions. Rest microstate missingness/QC retained. Spectral-only extraction includes sub-P001; its existing Rest microstate QC exclusion does not by itself imply invalid spectral fitting. Spectral QC applied separately.",
+  "analyses": {
+    "B8_group_6": "Original OLS outcome ~ PD + age + male, HC3; add three Rest spectral covariates; six-test BH family for each specified model.",
+    "B8_interaction_3": "Original two-window OLS with subject-clustered SE; add three spectral covariates and their theta interactions; three-test BH family.",
+    "RQ1_mixed": "All 20 metric-state combinations, original ML random-intercept model task*group + age + sex; add spectral covariates and task*spectral interactions. Separate BH families of 20 for task, group-at-Rest and task*group. Report marginal task difference standardized over observed groups and covariates in an additional family of 20.",
+    "RQ1_rest_only": "Rest-only age/sex-adjusted OLS HC3, all 20 metric-state combinations, one BH family of 20; corroborating analysis on all valid Rest subjects.",
+    "RQ1_paired": "Reproduce original paired Wilcoxon across 20 outcomes; for spectral adjustment fit within-person changes on centered spectral covariates (HC3), with same-sample intercept-only reference and BH family of 20. The centered adjusted intercept equals the sample mean by construction; this checks associations/precision, not causal removal of a within-person confound."
+  },
+  "diagnostic_models": [
+    "age_sex_only",
+    "alpha_only",
+    "aperiodic_only",
+    "alpha_plus_aperiodic"
+  ],
+  "sensitivity": [
+    "Pz instead of posterior ROI",
+    "all64 instead of posterior ROI",
+    "mean instead of median Welch",
+    "all finite fits without fit-quality cutoff",
+    "alpha-detected subset with peak frequency added",
+    "exclude Rest recordings with nICremoved==0",
+    "leave-one-subject-out for six B8 group contrasts"
+  ],
+  "holds_rule": "Same estimate sign and same side of BH q<0.05 on matched sample; report estimate and CI, not only holds flag. Non-significance does not establish equivalence. Diagnostic/sensitivity results do not replace the primary model.",
+  "outputs": "EEG-only spectral feature table; test tables; exact PSD arrays used for fitting; source manifest and hashes; scripts; four publication-style PNG+standalone HTML+bilingual DOCX figure folders."
+}

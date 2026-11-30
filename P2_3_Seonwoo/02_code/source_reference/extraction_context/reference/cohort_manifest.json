@@ -1,0 +1,736 @@
+{
+  "schema": "simon_conflict_restart_v1",
+  "subject_count": 137,
+  "state_names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "condition_names": [
+    "Congruent",
+    "Incongruent"
+  ],
+  "condition_codes": [
+    1,
+    2
+  ],
+  "subjects": [
+    {
+      "subject_id": "sub-P001",
+      "n_congruent": 167,
+      "n_incongruent": 155
+    },
+    {
+      "subject_id": "sub-P003",
+      "n_congruent": 180,
+      "n_incongruent": 152
+    },
+    {
+      "subject_id": "sub-P004",
+      "n_congruent": 180,
+      "n_incongruent": 164
+    },
+    {
+      "subject_id": "sub-P005",
+      "n_congruent": 170,
+      "n_incongruent": 155
+    },
+    {
+      "subject_id": "sub-P006",
+      "n_congruent": 168,
+      "n_incongruent": 147
+    },
+    {
+      "subject_id": "sub-P007",
+      "n_congruent": 165,
+      "n_incongruent": 181
+    },
+    {
+      "subject_id": "sub-P009",
+      "n_congruent": 168,
+      "n_incongruent": 145
+    },
+    {
+      "subject_id": "sub-P010",
+      "n_congruent": 158,
+      "n_incongruent": 142
+    },
+    {
+      "subject_id": "sub-P011",
+      "n_congruent": 161,
+      "n_incongruent": 127
+    },
+    {
+      "subject_id": "sub-P012",
+      "n_congruent": 161,
+      "n_incongruent": 131
+    },
+    {
+      "subject_id": "sub-P013",
+      "n_congruent": 139,
+      "n_incongruent": 69
+    },
+    {
+      "subject_id": "sub-P014",
+      "n_congruent": 174,
+      "n_incongruent": 147
+    },
+    {
+      "subject_id": "sub-P015",
+      "n_congruent": 173,
+      "n_incongruent": 165
+    },
+    {
+      "subject_id": "sub-P017",
+      "n_congruent": 158,
+      "n_incongruent": 160
+    },
+    {
+      "subject_id": "sub-P018",
+      "n_congruent": 167,
+      "n_incongruent": 112
+    },
+    {
+      "subject_id": "sub-P019",
+      "n_congruent": 177,
+      "n_incongruent": 165
+    },
+    {
+      "subject_id": "sub-P020",
+      "n_congruent": 165,
+      "n_incongruent": 123
+    },
+    {
+      "subject_id": "sub-P021",
+      "n_congruent": 184,
+      "n_incongruent": 171
+    },
+    {
+      "subject_id": "sub-P022",
+      "n_congruent": 156,
+      "n_incongruent": 142
+    },
+    {
+      "subject_id": "sub-P023",
+      "n_congruent": 174,
+      "n_incongruent": 134
+    },
+    {
+      "subject_id": "sub-P024",
+      "n_congruent": 176,
+      "n_incongruent": 169
+    },
+    {
+      "subject_id": "sub-P026",
+      "n_congruent": 151,
+      "n_incongruent": 132
+    },
+    {
+      "subject_id": "sub-P027",
+      "n_congruent": 169,
+      "n_incongruent": 128
+    },
+    {
+      "subject_id": "sub-P028",
+      "n_congruent": 175,
+      "n_incongruent": 145
+    },
+    {
+      "subject_id": "sub-P029",
+      "n_congruent": 171,
+      "n_incongruent": 173
+    },
+    {
+      "subject_id": "sub-P030",
+      "n_congruent": 181,
+      "n_incongruent": 158
+    },
+    {
+      "subject_id": "sub-P031",
+      "n_congruent": 87,
+      "n_incongruent": 79
+    },
+    {
+      "subject_id": "sub-P032",
+      "n_congruent": 180,
+      "n_incongruent": 165
+    },
+    {
+      "subject_id": "sub-P033",
+      "n_congruent": 91,
+      "n_incongruent": 65
+    },
+    {
+      "subject_id": "sub-P034",
+      "n_congruent": 177,
+      "n_incongruent": 167
+    },
+    {
+      "subject_id": "sub-P035",
+      "n_congruent": 164,
+      "n_incongruent": 133
+    },
+    {
+      "subject_id": "sub-P037",
+      "n_congruent": 168,
+      "n_incongruent": 159
+    },
+    {
+      "subject_id": "sub-P038",
+      "n_congruent": 169,
+      "n_incongruent": 169
+    },
+    {
+      "subject_id": "sub-P039",
+      "n_congruent": 170,
+      "n_incongruent": 166
+    },
+    {
+      "subject_id": "sub-P040",
+      "n_congruent": 170,
+      "n_incongruent": 160
+    },
+    {
+      "subject_id": "sub-P041",
+      "n_congruent": 143,
+      "n_incongruent": 111
+    },
+    {
+      "subject_id": "sub-P042",
+      "n_congruent": 170,
+      "n_incongruent": 180
+    },
+    {
+      "subject_id": "sub-P043",
+      "n_congruent": 105,
+      "n_incongruent": 79
+    },
+    {
+      "subject_id": "sub-P044",
+      "n_congruent": 140,
+      "n_incongruent": 145
+    },
+    {
+      "subject_id": "sub-P045",
+      "n_congruent": 180,
+      "n_incongruent": 189
+    },
+    {
+      "subject_id": "sub-P046",
+      "n_congruent": 173,
+      "n_incongruent": 170
+    },
+    {
+      "subject_id": "sub-P047",
+      "n_congruent": 175,
+      "n_incongruent": 176
+    },
+    {
+      "subject_id": "sub-P049",
+      "n_congruent": 183,
+      "n_incongruent": 159
+    },
+    {
+      "subject_id": "sub-P050",
+      "n_congruent": 185,
+      "n_incongruent": 185
+    },
+    {
+      "subject_id": "sub-P051",
+      "n_congruent": 171,
+      "n_incongruent": 168
+    },
+    {
+      "subject_id": "sub-P052",
+      "n_congruent": 154,
+      "n_incongruent": 107
+    },
+    {
+      "subject_id": "sub-P053",
+      "n_congruent": 178,
+      "n_incongruent": 166
+    },
+    {
+      "subject_id": "sub-P054",
+      "n_congruent": 178,
+      "n_incongruent": 177
+    },
+    {
+      "subject_id": "sub-P055",
+      "n_congruent": 186,
+      "n_incongruent": 177
+    },
+    {
+      "subject_id": "sub-P056",
+      "n_congruent": 186,
+      "n_incongruent": 185
+    },
+    {
+      "subject_id": "sub-P057",
+      "n_congruent": 159,
+      "n_incongruent": 129
+    },
+    {
+      "subject_id": "sub-P058",
+      "n_congruent": 165,
+      "n_incongruent": 143
+    },
+    {
+      "subject_id": "sub-P059",
+      "n_congruent": 101,
+      "n_incongruent": 47
+    },
+    {
+      "subject_id": "sub-P060",
+      "n_congruent": 151,
+      "n_incongruent": 129
+    },
+    {
+      "subject_id": "sub-P062",
+      "n_congruent": 171,
+      "n_incongruent": 144
+    },
+    {
+      "subject_id": "sub-P064",
+      "n_congruent": 160,
+      "n_incongruent": 137
+    },
+    {
+      "subject_id": "sub-P065",
+      "n_congruent": 185,
+      "n_incongruent": 175
+    },
+    {
+      "subject_id": "sub-P066",
+      "n_congruent": 178,
+      "n_incongruent": 159
+    },
+    {
+      "subject_id": "sub-P067",
+      "n_congruent": 164,
+      "n_incongruent": 168
+    },
+    {
+      "subject_id": "sub-P068",
+      "n_congruent": 178,
+      "n_incongruent": 160
+    },
+    {
+      "subject_id": "sub-P069",
+      "n_congruent": 186,
+      "n_incongruent": 172
+    },
+    {
+      "subject_id": "sub-P070",
+      "n_congruent": 152,
+      "n_incongruent": 72
+    },
+    {
+      "subject_id": "sub-P071",
+      "n_congruent": 183,
+      "n_incongruent": 159
+    },
+    {
+      "subject_id": "sub-P072",
+      "n_congruent": 164,
+      "n_incongruent": 109
+    },
+    {
+      "subject_id": "sub-P073",
+      "n_congruent": 156,
+      "n_incongruent": 119
+    },
+    {
+      "subject_id": "sub-P075",
+      "n_congruent": 181,
+      "n_incongruent": 165
+    },
+    {
+      "subject_id": "sub-P076",
+      "n_congruent": 175,
+      "n_incongruent": 152
+    },
+    {
+      "subject_id": "sub-P077",
+      "n_congruent": 166,
+      "n_incongruent": 135
+    },
+    {
+      "subject_id": "sub-P078",
+      "n_congruent": 177,
+      "n_incongruent": 134
+    },
+    {
+      "subject_id": "sub-P079",
+      "n_congruent": 169,
+      "n_incongruent": 155
+    },
+    {
+      "subject_id": "sub-P080",
+      "n_congruent": 179,
+      "n_incongruent": 158
+    },
+    {
+      "subject_id": "sub-P081",
+      "n_congruent": 108,
+      "n_incongruent": 101
+    },
+    {
+      "subject_id": "sub-P082",
+      "n_congruent": 163,
+      "n_incongruent": 158
+    },
+    {
+      "subject_id": "sub-P083",
+      "n_congruent": 173,
+      "n_incongruent": 181
+    },
+    {
+      "subject_id": "sub-P084",
+      "n_congruent": 177,
+      "n_incongruent": 163
+    },
+    {
+      "subject_id": "sub-P085",
+      "n_congruent": 178,
+      "n_incongruent": 172
+    },
+    {
+      "subject_id": "sub-P086",
+      "n_congruent": 169,
+      "n_incongruent": 153
+    },
+    {
+      "subject_id": "sub-P087",
+      "n_congruent": 173,
+      "n_incongruent": 149
+    },
+    {
+      "subject_id": "sub-P088",
+      "n_congruent": 122,
+      "n_incongruent": 78
+    },
+    {
+      "subject_id": "sub-P089",
+      "n_congruent": 188,
+      "n_incongruent": 181
+    },
+    {
+      "subject_id": "sub-P090",
+      "n_congruent": 150,
+      "n_incongruent": 98
+    },
+    {
+      "subject_id": "sub-P091",
+      "n_congruent": 145,
+      "n_incongruent": 143
+    },
+    {
+      "subject_id": "sub-P092",
+      "n_congruent": 177,
+      "n_incongruent": 164
+    },
+    {
+      "subject_id": "sub-P093",
+      "n_congruent": 135,
+      "n_incongruent": 67
+    },
+    {
+      "subject_id": "sub-P094",
+      "n_congruent": 183,
+      "n_incongruent": 179
+    },
+    {
+      "subject_id": "sub-P095",
+      "n_congruent": 149,
+      "n_incongruent": 130
+    },
+    {
+      "subject_id": "sub-P097",
+      "n_congruent": 166,
+      "n_incongruent": 154
+    },
+    {
+      "subject_id": "sub-P098",
+      "n_congruent": 181,
+      "n_incongruent": 165
+    },
+    {
+      "subject_id": "sub-P099",
+      "n_congruent": 189,
+      "n_incongruent": 184
+    },
+    {
+      "subject_id": "sub-P100",
+      "n_congruent": 184,
+      "n_incongruent": 188
+    },
+    {
+      "subject_id": "sub-C001",
+      "n_congruent": 181,
+      "n_incongruent": 171
+    },
+    {
+      "subject_id": "sub-C002",
+      "n_congruent": 178,
+      "n_incongruent": 164
+    },
+    {
+      "subject_id": "sub-C003",
+      "n_congruent": 160,
+      "n_incongruent": 152
+    },
+    {
+      "subject_id": "sub-C004",
+      "n_congruent": 184,
+      "n_incongruent": 182
+    },
+    {
+      "subject_id": "sub-C005",
+      "n_congruent": 179,
+      "n_incongruent": 183
+    },
+    {
+      "subject_id": "sub-C006",
+      "n_congruent": 185,
+      "n_incongruent": 163
+    },
+    {
+      "subject_id": "sub-C007",
+      "n_congruent": 182,
+      "n_incongruent": 185
+    },
+    {
+      "subject_id": "sub-C008",
+      "n_congruent": 166,
+      "n_incongruent": 130
+    },
+    {
+      "subject_id": "sub-C009",
+      "n_congruent": 179,
+      "n_incongruent": 184
+    },
+    {
+      "subject_id": "sub-C010",
+      "n_congruent": 183,
+      "n_incongruent": 176
+    },
+    {
+      "subject_id": "sub-C011",
+      "n_congruent": 181,
+      "n_incongruent": 165
+    },
+    {
+      "subject_id": "sub-C012",
+      "n_congruent": 149,
+      "n_incongruent": 152
+    },
+    {
+      "subject_id": "sub-C013",
+      "n_congruent": 187,
+      "n_incongruent": 183
+    },
+    {
+      "subject_id": "sub-C014",
+      "n_congruent": 158,
+      "n_incongruent": 144
+    },
+    {
+      "subject_id": "sub-C015",
+      "n_congruent": 181,
+      "n_incongruent": 166
+    },
+    {
+      "subject_id": "sub-C016",
+      "n_congruent": 183,
+      "n_incongruent": 176
+    },
+    {
+      "subject_id": "sub-C017",
+      "n_congruent": 178,
+      "n_incongruent": 173
+    },
+    {
+      "subject_id": "sub-C018",
+      "n_congruent": 183,
+      "n_incongruent": 188
+    },
+    {
+      "subject_id": "sub-C019",
+      "n_congruent": 180,
+      "n_incongruent": 173
+    },
+    {
+      "subject_id": "sub-C020",
+      "n_congruent": 178,
+      "n_incongruent": 163
+    },
+    {
+      "subject_id": "sub-C022",
+      "n_congruent": 180,
+      "n_incongruent": 170
+    },
+    {
+      "subject_id": "sub-C024",
+      "n_congruent": 135,
+      "n_incongruent": 89
+    },
+    {
+      "subject_id": "sub-C025",
+      "n_congruent": 152,
+      "n_incongruent": 171
+    },
+    {
+      "subject_id": "sub-C026",
+      "n_congruent": 168,
+      "n_incongruent": 167
+    },
+    {
+      "subject_id": "sub-C027",
+      "n_congruent": 179,
+      "n_incongruent": 173
+    },
+    {
+      "subject_id": "sub-C028",
+      "n_congruent": 173,
+      "n_incongruent": 154
+    },
+    {
+      "subject_id": "sub-C029",
+      "n_congruent": 181,
+      "n_incongruent": 184
+    },
+    {
+      "subject_id": "sub-C030",
+      "n_congruent": 177,
+      "n_incongruent": 176
+    },
+    {
+      "subject_id": "sub-C031",
+      "n_congruent": 168,
+      "n_incongruent": 156
+    },
+    {
+      "subject_id": "sub-C032",
+      "n_congruent": 176,
+      "n_incongruent": 169
+    },
+    {
+      "subject_id": "sub-C033",
+      "n_congruent": 179,
+      "n_incongruent": 178
+    },
+    {
+      "subject_id": "sub-C034",
+      "n_congruent": 136,
+      "n_incongruent": 119
+    },
+    {
+      "subject_id": "sub-C035",
+      "n_congruent": 167,
+      "n_incongruent": 139
+    },
+    {
+      "subject_id": "sub-C036",
+      "n_congruent": 182,
+      "n_incongruent": 164
+    },
+    {
+      "subject_id": "sub-C037",
+      "n_congruent": 185,
+      "n_incongruent": 179
+    },
+    {
+      "subject_id": "sub-C038",
+      "n_congruent": 182,
+      "n_incongruent": 179
+    },
+    {
+      "subject_id": "sub-C039",
+      "n_congruent": 177,
+      "n_incongruent": 179
+    },
+    {
+      "subject_id": "sub-C040",
+      "n_congruent": 180,
+      "n_incongruent": 175
+    },
+    {
+      "subject_id": "sub-C041",
+      "n_congruent": 174,
+      "n_incongruent": 173
+    },
+    {
+      "subject_id": "sub-C042",
+      "n_congruent": 184,
+      "n_incongruent": 170
+    },
+    {
+      "subject_id": "sub-C043",
+      "n_congruent": 161,
+      "n_incongruent": 163
+    },
+    {
+      "subject_id": "sub-C044",
+      "n_congruent": 176,
+      "n_incongruent": 176
+    },
+    {
+      "subject_id": "sub-C045",
+      "n_congruent": 186,
+      "n_incongruent": 177
+    },
+    {
+      "subject_id": "sub-C046",
+      "n_congruent": 182,
+      "n_incongruent": 166
+    },
+    {
+      "subject_id": "sub-C047",
+      "n_congruent": 168,
+      "n_incongruent": 174
+    },
+    {
+      "subject_id": "sub-C048",
+      "n_congruent": 133,
+      "n_incongruent": 140
+    },
+    {
+      "subject_id": "sub-C049",
+      "n_congruent": 179,
+      "n_incongruent": 181
+    }
+  ],
+  "reference_metadata": {
+    "alternate_denominator": "all_retained_trials",
+    "analysis_window_ms": [
+      -200,
+      800
+    ],
+    "axes": [
+      "subject",
+      "condition",
+      "state",
+      "time"
+    ],
+    "backfit": {
+      "factor": 10,
+      "half_window_size": 10,
+      "min_segment_length": 5,
+      "reject_edges": true
+    },
+    "bandpass_hz": [
+      2.0,
+      20.0
+    ],
+    "baseline_subtracted": false,
+    "created_utc": "2026-10-24T04:33:25.357051+00:00",
+    "mode": "full_cohort",
+    "pipeline_signature": "deeb45065e48e99be7ff08de8eeb0e09fd6bad2bcf375a4d30e407a082ebdd66",
+    "probability_denominator": "labeled_trials_at_each_timepoint",
+    "resample_hz": 250,
+    "schema": "seonwoo_s4_v1"
+  }
+}

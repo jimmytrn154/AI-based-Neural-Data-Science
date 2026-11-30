@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    {
+      "name": "P2_8_Seonwoo_Team_Handoff.zip",
+      "bytes": 30293058,
+      "sha256": "b8cadf9c0e89c68ca85d39902c956e48087c6f499cdf472af2f605bcb38b1453",
+      "contains_private_individual_rows": false
+    },
+    {
+      "name": "P2_3_Seonwoo_Team_Handoff.zip",
+      "bytes": 6978617,
+      "sha256": "d458f0871ee9afadbf82a6ada18a55c0c47edd3abaea40b88d0475d4f99c682c",
+      "contains_private_individual_rows": false
+    },
+    {
+      "name": "simon.zip",
+      "bytes": 4466957,
+      "sha256": "4991ffcd28361b59318e8bd711ed4cf5c0f5051f7056016e103f15cbc7490826",
+      "contains_private_individual_rows": true
+    },
+    {
+      "name": "trialwise_E_with_behavior_PRIVATE.csv",
+      "bytes": 10081213,
+      "sha256": "181a406f1308a6aeef0241c295151cd5ddf2cc39ba98056f742fac26e5f3c913",
+      "contains_private_individual_rows": true
+    }
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.17.0",
+      "statsmodels": "0.14.6",
+      "matplotlib": "3.10.8"
+    }
+  },
+  "methods": "Run code/run_p2_5.py and code/run_p2_5_response_proxy.py as documented",
+  "seed": 42,
+  "subject_bootstrap_repetitions": 2000
+}

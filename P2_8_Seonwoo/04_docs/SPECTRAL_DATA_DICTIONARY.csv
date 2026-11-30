@@ -1,0 +1,16 @@
+﻿column,unit,definition_EN,definition_KR
+subject_id,식별자,Anonymized participant identifier,식별자; 원자료 연결 키임
+rest_alpha_peak_cf_hz,Hz,Center frequency of strongest fitted 8–13 Hz peak; missing if absent,8–13 Hz 중 최고 피크 중심주파수이며 미검출 시 결측임
+rest_alpha_peak_height_log10,log10 power ratio,Height above fitted aperiodic background; zero if no alpha detected,비주기성 배경 위 피크 높이이며 미검출 시 0임
+rest_alpha_peak_bw_hz,Hz,"FOOOF peak bandwidth, two Gaussian standard deviations, not FWHM",FOOOF의 2×Gaussian SD 폭이며 FWHM이 아님
+rest_alpha_present,0/1,At least one fitted peak centered in 8–13 Hz,8–13 Hz 중심 피크 검출 여부임
+rest_n_alpha_peaks,count,Number of fitted peaks centered in the alpha interval,알파 구간 중심 피크 수임
+rest_aperiodic_offset_log10,log10(µV²/Hz),Aperiodic intercept extrapolated at 1 Hz,1 Hz로 외삽한 비주기성 절편임
+rest_aperiodic_exponent,dimensionless,Exponent of the fixed aperiodic spectrum,fixed 비주기성 스펙트럼 지수임
+rest_fit_r_squared,0–1,"Squared correlation between observed and modeled log10 spectra, as returned by FOOOF",FOOOF가 반환한 관측·적합 log10 스펙트럼 간 상관계수 제곱임
+rest_fit_mae_log10,log10,Mean absolute log10 residual over 2–40 Hz,2–40 Hz log10 잔차의 평균 절댓값임
+rest_n_peaks,count,All fitted peaks across the model frequency range,전체 적합 주파수 구간의 피크 수임
+rest_fit_finite,boolean,Finite aperiodic parameters and fit statistics,비주기성 파라미터·적합 통계 유한 여부임
+rest_fit_qc_pass,boolean,"Finite fit, R²≥.90 and MAE≤.15","유한 적합, R²≥.90, MAE≤.15 통과 여부임"
+rest_recording_qc_pass,boolean,At least 60 unique usable seconds and at most six interpolated channels,"고유 사용시간≥60초, 보간 채널≤6 통과 여부임"
+rest_analysis_qc_pass,boolean,Both spectral-fit and recording QC pass,스펙트럼·원기록 QC 모두 통과 여부임

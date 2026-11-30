@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "finished_utc": "2026-11-17T18:30:25.739487+00:00",
+  "elapsed_seconds": 23.876941680908203,
+  "analysis_plan_sha256": "c9d40986ff553b622e59f8ce9e8059d91fa1d76e47079f5d29d85a36189ff0de",
+  "source_code_sha256": {
+    "run_p2_3.py": "4b165193b20ce7df196278d3a4762a7bf7406f72013e9a36a6422f8ee68278f3",
+    "transition_core.py": "2a6963cdb5175dcd7179a2636c89d9c2f7a775f69b690f05c0f8e26438e7a50b"
+  },
+  "input_manifest_sha256": "1ce0e70d0a528916efb64ba2593ba60f59e726ccdf317e6ab0dadfaf63cb1d14",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0"
+  },
+  "n_subjects": 137,
+  "n_trials": 43988,
+  "family_samples": {
+    "primary_4": 137,
+    "secondary_14": 134,
+    "global_sensitivity_18": 134,
+    "equal_trial_sensitivity_4": 137
+  },
+  "n_signflips": 50000,
+  "n_bootstraps": 20000,
+  "seed": 20261118,
+  "n_significant_primary": 0,
+  "scope": "Pooled within-subject condition differences only. No PD-control or clinical inference.",
+  "final_p2_4_validation": "Separate team task; these tests and the null definition are provided for integration and review."
+}
