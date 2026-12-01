@@ -281,6 +281,45 @@ for src_name in ("RQ1 mixed model", "RQ3 (B6)"):
 add(R, "P2.8 Rest_group (Rest E PD vs Control, alpha/aperiodic-adjusted, primary)", p28)
 
 # ----------------------------------------------------------------------
+# 7. Oddball and Interval Timing (Phase 4a; scripts/p4a_backfit.py)
+# ----------------------------------------------------------------------
+task_samples = {}
+for task, prefix, has_col, status_col in (("Oddball", "oddball", "has_oddball", "trials_oddball"),
+                                          ("IntervalTiming", "timing", "has_timing", "trials_timing")):
+    T = f"{prefix}_flow"
+    t_rules = rules[task.lower()]
+    t_all = set(subj.query(t_rules["require"]).index)
+    add(T, f"{task} recording ({t_rules['require']})", t_all, removed=set(subj.index) - t_all,
+        note="removed = no recording")
+    t_qc = pp.qc_table(sorted(t_all), task, cfg)
+    t_miss = set(t_qc.index[~t_qc["has_file"]])
+    t_status = {s for s in t_all if subj.loc[s, status_col] not in t_rules["allowed_trial_status"]}
+    t_interp = set(t_qc.index[t_qc["nInterp"] > max_interp])
+    add(T, f"{task}: removed for {status_col} == exclude", removed=t_status)
+    add(T, f"{task}: continuous file missing", removed=t_miss)
+    add(T, f"{task}: removed for nInterp > {max_interp}", removed=t_interp,
+        note=f"max nInterp {t_qc['nInterp'].max():g}")
+    t_tab, _ = pp.select_subjects(task, cfg)
+    t_pass = t_all - t_status - t_miss - t_interp
+    assert t_pass == set(t_tab[idc])
+    add(T, f"{task} passing subject rules (select_subjects)", t_pass)
+    gq = pd.read_csv(REPO / "results" / "tables" / f"p4a_recording_qc_{prefix}.csv")
+    flagged_t = set(gq.loc[gq.excluded, "subject_id"])
+    zt = gq[gq.excluded].set_index("subject_id")["gev_z"]
+    add(T, f"K5 recording QC: {task} recordings removed", removed=flagged_t,
+        note="template GEV with templates_K5.fif, robust z per task < "
+             f"{z_cut}; " + ", ".join(f"{s} z = {v:.2f}" for s, v in zt.sort_index().items()))
+    t_final = t_pass - flagged_t
+    mt = pd.read_csv(REPO / "results" / "features" / f"microstates_{prefix}.csv")
+    assert set(mt.subject_id[mt[f"{prefix}_cov_A"].notna()]) == t_final
+    add(T, f"{task} final N after K5 QC", t_final)
+    add(T, f"{task} and Rest (both after K5 QC): Task - Rest tests", t_final & rest_s)
+    t_sex = t_final & sex_ok
+    add(T, f"{task} sex-complete: PD - control tests", t_sex, removed=t_final - t_sex,
+        note="sex recorded as F or M")
+    task_samples[prefix] = t_final
+
+# ----------------------------------------------------------------------
 out = pd.DataFrame(rows)
 tables = REPO / "results" / "tables"
 tables.mkdir(parents=True, exist_ok=True)
@@ -288,7 +327,8 @@ out.to_csv(tables / "subject_flow.csv", index=False)
 
 samples = pd.DataFrame({"subject_id": sorted(subj.index)})
 for name, ids in (("rest", rest_s), ("paired", paired_k5),
-                  ("conflict", conflict_s), ("prediction", prediction_s)):
+                  ("conflict", conflict_s), ("prediction", prediction_s),
+                  ("oddball", task_samples["oddball"]), ("timing", task_samples["timing"])):
     samples[name] = samples.subject_id.isin(ids)
 samples.to_csv(tables / "samples.csv", index=False)
 

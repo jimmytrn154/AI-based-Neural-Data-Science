@@ -51,3 +51,21 @@ rest_only_analyses_so_far,"B6 Rest features, partial Spearman with updrs (PD)",9
 rest_only_analyses_so_far,P2.7 RQ1 mixed model with blink-cleaned Rest,138,,,,range 138-138 across tests
 rest_only_analyses_so_far,P2.7 RQ3 (B6) with blink-cleaned Rest,140,,,,range 89-140 across tests
 rest_only_analyses_so_far,"P2.8 Rest_group (Rest E PD vs Control, alpha/aperiodic-adjusted, primary)",119,"PD 79, Control 40",,,
+oddball_flow,Oddball recording (has_oddball == 1),146,"PD 98, Control 48",sub-C031;sub-P034;sub-P070,"PD 2, Control 1",removed = no recording
+oddball_flow,Oddball: removed for trials_oddball == exclude,1,,sub-P010,"PD 1, Control 0",
+oddball_flow,Oddball: continuous file missing,0,,,,
+oddball_flow,Oddball: removed for nInterp > 6,0,,,,max nInterp 4
+oddball_flow,Oddball passing subject rules (select_subjects),145,"PD 97, Control 48",,,
+oddball_flow,K5 recording QC: Oddball recordings removed,2,,sub-P043;sub-P048,"PD 2, Control 0","template GEV with templates_K5.fif, robust z per task < -3; sub-P043 z = -3.20, sub-P048 z = -4.58"
+oddball_flow,Oddball final N after K5 QC,143,"PD 95, Control 48",,,
+oddball_flow,Oddball and Rest (both after K5 QC): Task - Rest tests,142,"PD 94, Control 48",,,
+oddball_flow,Oddball sex-complete: PD - control tests,142,"PD 94, Control 48",sub-P069,"PD 1, Control 0",sex recorded as F or M
+timing_flow,IntervalTiming recording (has_timing == 1),139,"PD 94, Control 45",sub-C001;sub-C004;sub-C016;sub-C035;sub-P021;sub-P026;sub-P035;sub-P036;sub-P050;sub-P055,"PD 6, Control 4",removed = no recording
+timing_flow,IntervalTiming: removed for trials_timing == exclude,0,,,,
+timing_flow,IntervalTiming: continuous file missing,0,,,,
+timing_flow,IntervalTiming: removed for nInterp > 6,0,,,,max nInterp 4
+timing_flow,IntervalTiming passing subject rules (select_subjects),139,"PD 94, Control 45",,,
+timing_flow,K5 recording QC: IntervalTiming recordings removed,2,,sub-P040;sub-P048,"PD 2, Control 0","template GEV with templates_K5.fif, robust z per task < -3; sub-P040 z = -3.11, sub-P048 z = -5.10"
+timing_flow,IntervalTiming final N after K5 QC,137,"PD 92, Control 45",,,
+timing_flow,IntervalTiming and Rest (both after K5 QC): Task - Rest tests,136,"PD 91, Control 45",,,
+timing_flow,IntervalTiming sex-complete: PD - control tests,136,"PD 91, Control 45",sub-P069,"PD 1, Control 0",sex recorded as F or M
