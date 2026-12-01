@@ -1,0 +1,53 @@
+section,step,n,groups,removed_subject_ids,removed_groups,note
+rest_simon_paired_flow,Rest recording (has_rest == 1),149,"PD 100, Control 49",,,
+rest_simon_paired_flow,Simon recording (has_simon == 1),147,"PD 99, Control 48",sub-C023;sub-P096,"PD 1, Control 1",removed = no Simon recording
+rest_simon_paired_flow,Both Rest and Simon recordings,147,"PD 99, Control 48",,,
+rest_simon_paired_flow,Rest: continuous file missing,0,,,,
+rest_simon_paired_flow,Simon: continuous file missing,0,,,,
+rest_simon_paired_flow,Rest: removed for nInterp > 6,0,,,,max nInterp 6
+rest_simon_paired_flow,Simon: removed for nInterp > 6,0,,,,max nInterp 5
+rest_simon_paired_flow,Simon: removed for trials_simon == exclude,6,,sub-C021;sub-P002;sub-P016;sub-P061;sub-P063;sub-P074,"PD 5, Control 1",overlap with Simon nInterp > 6: none
+rest_simon_paired_flow,Rest passing Rest rules,149,"PD 100, Control 49",,,
+rest_simon_paired_flow,Simon passing Simon rules,141,"PD 94, Control 47",,,
+rest_simon_paired_flow,Final paired N (Rest and Simon rules),141,"PD 94, Control 47",sub-C021;sub-P002;sub-P016;sub-P061;sub-P063;sub-P074,"PD 5, Control 1",select_rest_vs_simon; removed = of the 147 with both recordings
+rest_simon_paired_flow,Recording QC rule (template GEV),141,,,,"rule: robust z of template GEV, (x - median) / (1.4826 * MAD) per task across recordings, exclude recording if z < -3; procedure: fit on full cohort -> flag -> refit once without flagged recordings -> stop; per K. config microstates.recording_qc.exclude_if_z_below; code src/microstates.py:253 flag_recordings, applied in notebooks/chuong_final_templates.py; flags read from results/templates/recording_qc.csv. Rule added to config: 3f3dc6a 2026-10-22 docs: recording QC rule and 2-20 Hz epoch filter in config; implemented: fc43817 2026-10-23 feat: full-cohort templates K=4-7, recording QC and task metrics (milestone 4)"
+rest_simon_paired_flow,K5 recording QC: Rest recordings removed,1,,sub-P001,"PD 1, Control 0",sub-P001 z = -3.47
+rest_simon_paired_flow,K5 recording QC: Simon recordings removed,1,,sub-P048,"PD 1, Control 0",sub-P048 z = -4.70
+rest_simon_paired_flow,K4 recording QC: Rest recordings removed,2,,sub-P001;sub-P040,"PD 2, Control 0","sub-P001 z = -3.72, sub-P040 z = -3.09; K4 is sensitivity only"
+rest_simon_paired_flow,K4 recording QC: Simon recordings removed,1,,sub-P048,"PD 1, Control 0",sub-P048 z = -4.84; K4 is sensitivity only
+rest_simon_paired_flow,Paired after K5 recording QC (primary),139,"PD 92, Control 47",sub-P001;sub-P048,"PD 2, Control 0",
+rest_simon_paired_flow,Paired after K4 recording QC (sensitivity),138,"PD 91, Control 47",sub-P001;sub-P040;sub-P048,"PD 3, Control 0",
+rest_simon_paired_flow,K5 paired: removed for < 40 kept trials in a condition,3,,sub-P008;sub-P025;sub-P036,"PD 3, Control 0","kept = correct, not badEpoch, 150-1500 ms RT (simon_conditions.keep_trials); sub-P008 con 97 / inc 9, sub-P025 con 24 / inc 17, sub-P036 con 139 / inc 17"
+rest_simon_paired_flow,K5 paired after >= 40 trials/condition,136,"PD 89, Control 47",,,
+rest_simon_paired_flow,K5 paired: removed for missing MoCA,0,,,,
+rest_simon_paired_flow,K5 paired after >= 40 trials/condition with MoCA,136,"PD 89, Control 47",,,
+rest_simon_paired_flow,K4 paired after >= 40 trials/condition,135,"PD 88, Control 47",sub-P008;sub-P025;sub-P036,"PD 3, Control 0",sensitivity
+explain_phase3_prediction_135,Start: paired after K5 recording QC (Rest and Simon coverage in microstates_task.csv),139,"PD 92, Control 47",,,
+explain_phase3_prediction_135,"In conflict.csv (Simon rules, Simon K5 QC, >= 40 trials/condition)",136,"PD 89, Control 47",sub-P008;sub-P025;sub-P036,"PD 3, Control 0",
+explain_phase3_prediction_135,In behavior.csv with complete behavior,136,"PD 89, Control 47",,,
+explain_phase3_prediction_135,Sex recorded as F or M (sex is an M0 covariate),135,"PD 88, Control 47",sub-P069,"PD 1, Control 0",config subjects.clinical.conflicting_sex_values
+explain_phase3_prediction_135,"Phase 3 prediction sample (config phase3.sample: N = 135, 88 PD / 47 control)",135,"PD 88, Control 47",,,
+explain_p2_8_rest_group_119,Start: all Rest recordings in P2.8 (p2_8_rest_spectral.csv),149,"PD 100, Control 49",,,
+explain_p2_8_rest_group_119,"P2.8 recording QC (>= 60 s usable, nInterp <= 6)",149,"PD 100, Control 49",,,
+explain_p2_8_rest_group_119,"Spectral fit QC (FOOOF posterior median: finite, R^2 >= 0.90, MAE <= 0.15 log10)",121,"PD 81, Control 40",sub-C010;sub-C011;sub-C014;sub-C018;sub-C021;sub-C040;sub-C041;sub-C046;sub-C047;sub-P005;sub-P016;sub-P018;sub-P019;sub-P021;sub-P022;sub-P023;sub-P039;sub-P043;sub-P047;sub-P048;sub-P058;sub-P066;sub-P067;sub-P075;sub-P077;sub-P087;sub-P094;sub-P095,"PD 19, Control 9","R^2 / MAE: sub-C010 0.389/0.052, sub-C011 0.464/0.076, sub-C014 0.876/0.052, sub-C018 0.868/0.067, sub-C021 0.846/0.135, sub-C040 0.743/0.075, sub-C041 0.721/0.060, sub-C046 0.757/0.040, sub-C047 0.888/0.040, sub-P005 0.721/0.097, sub-P016 0.848/0.093, sub-P018 0.871/0.085, sub-P019 0.819/0.050, sub-P021 0.900/0.061, sub-P022 0.856/0.076, sub-P023 0.183/0.074, sub-P039 0.825/0.061, sub-P043 0.824/0.071, sub-P047 0.617/0.065, sub-P048 0.883/0.064, sub-P058 0.860/0.054, sub-P066 0.718/0.059, sub-P067 0.786/0.066, sub-P075 0.889/0.043, sub-P077 0.895/0.044, sub-P087 0.800/0.084, sub-P094 0.757/0.089, sub-P095 0.812/0.060"
+explain_p2_8_rest_group_119,Rest microstate features present (K5 Rest recording QC),120,"PD 80, Control 40",sub-P001,"PD 1, Control 0",
+explain_p2_8_rest_group_119,Sex F/M and age present (group_ready in run_p2_8.py),119,"PD 79, Control 40",sub-P069,"PD 1, Control 0",
+explain_p2_8_rest_group_119,P2.8 Rest_group primary (matches p2_8_sample_membership.csv),119,"PD 79, Control 40",sub-C010;sub-C011;sub-C014;sub-C018;sub-C021;sub-C040;sub-C041;sub-C046;sub-C047;sub-P005;sub-P016;sub-P018;sub-P019;sub-P021;sub-P022;sub-P023;sub-P039;sub-P043;sub-P047;sub-P048;sub-P058;sub-P066;sub-P067;sub-P069;sub-P075;sub-P077;sub-P087;sub-P094;sub-P095,"PD 20, Control 9",removed = relative to the 148 rest sample
+explain_p2_7_rq3_140,B6 reorganization rows (Rest and Simon features: the K5 paired sample),139,"PD 92, Control 47",,,equals paired after K5 QC: True
+explain_p2_7_rq3_140,B6 conflict rows (conflict.csv),137,"PD 90, Control 47",,,
+explain_p2_7_rq3_140,B6 subject table = outer join of the two (b6_eeg_features_task.csv),140,"PD 93, Control 47",,,added beyond the 139 paired: sub-P001
+explain_p2_7_rq3_140,"N = 140 tests: simon_meandur_A-E, age-adjusted partial Spearman (MoCA, Simon error), all subjects",140,"PD 93, Control 47",,,"available-case per feature; Simon features exist for sub-P001 (only its Rest recording failed K5 QC) and partial Spearman adjusts for age only, so sub-P069 stays. Rest-based features have 139; group regressions (age + sex) drop sub-P069"
+rest_only_analyses_so_far,Rest subject rules (select_subjects('Rest')),149,"PD 100, Control 49",,,
+rest_only_analyses_so_far,Rest microstate features K5 (microstates_task.csv): the rest sample,148,"PD 99, Control 49",sub-P001,"PD 1, Control 0",
+rest_only_analyses_so_far,Rest microstate features K4 (microstates_task_K4.csv),147,"PD 98, Control 49",sub-P001;sub-P040,"PD 2, Control 0",
+rest_only_analyses_so_far,Rest no-blink sensitivity (microstates_rest_noblink.csv),113,"PD 72, Control 41",sub-C007;sub-C016;sub-C022;sub-C029;sub-C037;sub-C040;sub-C041;sub-C047;sub-P008;sub-P018;sub-P024;sub-P026;sub-P031;sub-P033;sub-P038;sub-P039;sub-P040;sub-P051;sub-P053;sub-P054;sub-P056;sub-P058;sub-P059;sub-P060;sub-P061;sub-P062;sub-P064;sub-P067;sub-P068;sub-P069;sub-P072;sub-P074;sub-P080;sub-P088;sub-P090,"PD 27, Control 8",drops Rest recordings with nICremoved == 0
+rest_only_analyses_so_far,Rest blink-cleaned (microstates_rest_blinkclean.csv),148,"PD 99, Control 49",,,
+rest_only_analyses_so_far,"B6 Rest features, PD vs Control regression (age, sex)",138,,,,Mann-Whitney n PD 92 + Control 47; Rest features on the K5 paired sample
+rest_only_analyses_so_far,"B6 Rest features, partial Spearman with moca (PD)",92,,,,
+rest_only_analyses_so_far,"B6 Rest features, partial Spearman with moca (all)",139,,,,
+rest_only_analyses_so_far,"B6 Rest features, partial Spearman with simon_err_inc (PD)",92,,,,
+rest_only_analyses_so_far,"B6 Rest features, partial Spearman with simon_err_inc (all)",139,,,,
+rest_only_analyses_so_far,"B6 Rest features, partial Spearman with updrs (PD)",91,,,,
+rest_only_analyses_so_far,P2.7 RQ1 mixed model with blink-cleaned Rest,138,,,,range 138-138 across tests
+rest_only_analyses_so_far,P2.7 RQ3 (B6) with blink-cleaned Rest,140,,,,range 89-140 across tests
+rest_only_analyses_so_far,"P2.8 Rest_group (Rest E PD vs Control, alpha/aperiodic-adjusted, primary)",119,"PD 79, Control 40",,,
