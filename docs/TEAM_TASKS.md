@@ -26,7 +26,7 @@ After the Phase 2 presentation (Nov 9) the professor asked for four validity che
 
 **Research question:** Phase 2 scope narrowed to validating and explaining the C-down / E-up pattern (rest -> Simon and congruent -> incongruent); the main research question is unchanged.
 
-- **Main question** (answered in Phase 3): Do changes in brain-state dynamics from rest to task carry information about cognitive function in PD, beyond resting EEG and behavioral tests?
+- **Main question** (answered in Phase 3): Do differences in brain-state dynamics between rest and task carry information about cognitive function in PD, beyond resting EEG and behavioral tests?
 - **Sub-questions RQ1–RQ3** (done in Phase 1): rest vs. Simon dynamics; congruent vs. incongruent; groups and cognition.
 - **Current focus** (Phase 2): is the C-down / E-up pattern real and robust, what is E, what does it mean, and is it new?
 
@@ -71,15 +71,15 @@ After the Phase 2 report the professor asked for (a) one FDR-corrected analysis 
 | ID | Task | Owner | Status | Inputs | Output |
 |---|---|---|---|---|---|
 | C-cfg | Config entries for Phase 3 (target, features, CV) and Phase 4 (Oddball / Timing subject rules, tests per task, EEGNet), written **before** any result; EEGNet training settings still to fix before its run | Chuong | ✅ Dec 1 (pending team confirmation) | This plan | `config.yaml` |
-| A1–A6 | Integrate the teammate's `overall_analysis` (A1–A6, K4 variants) into the repo; final Phase 2 storyline; one robustness slide (P2.2, P2.4, P2.7, P2.8, K = 4) | Teammate who sent the A1–A6 PDFs (to name), with Chuong | ⬜ Dec 1–4 | Teammate's code and figures | `src/overall_analysis/`, `figures/overall_analysis/`, robustness slide |
-| P3.1 | Phase 3 feature table: K5 (135 subjects) and K4-with-Central (134), incl. K4 condition features (N2 Δ(C), theta Δ(Central)); folds file `results/features/phase3_folds.csv` (subject_id → fold, 20 repeats) | Chuong, with Seonwoo | ⬜ Dec 2–3 | `microstates_task.csv`, `microstates_task_K4.csv`, `conflict.csv`, `behavior.csv`, Simon cue epochs, `templates_K4.fif` | `results/features/phase3_features.csv` (no group / age / sex columns; joined locally) |
-| P3.2 | Phase 3 models: MoCA < 26 (57 / 78); M0 (age, sex, group) to M3 nested; L2 logistic, repeated stratified 5-fold × 20; **primary ΔAUC M3 vs. M2** on repeat-averaged probabilities with bootstrap CI; within-PD and K4 descriptive | Code: Chuong. Design review, interpretation, slides, optional calibration plot: Minseo (with Bohyeon) | ⬜ Dec 2–4 | P3.1 | `results/features/phase3_model_comparison.csv`, `results/figures/<owner>_phase3_auc.png` |
+| A1–A6 | Integrate the teammate's `overall_analysis` (A1–A6, K4 variants) into the repo; final Phase 2 storyline; one robustness slide (P2.2, P2.4, P2.7, P2.8, K = 4) | A1–A6: teammate who sent the A1–A6 PDFs (to name), with Chuong. Robustness slide: Bohyeon | ⬜ Dec 1–4 | Teammate's code and figures | `src/overall_analysis/`, `figures/overall_analysis/`, robustness slide |
+| P3.1 | Phase 3 feature table, **K5 only** (135 subjects); folds file `results/features/phase3_folds.csv` (subject_id → fold, 20 repeats). K4-with-Central (134, incl. K4 condition features N2 Δ(C), theta Δ(Central)) moved to **if time (Sat)** | Chuong (code and run) | ⬜ Dec 2 | `results/tables/samples.csv` (prediction), `microstates_task.csv`, `conflict.csv`, `behavior.csv` | `results/features/phase3_features.csv` (no group / age / sex / MoCA columns; joined locally) |
+| P3.2 | Phase 3 models: MoCA < 26 (57 / 78); M0 (age, sex, group) to M3 nested; L2 logistic, repeated stratified 5-fold × 20; **primary ΔAUC M3 vs. M2** on repeat-averaged probabilities with bootstrap CI; within-PD descriptive; K4 if time (Sat) | Chuong (code and run). Reviewers: Minseo (design, interpretation), Bohyeon (numbers) | ⬜ Dec 2–4 | P3.1 | `results/features/phase3_model_comparison.csv`, `results/features/phase3_oof_predictions.csv`, `results/figures/chuong_phase3_auc.png` |
 | P4a.1 | Oddball and Timing: back-fit K5 (and K4) to continuous data; metrics; recording QC | Chuong | ⬜ Dec 2 | Continuous data, templates | `results/features/microstates_oddball.csv`, `microstates_timing.csv` |
-| P4a.2 | Generalization statistics per task, **one BH family of 10 tests**: Task − Rest coverage change A–E (sign-flip) and PD − control task coverage A–E (OLS age + sex, HC3); answers E up from Rest, PD lower E, higher B | Bohyeon | ⬜ Dec 3–4 | P4a.1, A1–A6 code | `results/features/p4a_generalization.csv`, `results/figures/bohyeon_p4a_generalization.png` |
+| P4a.2 | Generalization statistics per task, **one BH family of 10 tests**: Task − Rest coverage change A–E (sign-flip) and PD − control task coverage A–E (OLS age + sex, HC3); answers E up from Rest, PD lower E, higher B | Chuong (code and run). Reviewer: Bohyeon (stats, slides) | ⬜ Dec 3–4 | P4a.1 | `results/features/p4a_generalization.csv`, `results/figures/chuong_p4a_generalization.png` |
 | P4a.3 | Condition level, only if time: Oddball standard vs. oddball (pre-cue locked); Timing short vs. long (GO-locked) | Seonwoo | ⏸️ if time | Epoch files, trial tables | `results/features/p4a_conditions.csv` |
-| P4b | EEGNet (plain PyTorch, Lawhern 2018 defaults): Simon cue-locked epochs (correct, −0.2–0.8 s, 64 channels, 128 Hz), target MoCA < 26 (PD vs. control secondary); exactly the Phase 3 subjects and repeat-1 folds; one 5-fold run, fixed seed, MPS with CPU fallback; AUC / Brier next to logistic M0–M3 | Seonwoo, with Chuong (data loading) | ⬜ Dec 2–4 | Simon cue epochs, `phase3_folds.csv`; `requirements-dl.txt` (torch, not installed yet) | `results/features/p4b_eegnet_vs_logistic.csv`, `results/figures/seonwoo_p4b_eegnet.png` |
+| P4b | EEGNet (plain PyTorch, Lawhern 2018 defaults): Simon cue-locked epochs (correct, −0.2–0.8 s, 64 channels, 128 Hz), target MoCA < 26 (PD vs. control secondary); exactly the Phase 3 subjects and repeat-1 folds; one 5-fold run, fixed seed, MPS with CPU fallback; AUC / Brier next to logistic M0–M3 | Chuong (code and run). Reviewer: Seonwoo (setup review, interpretation, slide) | ⬜ Dec 2–4 | Simon cue epochs, `phase3_folds.csv`; `requirements-dl.txt` (torch, not installed yet) | `results/features/p4b_eegnet_vs_logistic.csv`, `results/figures/chuong_p4b_eegnet.png` |
 | P2.4+ | Permutation test of the C group × window interaction | Bohyeon | ⬜ Dec 2–3 | `P2_4_bohyeon/src` | Row added to `p2_4_permutation_tests.csv` |
-| P2.6 | Novelty, short version (contribution slide): literature search with a research agent (Chuong); key papers checked and contribution statement (Minseo) | Chuong (search), Minseo (check, statement) | ⬜ Dec 2–5 | Literature; P2.4 | `docs/p2_6_novelty.md` |
+| P2.6 | Novelty, short version (contribution slide): literature search; key papers checked and contribution statement | Minseo (search, check, statement) | ⬜ Dec 2–5 | Literature; P2.4 | `docs/p2_6_novelty.md` |
 | P2.9 | Recovery slide into the shared deck | Chuong | ⬜ Dec 4 | `docs/slides_chuong_final.md` | Slide |
 | Deck | Final deck assembly; verification of every new result | Chuong, all | ⬜ Dec 5–6 | All | Final deck (frozen Dec 6) |
 
@@ -87,15 +87,17 @@ After the Phase 2 report the professor asked for (a) one FDR-corrected analysis 
 
 **Rebalancing (Dec 1):** Minseo held P2.1, P2.5, P2.6 and Phase 3. Now: Chuong writes the Phase 3 code and runs the P2.6 search; Minseo does the Phase 3 design review, interpretation and slides and the P2.6 check and statement; P2.1 meta-maps and P2.5 error trials move to future work; Bohyeon supports Phase 3; Seonwoo takes EEGNet.
 
+**Owners updated (Dec 2):** Chuong codes and runs P3.1, P3.2, P4a.1, P4a.2 and P4b. Reviewers: Minseo (Phase 3 design and interpretation), Bohyeon (Phase 3 numbers; P4a statistics and slides), Seonwoo (EEGNet setup review, interpretation, slide). P2.6 search: Minseo. Robustness slide: Bohyeon. Phase 3 K4 sensitivity: if time (Sat).
+
 **Minimum deliverable for Dec 7:** A1–A6 storyline with one robustness slide; Phase 3 ΔAUC M3 vs. M2 (K5); Oddball / Timing task-level results (K5, one family per task); one EEGNet 5-fold run vs. logistic (or an honest "not completed" slide); limitations / future work.
 
 | Day | Chuong | Seonwoo | Bohyeon | Minseo |
 |---|---|---|---|---|
 | Tue Dec 1 | Plan; config entries (done); collect A1–A6 code | Confirm | Confirm; send A1–A6 code if owner | Confirm and review the Phase 3 design |
-| Wed Dec 2 | Phase 3 folds file, feature table (K5) and code; Oddball / Timing back-fit + QC; P2.6 search | Install torch (`requirements-dl.txt`); EEGNet data loader | P2.4 interaction permutation | Review Phase 3 design and first run |
-| Thu Dec 3 | Phase 3 primary + K4 (K4 condition features); check 4a results | First EEGNet folds | 4a statistics per task | Interpret Phase 3; P2.6: check key papers |
-| Fri Dec 4 | P2.9 slide; robustness slide; verify | EEGNet full run + comparison | 4a figures | Phase 3 slides; optional calibration plot |
-| Sat Dec 5 | Verify all new results; integrate | Slides (EEGNet) | Slides (4a) | Slides (Phase 3); P2.6 statement |
+| Wed Dec 2 | P3.1 folds file and K5 feature table; P3.2 first run; P4a.1 Oddball / Timing back-fit + QC | Review the EEGNet setup plan | P2.4 interaction permutation; check Phase 3 numbers | Review Phase 3 design and first run; P2.6 search |
+| Thu Dec 3 | P4a.2 statistics per task; P4b install torch, data loader, first folds | Review EEGNet data loading and first folds | Review 4a statistics | Interpret Phase 3; P2.6: check key papers |
+| Fri Dec 4 | P4b full 5-fold run + comparison; P2.9 slide; verify | Interpret EEGNet results | 4a figures and slides; robustness slide | Phase 3 slides; optional calibration plot |
+| Sat Dec 5 | Verify all new results; integrate; Phase 3 K4 if time | Slide (EEGNet) | Slides (4a, robustness) | Slides (Phase 3); P2.6 statement |
 | Sun Dec 6 | Deck assembly, rehearsal, freeze | Rehearsal | Rehearsal | Rehearsal |
 | Mon Dec 7 | **Final presentation** | | | |
 

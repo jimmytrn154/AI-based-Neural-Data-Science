@@ -166,7 +166,7 @@ See `README.md` for the plan and `docs/proposal.tex` for the full proposal.
 
 **Research question structure:**
 
-- **Main question** (answered in Phase 3): Do changes in brain-state dynamics from rest to task carry information about cognitive function in PD, beyond resting EEG and behavioral tests?
+- **Main question** (answered in Phase 3): Do differences in brain-state dynamics between rest and task carry information about cognitive function in PD, beyond resting EEG and behavioral tests?
 - **Sub-questions RQ1–RQ3** (done in Phase 1): rest vs. Simon dynamics; congruent vs. incongruent; groups and cognition.
 - **Current focus** (Phase 2): is the C-down / E-up pattern real and robust, what is E, what does it mean, and is it new?
 
@@ -193,6 +193,7 @@ See `README.md` for the plan and `docs/proposal.tex` for the full proposal.
 **Limitations of the work so far:**
 - E partly splits across two maps at K = 7 (\|r\| = 0.82 with F, 0.83 with G); at K = 4–6 it has one clear counterpart.
 - P2-B7's group difference in D is **unadjusted** (no age/sex); P2-B8 holds the adjusted version (N2 D −2.90 points, FDR p = 0.041).
+- **Task order and recording times are unavailable** (checked Dec 1: MNE `meas_date` is empty, `EEG.etc` has no times, no `*_scans.tsv` or `.vmrk` files locally, and the BrainVision `bvtime` stamps were truncated to their low 32 bits). Rest–task differences may therefore include time-in-session effects (fatigue, practice, electrode drift) that cannot be separated from task effects.
 
 All numbers above were checked against the outputs on Nov 15 (`bohyeon 261112/README.md`). The P2-B7 and P2-B8 samples differ by sub-P069 (sex recorded "F\|M", dropped from the sex-adjusted P2-B8 models).
 
@@ -428,7 +429,7 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 - **Method:** L2-regularized logistic regression; repeated stratified 5-fold cross-validation (20 repeats, seed 42), the **same splits for every model, saved to `results/features/phase3_folds.csv`** (subject_id → fold per repeat) before any model is fitted; scaling and the choice of C (inner 3-fold) inside the training folds only.
 - **Primary result: ΔAUC of M3 vs. M2**, where each subject's out-of-fold probability is averaged over the 20 repeats; 95% CI from 2,000 bootstrap resamples of subjects (seed 42). **No other tests.** AUC and Brier of M0–M3 are reported descriptively.
 - **Secondary, descriptive only:** the same models within PD (88; 46 impaired / 42 not), without group.
-- **Sensitivity (no extra tests):** the same models with K4-with-Central features (Central for E, K4 C for C), side by side.
+- **Sensitivity (no extra tests), if time (Sat):** the same models with K4-with-Central features (Central for E, K4 C for C), side by side. P3.1 is K5 only (Dec 2).
 - **Optional, only if time:** calibration plot; selective prediction (risk–coverage curve).
 - **PD confound handled (Dec 1):** impairment is much more common in PD (46 / 88) than in controls (11 / 47), so **group is in M0** and every EEG model must add information beyond it; the within-PD models are the descriptive check.
 - **Owners:** code (P3.1 feature table, P3.2 models) Chuong; design review, interpretation, slides and the optional calibration plot Minseo.
@@ -457,7 +458,7 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 
 | Item | Decision | Owner (pending confirmation) | By |
 |---|---|---|---|
-| P2.6 novelty literature check | **Finish, short version** (needed for the contribution slide): literature search run by Chuong with a research agent; key papers checked and contribution statement written by Minseo | Chuong (search), Minseo (check, statement) | Dec 5 |
+| P2.6 novelty literature check | **Finish, short version** (needed for the contribution slide): literature search, key papers checked and contribution statement by Minseo | Minseo (search, check, statement) | Dec 5 |
 | P2.5 error-trial E comparison | **Future work** (limitation on the slide); only if time, error-trial labels from the repo pipeline | Chuong (if time) | — |
 | P2.4 permutation of the C group × window interaction | **Finish** (extends Bohyeon's existing code) | Bohyeon | Dec 3 |
 | P2.1 meta-maps (Koenig 2024) | **Future work**; current P2.1 result goes on the "what is E" slide | — | — |
@@ -468,15 +469,15 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 | Task | Owner | Support |
 |---|---|---|
 | Config entries (Phase 3, Phase 4, Oddball / Timing rules), approved before results | Chuong | All |
-| Phase 3 code: P3.1 feature table (K5 and K4, incl. K4 condition features) and P3.2 models | Chuong | Seonwoo (S4 code for the K4 conflict features) |
-| Phase 3 design review, interpretation, slides, optional calibration plot | Minseo | Bohyeon |
-| 4a back-fitting, metrics, QC for Oddball and Timing | Chuong | — |
-| 4a statistics (one FDR family per task) and figures | Bohyeon | — |
+| P3.1 feature table (K5 only; K4 if time, Sat) and P3.2 models: code and run | Chuong | Reviewers: Minseo (design, interpretation), Bohyeon (numbers) |
+| Phase 3 slides, optional calibration plot | Minseo | Bohyeon |
+| P4a.1 back-fitting, metrics, QC for Oddball and Timing: code and run | Chuong | — |
+| P4a.2 statistics (one FDR family per task) and figures: code and run | Chuong | Reviewer: Bohyeon (stats, slides) |
 | 4a condition level (if time) | Seonwoo | — |
-| 4b EEGNet | Seonwoo | Chuong (data loading) |
-| Integrate A1–A6 `overall_analysis`; robustness slide | Teammate who sent the A1–A6 PDFs (to name) | Chuong |
-| P2.6 novelty (short): research-agent literature search | Chuong | — |
-| P2.6: key papers checked; contribution statement | Minseo | — |
+| P4b EEGNet: code and run | Chuong | Reviewer: Seonwoo (setup review, interpretation, slide) |
+| Integrate A1–A6 `overall_analysis` | Teammate who sent the A1–A6 PDFs (to name) | Chuong |
+| Robustness slide | Bohyeon | Chuong |
+| P2.6 novelty (short): literature search, key papers checked, contribution statement | Minseo | — |
 | Final deck assembly and verification | Chuong | All |
 
 **Overload (resolved Dec 1):** Minseo held P2.1, P2.5, P2.6 and Phase 3. Now: P2.1 meta-maps and the P2.5 error-trial analysis are future work; Chuong writes the Phase 3 code and runs the P2.6 search; Minseo does the Phase 3 design review, interpretation and slides and the P2.6 check and statement; Bohyeon supports Phase 3; Seonwoo (finished P2.3, P2.5 support, P2.8) takes EEGNet.
@@ -576,7 +577,8 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 | Dec 1 | Phase 3 rules written to `config.yaml` (`phase3`) before any model: target MoCA < 26; N = 135 (K4: 134); M0 = age, sex, group; M1 + incongruent error rate, RT effect; M2 + Rest E, Rest B; M3 + Simon − Rest E change, N2 Δ(C), theta Δ(E); L2 logistic, repeated stratified 5-fold × 20 (seed 42), same splits for every model saved to `phase3_folds.csv`; scaling and inner 3-fold choice of C inside training folds; primary ΔAUC M3 vs. M2 on repeat-averaged out-of-fold probabilities, 95% CI from 2,000 subject bootstraps; no other tests; within-PD models and K4 descriptive only. C grid and inner scoring proposed, to confirm | Agreed: Chuong, pending team confirmation |
 | Dec 1 | Phase 4a rules written to `config.yaml` (`subjects.oddball`, `subjects.intervaltiming`, `phase4.generalization`): subject rules as Simon (has_task, trial status ok / partial, nInterp ≤ 6, recording QC); "exclude" matters only for condition-level analyses; per task one BH family of 10 tests (Task − Rest coverage change A–E by sign-flip; PD − control task coverage A–E, OLS age + sex, HC3); `trials_timing` column fixed in `src/preprocess.py` | Agreed: Chuong, pending team confirmation |
 | Dec 1 | Phase 4b rules written to `config.yaml` (`phase4.deep_learning`): plain-PyTorch EEGNet-8,2 (Lawhern 2018 defaults); Simon cue epochs, correct trials, −0.2–0.8 s, 64 channels, 128 Hz; target MoCA < 26 (PD vs. control secondary); subject = mean of trial probabilities; exactly the Phase 3 subjects and repeat-1 folds; one 5-fold run, fixed seed, MPS with CPU fallback; AUC / Brier next to logistic M0–M3. Training settings to fix before the run. Packages in `requirements-dl.txt` (torch not installed) | Agreed: Chuong, pending team confirmation |
-| Dec 1 | Owners: Phase 3 code Chuong; Phase 3 design review, interpretation, slides, optional calibration Minseo; P2.6 search by Chuong (research agent), papers checked and statement by Minseo; A1–A6 owner = teammate who sent the A1–A6 PDFs (to name); others as proposed | Agreed: Chuong, pending team confirmation |
+| Dec 1 | (superseded Dec 2) Owners: Phase 3 code Chuong; Phase 3 design review, interpretation, slides, optional calibration Minseo; P2.6 search by Chuong (research agent), papers checked and statement by Minseo; A1–A6 owner = teammate who sent the A1–A6 PDFs (to name); others as proposed | Agreed: Chuong, pending team confirmation |
+| Dec 2 | Owners updated: Chuong codes and runs P3.1, P3.2, P4a.1, P4a.2, P4b; reviewers Minseo (Phase 3 design, interpretation), Bohyeon (Phase 3 numbers; P4a stats and slides), Seonwoo (EEGNet setup review, interpretation, slide); P2.6 search Minseo; robustness slide Bohyeon. P3.1 K5 only, Phase 3 K4 if time (Sat). Main question worded "differences in brain-state dynamics between rest and task" | Chuong, pending team confirmation |
 
 ## Blockers
 
