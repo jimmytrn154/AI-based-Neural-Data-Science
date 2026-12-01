@@ -163,6 +163,34 @@ add("m3_refit_all", "all", "M3", "coef_intercept", float(clf.intercept_[0]))
 for c, w in zip(nested["M3"], clf.coef_[0]):
     add("m3_refit_all", "all", "M3", f"coef_{c}", float(w))
 
+# ---- EEG_only (added Dec 2): the M3 EEG features without age, sex, group or behavior.
+# Fair comparison for EEGNet (Phase 4b), which sees only EEG. Same pipeline and folds;
+# full sample only; run after everything above so no earlier row or RNG stream changes.
+EEG_ONLY = ["rest_cov_E", "rest_cov_B", "simon_minus_rest_cov_E",
+            "simon_conflict_n2_C", "simon_conflict_theta_E"]
+ids = samples["all"]
+y = data.loc[ids, "target"].to_numpy()
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")
+    oof, chosen = run_cv(ids, EEG_ONLY)
+p_avg = oof.mean(axis=0)
+auc_r = np.array([roc_auc_score(y, o) for o in oof])
+brier_r = np.array([brier_score_loss(y, o) for o in oof])
+add("cv20", "all", "EEG_only", "n_features", len(EEG_ONLY))
+add("cv20", "all", "EEG_only", "auc_repeat_averaged_prob", roc_auc_score(y, p_avg))
+add("cv20", "all", "EEG_only", "brier_repeat_averaged_prob", brier_score_loss(y, p_avg))
+add("cv20", "all", "EEG_only", "auc_mean_over_repeats", auc_r.mean(), auc_r.min(), auc_r.max())
+add("cv20", "all", "EEG_only", "auc_sd_over_repeats", auc_r.std(ddof=1))
+add("cv20", "all", "EEG_only", "brier_mean_over_repeats", brier_r.mean(), brier_r.min(), brier_r.max())
+add("cv20", "all", "EEG_only", "median_C", float(np.median(chosen)))
+add("repeat1", "all", "EEG_only", "auc", auc_r[0])
+add("repeat1", "all", "EEG_only", "brier", brier_r[0])
+preds.append(pd.DataFrame({"subject_id": ids, "sample": "all", "model": "EEG_only",
+                           "prob": p_avg, "prob_repeat1": oof[0]}))
+print(f"all EEG_only: AUC(avg prob) {roc_auc_score(y, p_avg):.3f}  mean AUC {auc_r.mean():.3f} "
+      f"± {auc_r.std(ddof=1):.3f}  Brier {brier_score_loss(y, p_avg):.3f}  "
+      f"repeat 1 AUC {auc_r[0]:.3f} Brier {brier_r[0]:.3f}  median C {np.median(chosen):g}")
+
 out = pd.DataFrame(rows)
 out.to_csv(FEAT / "phase3_model_comparison.csv", index=False)
 pd.concat(preds).to_csv(FEAT / "phase3_oof_predictions.csv", index=False)
