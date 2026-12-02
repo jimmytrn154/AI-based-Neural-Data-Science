@@ -450,6 +450,18 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
   - **PD lower E in both tasks:** Oddball −6.16 [−9.12, −3.20], q 0.0004; Timing −3.73 [−6.85, −0.62], q 0.035 (Simon −4.03, q 0.0055).
   - **PD higher B in Oddball, not significant in Timing:** Oddball +3.10 [+0.98, +5.21], q 0.014; Timing +2.56 [+0.08, +5.05], q 0.054 (Simon +3.83, q 0.0055).
   - Other: C down from Rest in all tasks (Oddball q 0.053, Timing q 0.020); B down from Rest in Oddball and Timing (q 0.036, 0.020; not in Simon); D up in Timing (q 0.005); PD higher A (q 0.020) and lower D (q 0.035) in Timing.
+- **K4 side by side (Dec 2; descriptive, no tests; config `phase4.generalization.templates`):** `python scripts/p4a_backfit.py --k 4` → `results/features/microstates_oddball_K4.csv`, `microstates_timing_K4.csv`, QC `results/tables/p4a_recording_qc_{oddball,timing}_K4.csv` (same code; templates_K4.fif A, B, C, Central; Central stands for E). All checks pass (median segment 96–120 ms; 284 recordings in 5.4 min). K4 recording QC removes Oddball sub-C016, sub-P043, sub-P048, sub-P095 (141 left: 94 PD / 47 control) and Timing sub-P040, sub-P048 (137: 92 / 45). Rest from `microstates_task_K4.csv`. Coverage in percentage points:
+
+  | Task | Measure | A | B | C | Central |
+  |---|---|---|---|---|---|
+  | Simon (ref., N 138 / 140) | Task − Rest, mean | +2.07 | −0.67 | −3.69 | +2.29 |
+  | | PD − control, means | +2.98 | +3.50 | −2.28 | −4.19 |
+  | Oddball (N 139 / 141) | Task − Rest, mean | +0.75 | −1.27 | −2.93 | +3.45 |
+  | | PD − control, means | +2.13 | +2.12 | +2.39 | −6.64 |
+  | Interval Timing (N 136 / 137) | Task − Rest, mean | +0.89 | −1.58 | −1.62 | +2.31 |
+  | | PD − control, means | +4.56 | +1.99 | −2.88 | −3.67 |
+
+  N = Task − Rest pairs / task sample. PD − control = difference of raw group means (no covariates). Same direction as K5: Central (≈ E) up from Rest and lower in PD in every task; B higher in PD.
 
 ### Phase 4b: deep learning (core)
 

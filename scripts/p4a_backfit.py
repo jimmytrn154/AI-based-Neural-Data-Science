@@ -16,9 +16,15 @@ Writes
       subject_id, task, gev_template, gev_z, excluded (no demographics)
   results/labels/<subject_id>_task-<Task>_labels.npy (git-ignored)
 
+K4 side by side (config phase4.generalization.templates, no tests): ``--k 4`` back-fits
+templates_K4.fif (A, B, C, Central) with the same code and QC, writing the same files with a
+``_K4`` suffix (microstates_oddball_K4.csv, p4a_recording_qc_oddball_K4.csv,
+<subject_id>_task-<Task>_labels_K4.npy).
+
 Run from the repo root:
   python scripts/p4a_backfit.py --pilot    5 subjects per task, sanity checks only
   python scripts/p4a_backfit.py            full cohort (joblib)
+  python scripts/p4a_backfit.py --k 4      K4 side by side (full cohort)
 """
 import argparse
 import logging
@@ -39,7 +45,8 @@ from src import preprocess as pp
 
 logging.getLogger("mne").setLevel(logging.ERROR)
 cfg = pio.load_config()
-K = 5
+K = 5                    # set from --k in main(); 5 = primary
+SUFFIX = ""              # "_K4" for the K4 side-by-side files
 TASKS = {"Oddball": "oddball", "IntervalTiming": "timing"}   # task -> column / file prefix
 SFREQ = cfg["preprocessing"]["resample_hz"]
 
@@ -50,6 +57,7 @@ def recording(sid, task, templates):
     raw = pp.preprocess_raw(pio.load_continuous(sid, task, cfg), cfg)
     seg = ms.backfit(raw, templates, cfg, smoothing=True)
     path = ms.labels_path(sid, task, cfg)
+    path = path.with_name(path.stem + SUFFIX + path.suffix)
     path.parent.mkdir(parents=True, exist_ok=True)
     np.save(path, seg.labels)
     row = {"subject_id": sid, **ms.segmentation_metrics(seg, TASKS[task])}
@@ -61,6 +69,13 @@ def recording(sid, task, templates):
     return row, qc
 
 
+def _run(sid, task, templates, k, suffix):
+    """Worker entry point: set the module globals in the joblib worker, then back-fit."""
+    global K, SUFFIX
+    K, SUFFIX = k, suffix
+    return recording(sid, task, templates)
+
+
 def pilot_ids(table, n=5):
     """Fixed mixed sample: 3 PD and 2 controls (seeded)."""
     rng = np.random.default_rng(cfg["random_seed"])
@@ -69,7 +84,9 @@ def pilot_ids(table, n=5):
     return sorted(rng.choice(pd_ids, 3, replace=False).tolist() + rng.choice(hc_ids, n - 3, replace=False).tolist())
 
 
-def main(pilot):
+def main(pilot, k):
+    global K, SUFFIX
+    K, SUFFIX = k, "" if k == 5 else f"_K{k}"
     templates = ms.load_templates(K, cfg)
     states = list(templates.cluster_names)
     assert states == cfg["microstates"]["confirmed_labels"][K], states
@@ -83,7 +100,7 @@ def main(pilot):
 
     t0 = time.perf_counter()
     res = Parallel(n_jobs=1 if pilot else 12, verbose=0 if pilot else 5)(
-        delayed(recording)(sid, task, templates) for sid, task in jobs)
+        delayed(_run)(sid, task, templates, K, SUFFIX) for sid, task in jobs)
     wall = time.perf_counter() - t0
     qc = pd.DataFrame([r[1] for r in res])
     print(f"\nWall-clock {wall / 60:.1f} min for {len(jobs)} recordings "
@@ -114,8 +131,8 @@ def main(pilot):
         print(f"  recording QC (z < {cfg['microstates']['recording_qc']['exclude_if_z_below']}): "
               f"{len(flagged)} excluded {sorted(flagged)}")
         rows.loc[sorted(flagged), :] = np.nan
-        rows.sort_index().to_csv(pio.results_dir(cfg, "features", f"microstates_{prefix}.csv"))
-        q.to_csv(pio.results_dir(cfg, "tables", f"p4a_recording_qc_{prefix}.csv"), index=False)
+        rows.sort_index().to_csv(pio.results_dir(cfg, "features", f"microstates_{prefix}{SUFFIX}.csv"))
+        q.to_csv(pio.results_dir(cfg, "tables", f"p4a_recording_qc_{prefix}{SUFFIX}.csv"), index=False)
     if pilot:
         print("\nPILOT", "PASSED" if ok else "FAILED")
     if not ok:
@@ -125,4 +142,6 @@ def main(pilot):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pilot", action="store_true")
-    main(ap.parse_args().pilot)
+    ap.add_argument("--k", type=int, default=5, choices=[4, 5])
+    a = ap.parse_args()
+    main(a.pilot, a.k)
