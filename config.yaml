@@ -243,6 +243,45 @@ phase4:
     report: "AUC and Brier next to logistic M0-M3 on the same folds (repeat 1)"
     training: "to fix in this config before the run (optimizer, learning rate, batch size, epochs / early stopping on subjects held out from the training folds)"
     packages: "requirements-dl.txt (separate from requirements.txt); not installed yet"
+  eegnet:                                 # 4b, pre-specified Dec 2 before any training; fixes deep_learning.training (no hyperparameter search)
+    reference: "Lawhern et al. 2018, cross-subject defaults"
+    data:
+      epochs: "Simon lock-cue (ready-made), trials as simon_conditions.keep_trials (correct, NOT badEpoch, RT 150-1500 ms)"
+      window_s: [-0.2, 0.8]
+      channels: "64, by name in one fixed order"
+      resample_hz: 128                    # 128 samples per trial; no extra filter beyond the resampling anti-alias filter
+      units: "microvolts"
+      scaling: "per-channel z-score; mean and SD from the fold's training (fitting) subjects only, never validation or test"
+    subjects: "exactly the 135 Phase 3 subjects (phase3_features.csv)"
+    folds: "repeat 1 of results/features/phase3_folds.csv (5 folds), matched by subject_id"
+    targets:
+      primary: "MoCA < 26 = 1 (phase3.target)"
+      secondary: "PD vs control (PD = 1), positive control, same folds"
+    model:
+      name: "EEGNet-8,2"
+      F1: 8
+      D: 2
+      F2: 16
+      temporal_kernel: 64                 # half the sampling rate
+      separable_kernel: 16
+      pooling: [4, 8]
+      dropout: 0.25                       # cross-subject setting (Dec 2 decision; phase4.deep_learning.model)
+      max_norm: {depthwise: 1.0, dense: 0.25}
+      implementation: "plain PyTorch"
+    training:
+      level: "trial (each trial carries its subject's label)"
+      optimizer: "Adam"
+      learning_rate: 0.001
+      batch_size: 64
+      loss: "class-weighted cross-entropy (weights n / (2 * n_class) from the fitting trials)"
+      max_epochs: 100
+      early_stopping: "patience 10 on validation loss; keep the weights of the best epoch"
+      validation: "20% of the fold's training subjects, stratified by the target, subject-wise (StratifiedShuffleSplit, random_seed); never test subjects"
+    subject_prediction: "mean of the subject's trial probabilities"
+    metrics: "subject-level AUC and Brier; 95% CI from 2000 subject bootstrap resamples (random_seed)"
+    comparison: "repeat 1 next to EEG_only and M0-M3 (MoCA target, Phase 3 rows, not refitted); PD vs control next to EEG_only refitted with target = diagnosis (M0-M3 contain group); delta AUC EEGNet - EEG_only with a paired bootstrap CI"
+    seed: "random_seed for torch, numpy, the validation split and data order"
+    device: "MPS (Apple GPU), CPU fallback"
 
 # -------------------------------------------------------------
 # 7. Outputs and naming
