@@ -279,7 +279,7 @@ phase4:
       validation: "20% of the fold's training subjects, stratified by the target, subject-wise (StratifiedShuffleSplit, random_seed); never test subjects"
     subject_prediction: "mean of the subject's trial probabilities"
     metrics: "subject-level AUC and Brier; 95% CI from 2000 subject bootstrap resamples (random_seed)"
-    comparison: "repeat 1 next to EEG_only and M0-M3 (MoCA target, Phase 3 rows, not refitted); PD vs control next to EEG_only refitted with target = diagnosis (M0-M3 contain group); delta AUC EEGNet - EEG_only with a paired bootstrap CI"
+    comparison: "repeat 1 next to EEG_LogReg and M0-M3 (MoCA target, Phase 3 rows, not refitted); PD vs control next to EEG_LogReg refitted with target = diagnosis (M0-M3 contain group); delta AUC EEGNet - EEG_LogReg with a paired bootstrap CI"
     seed: "random_seed for torch, numpy, the validation split and data order"
     device: "MPS (Apple GPU), CPU fallback"
 

@@ -1,14 +1,14 @@
 """P4b: EEGNet vs logistic models on repeat 1 (config.yaml -> phase4.eegnet.comparison).
 
-MoCA < 26   EEGNet (p4b_eegnet_oof.csv) next to EEG_only and M0-M3 read from Phase 3
+MoCA < 26   EEGNet (p4b_eegnet_oof.csv) next to EEG_LogReg and M0-M3 read from Phase 3
             (phase3_oof_predictions.csv, prob_repeat1; not refitted).
-PD vs ctrl  EEGNet next to EEG_only refitted with target = diagnosis (PD = 1): same 5 features,
+PD vs ctrl  EEGNet next to EEG_LogReg refitted with target = diagnosis (PD = 1): same 5 features,
             same pipeline as scripts/phase3_models.py (StandardScaler + L2 logistic, C by inner
             stratified 3-fold CV on ROC AUC), on the repeat-1 folds and on all 20 repeats.
             M0-M3 are not baselines here (they contain group).
 Metrics     subject-level AUC and Brier with 95% percentile CIs from 2000 subject bootstrap
             resamples (random_seed; the same resamples for every model of a target, resamples
-            with one class redrawn); delta AUC EEGNet - EEG_only with the paired bootstrap CI.
+            with one class redrawn); delta AUC EEGNet - EEG_LogReg with the paired bootstrap CI.
 
 Writes
   results/features/p4b_eegnet_vs_logistic.csv
@@ -40,7 +40,7 @@ cfg = pio.load_config()
 SEED = cfg["random_seed"]
 N_BOOT = 2000
 C_GRID = np.logspace(-3, 3, 13)                       # phase3.cv.c_grid
-EEG_ONLY = ["rest_cov_E", "rest_cov_B", "simon_minus_rest_cov_E",
+EEG_LOGREG = ["rest_cov_E", "rest_cov_B", "simon_minus_rest_cov_E",
             "simon_conflict_n2_C", "simon_conflict_theta_E"]
 FEAT, TABLES = REPO / "results" / "features", REPO / "results" / "tables"
 
@@ -86,12 +86,12 @@ def boot_idx(yv):
 probs = {"moca": {}, "diagnosis": {}}
 for t in probs:
     probs[t]["EEGNet"] = eeg[eeg.target == t].set_index("subject_id").loc[ids, "prob"].to_numpy()
-for m in ["EEG_only", "M0", "M1", "M2", "M3"]:
+for m in ["EEG_LogReg", "M0", "M1", "M2", "M3"]:
     probs["moca"][m] = p3[p3.model == m].set_index("subject_id").loc[ids, "prob_repeat1"].to_numpy()
 
-oof_diag = run_cv(EEG_ONLY, y["diagnosis"])
-probs["diagnosis"]["EEG_only"] = oof_diag[0]                    # repeat 1
-probs["diagnosis"]["EEG_only (20-repeat avg)"] = oof_diag.mean(0)
+oof_diag = run_cv(EEG_LOGREG, y["diagnosis"])
+probs["diagnosis"]["EEG_LogReg"] = oof_diag[0]                    # repeat 1
+probs["diagnosis"]["EEG_LogReg (20-repeat avg)"] = oof_diag.mean(0)
 pd.DataFrame({"subject_id": ids, "target": "diagnosis", "label": y["diagnosis"].to_numpy(),
               "prob_repeat1": oof_diag[0], "prob_cv20": oof_diag.mean(0)}).to_csv(
     FEAT / "p4b_logistic_diagnosis_oof.csv", index=False)
@@ -111,15 +111,15 @@ for t, models in probs.items():
                      "auc_ci_high": np.percentile(auc_b, 97.5),
                      "brier": brier_score_loss(yv, p), "brier_ci_low": np.percentile(bri_b, 2.5),
                      "brier_ci_high": np.percentile(bri_b, 97.5)})
-    a, b = models["EEGNet"], models["EEG_only"]
+    a, b = models["EEGNet"], models["EEG_LogReg"]
     d = [roc_auc_score(yv[i], a[i]) - roc_auc_score(yv[i], b[i]) for i in idx]
-    rows.append({"target": t, "model": "delta EEGNet - EEG_only", "folds": "repeat 1",
+    rows.append({"target": t, "model": "delta EEGNet - EEG_LogReg", "folds": "repeat 1",
                  "refit_here": False, "n": len(yv), "n_pos": int(yv.sum()),
                  "auc": roc_auc_score(yv, a) - roc_auc_score(yv, b),
                  "auc_ci_low": np.percentile(d, 2.5), "auc_ci_high": np.percentile(d, 97.5)})
     if t == "diagnosis":
         aucs = [roc_auc_score(yv, r) for r in oof_diag]
-        rows.append({"target": t, "model": "EEG_only (20-repeat mean AUC)", "folds": "20 repeats",
+        rows.append({"target": t, "model": "EEG_LogReg (20-repeat mean AUC)", "folds": "20 repeats",
                      "refit_here": True, "n": len(yv), "n_pos": int(yv.sum()),
                      "auc": float(np.mean(aucs)), "auc_ci_low": float(np.percentile(aucs, 2.5)),
                      "auc_ci_high": float(np.percentile(aucs, 97.5)), "note": "CI = 2.5-97.5% of the 20 repeat AUCs",
@@ -132,7 +132,7 @@ print(out.drop(columns=["refit_here"]).round(3).to_string(index=False))
 # ---- figure -------------------------------------------------------------------
 INK, INK2, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
-fig = plt.figure(figsize=(12, 4.4))
+fig = plt.figure(figsize=(13.5, 4.6))
 gs = fig.add_gridspec(1, 3, width_ratios=[1.35, 0.9, 1.1])
 axes = [fig.add_subplot(gs[i]) for i in range(3)]
 panels = {"moca": "MoCA < 26 (repeat 1)", "diagnosis": "PD vs control (repeat 1)"}
@@ -140,7 +140,7 @@ for ax, (t, title) in zip(axes, panels.items()):
     d = out[(out.target == t) & out.model.isin(probs[t].keys())].reset_index(drop=True)
     yy = np.arange(len(d))[::-1]
     for yi, r in zip(yy, d.itertuples()):
-        c = BLUE if r.model == "EEGNet" else (ORANGE if r.model.startswith("EEG_only") else INK2)
+        c = BLUE if r.model == "EEGNet" else (ORANGE if r.model.startswith("EEG_LogReg") else INK2)
         ax.plot([r.auc_ci_low, r.auc_ci_high], [yi, yi], color=c, lw=2, solid_capstyle="round")
         ax.scatter(r.auc, yi, s=55, color=c, edgecolor="white", linewidth=1.5, zorder=3)
         ax.text(r.auc_ci_high + 0.015, yi, f"{r.auc:.2f}", va="center", fontsize=8.5, color=INK)
@@ -148,8 +148,8 @@ for ax, (t, title) in zip(axes, panels.items()):
     ax.set_yticks(yy, d.model.str.replace(" (20-repeat avg)", "\n(20-repeat avg)"), color=INK, fontsize=9)
     ax.set_xlim(0.2, 1.05)
     ax.set_xlabel("Subject-level AUC (95% bootstrap CI)", color=INK)
-    dl = out[(out.target == t) & (out.model == "delta EEGNet - EEG_only")].iloc[0]
-    ax.set_title(f"{title}\nΔAUC EEGNet − EEG_only {dl.auc:+.2f} [{dl.auc_ci_low:+.2f}, {dl.auc_ci_high:+.2f}]",
+    dl = out[(out.target == t) & (out.model == "delta EEGNet - EEG_LogReg")].iloc[0]
+    ax.set_title(f"{title}\nΔAUC EEGNet − EEG_LogReg {dl.auc:+.2f} [{dl.auc_ci_low:+.2f}, {dl.auc_ci_high:+.2f}]",
                  fontsize=10, color=INK, loc="left")
 ax = axes[2]
 cur = pd.read_csv(TABLES / "p4b_training_curves.csv")
@@ -170,7 +170,7 @@ for a in axes:
     for sp in ("left", "bottom"):
         a.spines[sp].set_color(GRID)
     a.tick_params(colors=INK2)
-fig.text(0.01, 0.005, "Blue: EEGNet; orange: EEG_only logistic (5 EEG features); grey: Phase 3 M0-M3 "
+fig.text(0.01, 0.005, "Blue: EEGNet; orange: EEG_LogReg (logistic regression, 5 EEG features); grey: Phase 3 M0-M3 "
          "(not refitted). N = 135. Values in results/features/p4b_eegnet_vs_logistic.csv.",
          fontsize=7.5, color=INK2)
 fig.tight_layout(rect=(0, 0.03, 1, 1))
