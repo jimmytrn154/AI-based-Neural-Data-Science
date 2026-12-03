@@ -222,6 +222,8 @@ The original papers share one claim: PD patients fail to raise midfrontal 1–8 
 | MoCA (cognition, /30) | 24.3 ± 4.0 (range 9–30) | 26.7 ± 1.8 (range 22–30) |
 | UPDRS-III (motor severity) | 12.6 ± 7.1 | 0 by definition |
 
+**Data note:** All data come from the public OpenNeuro datasets (CC0). Subject IDs encode group (sub-P = PD, sub-C = control). Committed outputs may include target labels and, in `bohyeon 261112/results/task/b8_subject_window_features_task.csv`, age and sex from the public participant table; the local subjects.csv is not committed.
+
 ### Tasks
 
 | Task | Subjects | What it measures | Length | Conditions (median trials) |
