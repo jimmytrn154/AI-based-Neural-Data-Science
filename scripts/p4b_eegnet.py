@@ -14,7 +14,9 @@ Train  trial-level, Adam 1e-3, batch 64, class-weighted cross-entropy, <= 100 ep
 Output subject probability = mean of the subject's trial probabilities.
 
 Writes (no demographics)
-  results/features/p4b_eegnet_oof.csv       subject_id, target, label, prob, fold
+  results/features/p4b_eegnet_oof.csv       subject_id, target, prob, fold (no labels: rebuild them
+                                            from subjects.csv / phase3_features.csv)
+  results/private/p4b_eegnet_oof_labelled.csv   the same plus label (git-ignored, local only)
   results/tables/p4b_training_curves.csv    target, fold, epoch, train_loss, val_loss
   results/tables/p4b_run_log.csv            per fold: subjects, trials, best epoch, seconds
 
@@ -280,7 +282,10 @@ def main(sanity):
             infos.append({k: v for k, v in info.items() if not k.endswith("_ids")})
     oof = pd.concat(oofs).sort_values(["target", "subject_id"])
     assert oof.groupby("target").subject_id.nunique().eq(135).all()
-    oof.to_csv(FEAT / "p4b_eegnet_oof.csv", index=False)
+    priv = REPO / "results" / "private"
+    priv.mkdir(parents=True, exist_ok=True)
+    oof.to_csv(priv / "p4b_eegnet_oof_labelled.csv", index=False)          # git-ignored
+    oof.drop(columns="label").to_csv(FEAT / "p4b_eegnet_oof.csv", index=False)
     pd.concat(curves).to_csv(TABLES / "p4b_training_curves.csv", index=False)
     log = pd.DataFrame(infos)
     log.to_csv(TABLES / "p4b_run_log.csv", index=False)

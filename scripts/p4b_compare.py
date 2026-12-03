@@ -12,8 +12,12 @@ Metrics     subject-level AUC and Brier with 95% percentile CIs from 2000 subjec
 
 Writes
   results/features/p4b_eegnet_vs_logistic.csv
-  results/features/p4b_logistic_diagnosis_oof.csv   subject_id, target, label, prob_repeat1,
-                                                    prob_cv20 (repeat-averaged); no demographics
+  results/features/p4b_logistic_diagnosis_oof.csv   subject_id, target, prob_repeat1,
+                                                    prob_cv20 (repeat-averaged); no labels
+  results/private/p4b_logistic_diagnosis_oof_labelled.csv   the same plus label (git-ignored)
+Labels are built here from phase3_features.csv (MoCA target) and subjects.csv (diagnosis); the
+committed out-of-fold files carry none. If the local labelled EEGNet file exists, its labels
+are checked against these.
   results/figures/chuong_p4b_eegnet.png
 Run from the repo root (after scripts/p4b_eegnet.py):  python scripts/p4b_compare.py
 """
@@ -50,6 +54,13 @@ folds = pd.read_csv(FEAT / "phase3_folds.csv")
 group = pio.load_subjects(cfg).set_index("subject_id").loc[ids, "group"].map({"PD": 1, "Control": 0})
 y = {"moca": feat["target"].astype(int), "diagnosis": group.astype(int)}
 eeg = pd.read_csv(FEAT / "p4b_eegnet_oof.csv")
+assert "label" not in eeg.columns
+PRIV = REPO / "results" / "private"
+if (PRIV / "p4b_eegnet_oof_labelled.csv").exists():   # local copy: labels must agree
+    lab = pd.read_csv(PRIV / "p4b_eegnet_oof_labelled.csv")
+    for t, g in lab.groupby("target"):
+        assert (g.set_index("subject_id")["label"] == y[t].loc[g.subject_id]).all(), t
+    print("local labelled EEGNet file agrees with subjects.csv / phase3_features.csv labels")
 p3 = pd.read_csv(FEAT / "phase3_oof_predictions.csv")
 p3 = p3[p3["sample"] == "all"]
 
@@ -92,9 +103,11 @@ for m in ["EEG_LogReg", "M0", "M1", "M2", "M3"]:
 oof_diag = run_cv(EEG_LOGREG, y["diagnosis"])
 probs["diagnosis"]["EEG_LogReg"] = oof_diag[0]                    # repeat 1
 probs["diagnosis"]["EEG_LogReg (20-repeat avg)"] = oof_diag.mean(0)
-pd.DataFrame({"subject_id": ids, "target": "diagnosis", "label": y["diagnosis"].to_numpy(),
-              "prob_repeat1": oof_diag[0], "prob_cv20": oof_diag.mean(0)}).to_csv(
-    FEAT / "p4b_logistic_diagnosis_oof.csv", index=False)
+diag_oof = pd.DataFrame({"subject_id": ids, "target": "diagnosis", "label": y["diagnosis"].to_numpy(),
+                         "prob_repeat1": oof_diag[0], "prob_cv20": oof_diag.mean(0)})
+PRIV.mkdir(parents=True, exist_ok=True)
+diag_oof.to_csv(PRIV / "p4b_logistic_diagnosis_oof_labelled.csv", index=False)   # git-ignored
+diag_oof.drop(columns="label").to_csv(FEAT / "p4b_logistic_diagnosis_oof.csv", index=False)
 
 rows = []
 for t, models in probs.items():
