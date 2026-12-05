@@ -1,14 +1,14 @@
 # Poster materials
 
-Everything for the final poster in one place. Nothing in this folder is a new analysis: every number is read from files already in the repo (see `results_summary.md`), and the figures are copies of existing ones (see `figures/INDEX.md`).
+Everything for the final poster in one place. Every number is read from files in the repo (see `results_summary.md`). The only analyses added for the poster are the K-validation checks the professor asked for on Dec 5 (template separation, subset stability; `results_summary.md` → K validation). Figures are made by `scripts/poster_figures.py` (see `figures/INDEX.md`).
 
 | File | What it is |
 |---|---|
 | `README.md` | Deadlines, requirements, checklist, proposed layout |
-| `results_summary.md` | Every number the poster may use, with source file and commit; **Discrepancies** section at the end |
+| `results_summary.md` | Every number the poster may use, with source file and commit; **K validation** (K selection, template separation, subset stability); **Discrepancies** section at the end |
 | `novelty.md` | Contributions, one-sentence version, limitations, future work; references to cite (TODO) |
-| `talk_script.md` | 3-minute verbal introduction (Mon Dec 7); empty for now, script to be pasted in |
-| `figures/` | Candidate figures (copies; originals untouched) and `figures/INDEX.md` with print-size check |
+| `talk_script.md` | Script of the 3-minute verbal introduction (Mon Dec 7) |
+| `figures/` | Print-size figures in `figures/print/` (seven, incl. `fig_subset_stability`), superseded screen copies, and `figures/INDEX.md` |
 
 ## Deadlines and requirements
 
@@ -30,10 +30,11 @@ Everything for the final poster in one place. Nothing in this folder is a new an
 | 6 | Content | Conclusion, Contributions, Limitations, Future work (from `novelty.md`) | TBD | [ ] |
 | 7 | Content | References (Minseo's list; see `novelty.md`) | TBD | [ ] |
 | 8 | Content | Resolve every item in `results_summary.md` → Discrepancies (all but D12 resolved Dec 5) | TBD | [ ] |
-| 9 | Figures | Choose final figures from `figures/INDEX.md` | TBD | [ ] |
+| 9 | Figures | Choose final figures from `figures/INDEX.md` (`fig_subset_stability` is a supplementary / Q&A panel) | TBD | [ ] |
 | 10 | Figures | Regenerate figures at print size: done Dec 5, `scripts/poster_figures.py` → `figures/print/` (vector PDF/SVG + 300-dpi PNG) | TBD | [x] |
 | 11 | Figures | Subject-flow diagram: `figures/print/fig_subject_flow` | TBD | [x] |
 | 12 | Figures | Pipeline schematic (Rest + Simon → shared K = 5 templates → back-fit to Oddball, Timing) | TBD | [ ] |
+| 12b | Content | Professor's feedback (Dec 5): K = 5 vs K = 4 answered with template separation and subset stability (`results_summary.md` → K validation; `PROGRESS.md` → Professor feedback (Dec 5)); decide whether one sentence or the subset-stability panel goes on the poster | TBD | [ ] |
 | 13 | Review | Every number on the poster checked against `results_summary.md` | TBD | [ ] |
 | 14 | Review | Wording check: association vs. prediction; "cross-task consistency", not "external validation"; K = 4 is descriptive | TBD | [ ] |
 | 15 | Review | Full team read-through; readable from ~1.5 m (body text ≥ 24 pt, titles ≥ 72 pt) | TBD | [ ] |

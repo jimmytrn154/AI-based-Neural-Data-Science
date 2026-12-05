@@ -19,9 +19,9 @@ See `README.md` for the plan and `docs/proposal.tex` for the full proposal.
 |---|---|---|---|
 | 1. Data structure (unsupervised) | Oct 20 → Oct 26 | ✅ | Progress presentation held (per team; the deck is not in the repo) |
 | 2. Consolidation | Oct 27 → Dec 1 | 🟨 | Phase 2 results presented Nov 9; plan revised Nov 15; most tasks delivered and verified by Dec 1; remaining items decided in the Phase 3–4 plan |
-| 3. Prediction | Dec 1 → Dec 5 | ⬜ | Plan proposed Dec 1 (see Phase 3): one model comparison |
-| 4. Extensions (core now required) | Dec 1 → Dec 5 | ⬜ | Plan proposed Dec 1 (see Phase 4): generalization to Oddball and Interval Timing; EEGNet |
-| Final presentation | Monday Dec 7, 2026 | ⬜ | Deck frozen Dec 6 |
+| 3. Prediction | Dec 1 → Dec 5 | ✅ | Done Dec 2 (`4c3b349`): primary ΔAUC M3 − M2 −0.011 [−0.051, +0.028], no added value. K5 only (no K4 models). Teammate review not recorded |
+| 4. Extensions (core now required) | Dec 1 → Dec 5 | ✅ | Done Dec 2: 4a Oddball / Timing generalization (`b5d1d46`, K4 side by side `0305172`); 4b EEGNet vs logistic (`21ac843`, `4c3b349`). 4a condition level not done. Teammate reviews not recorded |
+| Final presentation and poster | Dec 7 → Dec 14, 2026 | 🟨 | Dec 7: 3-minute verbal introduction (no slides); Dec 9: poster PDF to the TA; Dec 14: poster session. Materials in `poster/` (Dec 5) |
 
 ---
 
@@ -68,7 +68,7 @@ See `README.md` for the plan and `docs/proposal.tex` for the full proposal.
 | Shared loading and preprocessing functions (1–40 Hz, 250 Hz, exclusion) | Chuong | Oct 21 | ✅ | `src/io.py`, `src/preprocess.py`; n: Rest 149, Simon 141, both 141 |
 | GFP-peak extraction, with equal peaks per subject and task | Chuong | Oct 21 | ✅ | `ms.subject_peaks`; outliers > mean + 3 SD of peak GFP dropped per recording |
 | Draft templates (~15 subjects, K = 4) | Chuong | Oct 21 | ✅ | Unblocks Seonwoo, Minseo, Bohyeon. Refit Oct 22 at 2–20 Hz with sub-P048 replaced by sub-P009: 10 PD + 5 C; template GEV 53.7% ± 9.0% (group level 75.5%); labels A–D **provisional**; `results/figures/chuong_templates_K4_draft.png` |
-| Final group templates (fit K = 4–7; report K = 4 and 5) | Chuong | Oct 22 | ✅ | **Primary K = 5** (team decision Oct 23; rule gave K = 4). 139 subjects after QC; template GEV K4 54.8%, K5 56.8%, K6 58.4%, K7 59.3%. K = 5 labels A–E visually confirmed (A–D r ≥ 0.97 with draft; E = central maximum with opposite-sign temporal edges). K = 4 kept as sensitivity with 4th map 'Central' (C includes canonical D); K = 6, 7 sensitivity only. `results/figures/chuong_templates_K{4..7}.png` |
+| Final group templates (fit K = 4–7; report K = 4 and 5) | Chuong | Oct 22 | ✅ | **Primary K = 5** (team decision Oct 23; rule gave K = 4). 139 subjects after QC; template GEV K4 54.8%, K5 56.8%, K6 58.4%, K7 59.3%. K = 5 labels A–E visually confirmed (A–D r ≥ 0.97 with draft; E = central maximum with opposite-sign temporal edges). K = 4 kept as sensitivity with 4th map 'Central' (C includes canonical D); K = 6, 7 sensitivity only. **Dec 5 K validation** (`poster/results_summary.md` → K validation): in-sample silhouette K4 0.409 / K5 0.343 (`template_analysis/`, `245f2d2`); subset stability (`e154ef4`): the K = 4 4th map is D-like in 40% of 15-subject subsets (hence the draft's D) and E/Central-like in every shared subset from n = 90; K = 5 recovers D and E (\|r\| ≥ 0.9) in every shared subset from n = 90. `results/figures/chuong_templates_K{4..7}.png` |
 | Task-specific templates and spatial-correlation check | Chuong | Oct 22 | ✅ | K = 5: Rest-only vs shared \|r\| A .99, B .99, C .99, D 1.00, E .98; Simon-only A 1.00, B .99, C 1.00, D 1.00, E .98. (K = 4 sensitivity: Rest-only lacked the 'Central' map, r = .39) |
 | Back-fitting function shared in `src/microstates.py` | Chuong | Oct 21 | ✅ | `ms.load_templates(4, cfg)`, `ms.backfit(inst, templates, cfg)`; epochs via `pio.epochs_to_mne` |
 | Rest and Simon metrics: duration, occurrence, coverage, GEV, transitions | Chuong | Oct 23 | ✅ | **Primary now K = 5**: `results/features/microstates_task.csv` (149 subjects; Rest 148, Simon 140 recordings after K = 5 QC); sensitivity files `_nosmooth`, `_qcincluded`, `_K4` (with 'Central'), `microstates_rest_noblink.csv` (113) |
@@ -204,9 +204,9 @@ All numbers above were checked against the outputs on Nov 15 (`bohyeon 261112/RE
 | P2.1 | E vs. normative templates | 1 | Minseo | 🟨 in progress (verified Nov 15) | Done (`P2_1/`, verified): full 5 × K matrices for all 12 sets; A–D controls (A, B match the same letter in 12/12 sets, C 11, D 10; \|r\| 0.83–0.99); within-set baseline between different classes (median 0.42–0.77, max 0.68–0.88); E's best match is the set's E-type map in 3 of 12 sets (Zanesco 2020 0.868, Zanesco 2021a 0.843 with runner-up F 0.775, Hwang 2025 0.513), and C in the six 4-class sets without E; Custo 2017 (A–G) included: our E matches their D (0.72), their E 0.08; Rest-only and Simon-only E give the same matches; common-channel correlation equals re-referencing to the common subset; interpolation diagnostic only. Remaining: Koenig 2024 meta-maps (not among the 12); native electrode coordinates; uncertainty (bootstrap over subjects' maps); account for eyes-closed vs. our eyes-open/task data |
 | P2.2 | Probability dependence: is E-up more than the compositional consequence of C-down? | 2 | Chuong | ✅ done (Nov 18) | Part 1 (Nov 17): E's share of non-C time rises and E rises in log-ratio terms, so E-up is more than a proportional redistribution of C's time. Part 2 (Nov 18): the fit to E rises on a non-competitive measure (mean \|r\|, q 0.012), and E samples are not more C-like in Simon, so E-up is not mainly relabelled C frames; small effects, not significant at GFP peaks. See the P2.2 notes below |
 | P2.3 | C↔E transitions | 3 | Seonwoo | ✅ delivered Nov 18, verified Dec 1 | No C↔E incongruent − congruent difference survives correction (FWER p 0.060–0.90; see the P2.3 review note). Also delivered the per-trial sequences for P2.4. Plan: | C → E and E → C in the N2 and theta windows, incongruent vs. congruent; observed vs. expected given occurrences; directional asymmetry; where E segments come from |
-| P2.4 | Randomization / surrogate tests | 4 | Bohyeon | 🟨 delivered Nov 30, all steps verified Dec 1; group × window interaction not yet permuted | Result (see the P2.4 review note): N2 Δ(C) PD − control survives Freedman–Lane with max-statistic correction (p_FWER 0.004); N2 D and theta Δ(E) do not. Plan: | Group-label permutation for the P2-B7 / P2-B8 group results, Freedman–Lane for the age/sex-adjusted models and a max-statistic correction across the six P2-B8 group tests; within-subject sign-flip for condition contrasts; segment-shuffle or Markov surrogates for transitions; all on **one fixed sample** |
+| P2.4 | Randomization / surrogate tests | 4 | Bohyeon | 🟨 delivered Nov 30, all steps verified Dec 1; interaction permutation delivered in `P2_4_updated/` (p_perm 0.0007) but not committed: its sign-flip rows don't reproduce (Dec 5, `poster/results_summary.md` D12) | Result (see the P2.4 review note): N2 Δ(C) PD − control survives Freedman–Lane with max-statistic correction (p_FWER 0.004); N2 D and theta Δ(E) do not. Plan: | Group-label permutation for the P2-B7 / P2-B8 group results, Freedman–Lane for the age/sex-adjusted models and a max-statistic correction across the six P2-B8 group tests; within-subject sign-flip for condition contrasts; segment-shuffle or Markov surrogates for transitions; all on **one fixed sample** |
 | P2.5 | Brain-activity interpretation | 5 | Minseo, with Seonwoo | 🟨 Seonwoo's support part delivered and verified Dec 1; Minseo's analysis and the error-trial EEG comparison outstanding | Δ(E) does not predict error rate (p 0.63); E–RT link in congruent trials may be a keypress-timing effect (see the P2.5 review note). Plan: | Trial level: correct vs. error incongruent trials, and reaction time; subject level: E increase vs. Simon error rate; then a cautious interpretation using P2.1–P2.3 |
-| P2.6 | Novelty: what is new? | 6 | Minseo (pending confirmation) | ⬜ | Targeted literature check: microstates in PD (rest and task); microstates in conflict tasks (Simon, Stroop, flanker); rest-to-task microstate changes; extra classes in clinical groups. Then a "contribution" statement, with claims at the level the evidence supports |
+| P2.6 | Novelty: what is new? | 6 | Minseo (pending confirmation) | 🟨 contribution text agreed Dec 5 (`poster/novelty.md`); literature check and reference list not delivered | Targeted literature check: microstates in PD (rest and task); microstates in conflict tasks (Simon, Stroop, flanker); rest-to-task microstate changes; extra classes in clinical groups. Then a "contribution" statement, with claims at the level the evidence supports |
 | P2.7 | Blink sensitivity | — | Chuong | ✅ done (Nov 17) | See the P2.7 notes below. RQ1 coverage: E holds in both checks; C's decrease weakens (FDR p 0.128 without the 33, 0.072 after cleaning). Group results with blink-cleaned Rest: all hold (PD less E at rest, coverage −4.07, FDR q 0.010; RQ3 still nothing significant). P2-B7 holds; P2-B8 keeps N2 Δ(C) and the C interaction, while three borderline results (q 0.041–0.044) move to q 0.059–0.069 with 9 fewer subjects and unchanged estimates |
 | P2.8 | Alpha control: spectral parameterization of Rest | — | Seonwoo | ✅ delivered Nov 18, verified Dec 1 | Main results survive alpha / aperiodic adjustment (N2 Δ(C) q 0.0068, Rest E q 0.0081) but not every specification (see the P2.8 review note). Plan: | Periodic (alpha peak) and aperiodic Rest features; test whether the main results survive them |
 | P2.9 | Recovery pilot: report the go/no-go result | — | Chuong | 🟨 slide drafted (Nov 18) | Result exists (`docs/recovery_pilot.md`: keep overall recovery and error effect, drop the conflict effect); it was not in the Nov 9 deck. Slide drafted in `docs/slides_chuong_final.md` (slide 3, with P2.2 part 1 and P2.7 slides); to add to the shared deck |
@@ -489,6 +489,8 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 | P2.1 meta-maps (Koenig 2024) | **Future work**; current P2.1 result goes on the "what is E" slide | — | — |
 | P2.9 recovery slide | **Finish**: move the drafted slide into the shared deck | Chuong | Dec 4 |
 
+**Status Dec 5:** P2.6 not delivered (contribution text agreed in `poster/novelty.md`; references TODO). P2.4 interaction delivered but not reproducible as delivered (D12, open). P2.5 error trials and P2.1 meta-maps stay future work.
+
 ### Owners (all pending confirmation)
 
 | Task | Owner | Support |
@@ -530,21 +532,25 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 
 ## Phase 3: prediction
 
-- [ ] Config entries for Phase 3 (features, target rule, CV) approved before fitting
-- [ ] Feature table K5 (135) and K4-with-Central (134, incl. K4 condition features)
-- [ ] M0–M3, primary ΔAUC M3 vs. M2 with bootstrap CI; K4 side by side
+- [x] Config entries for Phase 3 (features, target rule, CV) approved before fitting (Dec 1)
+- [x] Feature table K5 (135) (Dec 2). K4-with-Central (134) not built (P3.1 K5 only, Dec 2 decision)
+- [x] M0–M3, primary ΔAUC M3 vs. M2 with bootstrap CI (Dec 2; −0.011 [−0.051, +0.028]); EEG_LogReg added. K4 side by side not run
 - [ ] Optional: calibration plot, risk–coverage curve
 
 ## Phase 4: extensions (core now required)
 
-- [ ] 4a Oddball and Timing: config rules, back-fit K5 (and K4), metrics, QC; one FDR family per task
+- [x] 4a Oddball and Timing: config rules, back-fit K5 (and K4), metrics, QC; one FDR family per task (Dec 2; tests on 142 / 136)
 - [ ] 4a condition level (if time)
-- [ ] 4b EEGNet: environment, data loader, subject-level CV, comparison with Phase 3
+- [x] 4b EEGNet: environment, data loader, subject-level CV, comparison with Phase 3 (Dec 2; MoCA AUC 0.524 vs EEG_LogReg 0.520; PD vs control 0.734)
 - [ ] Not planned for the final: transition networks; novelty P3; task-to-rest transfer
 
-## Final presentation, Monday Dec 7, 2026
+## Final presentation and poster (dates per `README.md`, updated Dec 5)
 
-- [ ] Final slides (deck frozen Dec 6)
+- [ ] Mon Dec 7: 3-minute verbal research introduction, no slides (script: `poster/talk_script.md`)
+- [ ] Wed Dec 9, 23:59: poster PDF (A0 portrait, `team#_poster.pdf`) by email to the TA; checklist in `poster/README.md`
+- [ ] Mon Dec 14: poster session (printed poster)
+- [x] Poster materials: `poster/` with results summary (every number, source and commit), novelty text, figure index (Dec 5, `0bbca07`)
+- [x] Print-size figures with number checks: `scripts/poster_figures.py` → `poster/figures/print/` (Dec 5, `2d9fa9b`; subset-stability figure `60c3d82`)
 - [ ] Prompt histories collected for submission
 
 ---
@@ -629,6 +635,10 @@ This table maps each feedback item to where it is answered. "Uncommitted" means 
 | Dec 1 | Phase 4b rules written to `config.yaml` (`phase4.deep_learning`): plain-PyTorch EEGNet-8,2 (Lawhern 2018 defaults); Simon cue epochs, correct trials, −0.2–0.8 s, 64 channels, 128 Hz; target MoCA < 26 (PD vs. control secondary); subject = mean of trial probabilities; exactly the Phase 3 subjects and repeat-1 folds; one 5-fold run, fixed seed, MPS with CPU fallback; AUC / Brier next to logistic M0–M3. Training settings to fix before the run. Packages in `requirements-dl.txt` (torch not installed) | Agreed: Chuong, pending team confirmation |
 | Dec 1 | (superseded Dec 2) Owners: Phase 3 code Chuong; Phase 3 design review, interpretation, slides, optional calibration Minseo; P2.6 search by Chuong (research agent), papers checked and statement by Minseo; A1–A6 owner = teammate who sent the A1–A6 PDFs (to name); others as proposed | Agreed: Chuong, pending team confirmation |
 | Dec 2 | Owners updated: Chuong codes and runs P3.1, P3.2, P4a.1, P4a.2, P4b; reviewers Minseo (Phase 3 design, interpretation), Bohyeon (Phase 3 numbers; P4a stats and slides), Seonwoo (EEGNet setup review, interpretation, slide); P2.6 search Minseo; robustness slide Bohyeon. P3.1 K5 only, Phase 3 K4 if time (Sat). Main question worded "differences in brain-state dynamics between rest and task" | Chuong, pending team confirmation |
+| Dec 3 | P4b out-of-fold files committed without the label column; README data note: public CC0 data, subject IDs encode group, committed labels | Chuong |
+| Dec 5 | Poster decisions D1–D14 (`poster/results_summary.md` → Discrepancies): flow 149 → 147 → 141 → 139 → 136 → 135; test Ns Oddball 142 / Timing 136; model name EEG_LogReg; N2 ΔC reported only as p_FWER 0.004; cite Zanesco 2020 (not 2021a). D12 (P2.4 interaction) open | Chuong |
+| Dec 5 | K = 5 stays primary (Dec 1 decision unchanged). Professor's K questions answered with the existing per-subject maps only: template separation (`template_analysis/`, `245f2d2`) and subset stability (`e154ef4`); no other result changed | Chuong |
+| Dec 5 | `results/templates/summary.json`, `k_selection.csv` and `results/k_validation/*.csv` committed despite the `results/**` ignore rule (no demographics; needed to cite K numbers) | Chuong |
 
 ## Blockers
 
@@ -650,6 +660,8 @@ This table maps each feedback item to where it is answered. "Uncommitted" means 
 | Nov 16 | Bohyeon's transition analysis (`1115 bohyeon/transition_prob`) overlaps P2.3 (Seonwoo, pending confirmation); one owner and one method needed | P2.3 | Team | No |
 | Nov 16 | Trial-count confounds in Bohyeon's Nov 15 delivery: raw run counts (`state_observed_runs`) not normalized; transition divergence vs. conflict costs (`JSD_behavior`) explained largely by transition count (see the review note in Phase 2) | P2.5 | Bohyeon | No |
 | Nov 18 | No one is assigned to produce the single-trial state sequences (cue-locked, A–E per sample) that the P2.4 segment-shuffle / Markov surrogates need; Seonwoo's S4 saved probabilities only, `results/labels/` has no trial structure, and P2.3's planned output is a summary table. Specified in `docs/TEAM_TASKS.md` (note after the Phase 2 table); first deliverable of P2.3 | Bohyeon (P2.4 transition surrogates), Seonwoo (P2.3) | Seonwoo to confirm (else Chuong writes the export) | Yes (Dec 1): Seonwoo delivered `p2_3_trial_label_sequences.csv` with P2.3 (`P2_3_Seonwoo/`); verified, used by Bohyeon's P2.4 step 5 |
+| Dec 5 | `P2_4_updated/` (group × window interaction, p_perm 0.0007): its delivered sign-flip rows don't match its own script, so it is not committed and the interaction is not on the poster (`poster/results_summary.md` D12) | Poster (Finding 2) | Bohyeon | No |
+| Dec 5 | `A1-A6 analysis/` (uncommitted) now has code, but its inputs (`data/K4*/condition_metrics.csv`, `src/overall_analysis/`) are not in the repo, so the K4 / K4-without-Central runs can't be rerun | Ablation without E (feedback item 7) | Teammate who sent A1–A6 | No |
 
 ## Daily log
 
@@ -685,3 +697,6 @@ This table maps each feedback item to where it is answered. "Uncommitted" means 
 | Dec 2 | Chuong | Docs: owners updated, P3.1 K5 only, question wording, timing limitation. P3.1: Phase 3 features and folds (135; 57 / 78; checks pass). P3.2 K5: M0–M3 AUC 0.723 / 0.719 / 0.707 / 0.696; primary ΔAUC M3 − M2 −0.011 [−0.051, +0.028], no added value; within PD 0.660 → 0.568. Committed on branch `phase3` (not pushed) | Review by Minseo (design, interpretation) and Bohyeon (numbers); P4a.1 |
 | Dec 2 | Chuong | Phase 3 EEG_LogReg model (EEG features only; AUC 0.589, mean over repeats 0.574 ± 0.029; repeat 1 0.520) appended, existing rows unchanged. P4a.1: K5 back-fit of Oddball (143 after QC) and Timing (137); pilot and full-cohort checks pass; 4.5 min. P4a.2: E up from Rest in both tasks (q 0.0005, 0.049); PD lower E in both (q 0.0004, 0.035); PD higher B in Oddball (q 0.014), not Timing (q 0.054). Branch `phase4a` (not pushed) | Review P4a.2 (Bohyeon); P4b EEGNet setup |
 | Dec 2 | Chuong | `phase4b`: K4 side by side for Oddball / Timing (descriptive; same direction as K5). EEGNet settings pre-specified in `config.yaml` before training (dropout 0.25). MPS gradients wrong in torch 2.5.1 → CPU; 35.8 min. EEGNet MoCA AUC 0.524 vs EEG_LogReg 0.520 (ΔAUC +0.004 [−0.130, +0.135]); PD vs control 0.734 vs 0.697 (ΔAUC +0.038 [−0.098, +0.171]); no gain beyond the CI. Branch `phase4b` (not pushed) | Review P4b (Seonwoo); slides |
+| Dec 3 | Chuong | Label column dropped from committed P4b out-of-fold files (`5c00b09`); README data note (`649299f`) | Poster |
+| Dec 5 | Chuong | README final deadlines (`ce76159`). Poster materials in `poster/` (`0bbca07`): results summary with sources and commits, Discrepancies D1–D14, novelty text, figure index. Print-size figures (`2d9fa9b`): `scripts/poster_figures.py`, six figures, every drawn number checked against the results summary. `P2_4_updated/` not integrated (D12) | Professor's feedback |
+| Dec 5 | Chuong | Professor's feedback (read-only audit, then two requested items): `template_analysis/` made reproducible and committed (`245f2d2`; silhouette CSVs byte-identical to Nov 22; summary.json, k_selection.csv); subset stability 15 → all at K = 4 / 5 for shared, Rest-only, Simon-only maps (`e154ef4`, 306 fits, 14 s); numbers in `poster/results_summary.md`, `fig_subset_stability`, feedback table above (`60c3d82`) | Poster PDF by Dec 9 |

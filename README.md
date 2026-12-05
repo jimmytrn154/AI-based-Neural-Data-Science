@@ -174,8 +174,12 @@ All of these live in `config.yaml`. Change them only by team agreement, and log 
 │   ├── features.py           summary features (reorganization, conflict effect, recovery)
 │   └── stats.py              mixed models, partial correlations, FDR, permutation tests
 ├── notebooks/                exploration, one notebook per person or analysis
+├── scripts/                  Phase 3–4 runs, K validation, poster figures (`poster_figures.py`)
+├── template_analysis/        template cluster separation (PCA / t-SNE / UMAP, silhouette), K = 4–7
+├── poster/                   poster materials: results summary, novelty, figures (`figures/print/`)
 └── results/                  git-ignored except small CSVs, figures and template .fif files
-    ├── templates/
+    ├── templates/            incl. summary.json, k_selection.csv (K-selection scores)
+    ├── k_validation/         subset stability of the K = 4 / K = 5 templates
     ├── labels/
     ├── features/
     └── figures/

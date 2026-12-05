@@ -1,6 +1,6 @@
 # Results summary for the poster
 
-Every number the poster may use. All values were **read from committed files on `main`** (no reruns). Each row gives the claim, the value, the source file, and the commit that produced it ("last" = the commit that last changed the file, when that was a rename or re-save).
+Every number the poster may use. All values were **read from committed files on `main`** (no reruns), except the **K validation** section (added Dec 5 at the professor's request; computed from the saved per-subject template maps, commits `245f2d2`, `e154ef4`). Each row gives the claim, the value, the source file, and the commit that produced it ("last" = the commit that last changed the file, when that was a rename or re-save).
 
 Units: coverage in **percentage points (pp)** unless stated. CI = 95% CI. q = Benjamini–Hochberg. Checked on 2026-12-05 against `main` at `ce76159`.
 
