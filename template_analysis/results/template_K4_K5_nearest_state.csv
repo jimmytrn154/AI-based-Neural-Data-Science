@@ -1,0 +1,10 @@
+K,State,N_maps,Within_mean_map_distance,Nearest_state_template,Nearest_template_distance,Nearest_state_maps,Nearest_mean_map_distance,Nearest_between_within_ratio
+4,A,137,0.2721,C,0.4728,C,0.5845,2.1479
+4,B,116,0.2929,C,0.4186,C,0.5604,1.913
+4,C,241,0.2395,B,0.4186,B,0.5604,2.3397
+4,Central,58,0.4458,C,0.946,C,0.6844,1.5351
+5,A,162,0.28,C,0.4272,C,0.5535,1.9764
+5,B,152,0.3065,D,0.4071,D,0.5587,1.8229
+5,C,200,0.2024,D,0.2042,D,0.3857,1.9056
+5,D,115,0.2399,C,0.2042,C,0.3857,1.6078
+5,E,66,0.4567,C,0.6633,C,0.7121,1.5592

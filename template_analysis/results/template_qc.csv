@@ -1,0 +1,5 @@
+K,N_total,N_excluded,N_maps,Stored_label_to_state,Label_reordered,Centroid_template_min_abs_r,Label_is_best_template,Template_GEV
+4,552,0,552,0->A 1->B 2->C 3->Central,False,1.0,1.0,0.7327
+5,695,0,695,0->A 1->B 2->D 3->E 4->C,True,1.0,1.0,0.7398
+6,828,0,828,0->F 1->B 2->C 3->D 4->A 5->E,True,1.0,1.0,0.7425
+7,973,0,973,0->A 1->B 2->C 3->D 4->E 5->F 6->G,False,1.0,1.0,0.7447
