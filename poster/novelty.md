@@ -1,14 +1,16 @@
 # Novelty, contributions, limitations
 
+Text agreed Dec 5 (two wording changes: contribution 1, "lower C occupancy … in the N2 window"; contribution 2, "Finding 1 also holds descriptively with K = 4").
+
 Contributions (to our knowledge, not previously examined with microstates in PD):
-1. Temporal specificity: healthy controls briefly suppress microstate C 200-350 ms
-   after a conflicting stimulus; PD patients do not (permutation p_FWER = 0.004,
+1. Temporal specificity: healthy controls show lower C occupancy on conflict trials
+   in the N2 window (200-350 ms); PD patients do not (permutation p_FWER = 0.004,
    pre-specified N2 window). Prior conflict-EEG work in PD has focused on spectral
    (theta/delta) power.
 2. Cross-task consistency: with one shared set of templates across Rest, Simon,
    Oddball and Interval Timing, E coverage rises from Rest in every task, PD show
    lower E in every task and more B during tasks (Simon, Oddball; same direction in
-   Timing). Holds with K = 4. Same cohort, so cross-task consistency, not external
+   Timing). Finding 1 also holds descriptively with K = 4. Same cohort, so cross-task consistency, not external
    validation.
 3. Association vs prediction: neither engineered microstate features (pre-specified
    nested models) nor an end-to-end CNN (EEGNet) predicted cognitive impairment
@@ -33,7 +35,7 @@ Claims above that need a citation:
 
 - [ ] Microstates in PD not previously examined for conflict timing / cross-task consistency ("to our knowledge"): TODO
 - [ ] Prior conflict-EEG work in PD focused on spectral (theta/delta) power: TODO
-- [ ] Normative template set used for the E comparison (Zanesco 2020, K = 5): TODO
+- [ ] Normative template set used for the E comparison: **Zanesco 2020** (K = 5; our E vs. their E |r| = 0.868). Do not cite Zanesco 2021a (a meditation paper, not the template source we need). Full reference: TODO
 - [ ] EEGNet: TODO
 - [ ] Dataset (public CC0 PD cohort with Rest, Simon, Oddball, Interval Timing): TODO
 - [ ] MoCA and the < 26 cutoff: TODO

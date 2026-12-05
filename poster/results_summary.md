@@ -4,7 +4,9 @@ Every number the poster may use. All values were **read from committed files on 
 
 Units: coverage in **percentage points (pp)** unless stated. CI = 95% CI. q = Benjamini–Hochberg. Checked on 2026-12-05 against `main` at `ce76159`.
 
-Values the user asked to verify are marked ✅ (match) or ⚠️ (see **Discrepancies** at the end).
+Values the user asked to verify are marked ✅ (match). The issues found on Dec 5 are listed under **Discrepancies** at the end with the decision taken (D1–D11, D13, D14 resolved; D12 open).
+
+`scripts/poster_figures.py` checks that every number drawn or annotated in `poster/figures/print/` appears in this file, and fails otherwise.
 
 ---
 
@@ -12,19 +14,23 @@ Values the user asked to verify are marked ✅ (match) or ⚠️ (see **Discrepa
 
 Source: `results/tables/subject_flow.csv` (commit `3a1991a`, last `b5d1d46`); membership per subject in `results/tables/samples.csv` (`3a1991a`).
 
-| Step | N | PD / Control | Removed | Check |
-|---|---|---|---|---|
-| Rest recording | 149 | 100 / 49 | | ✅ |
-| Has Simon recording | 147 | 99 / 48 | sub-C023, sub-P096 (no Simon) | ✅ |
-| Simon trial status not "exclude" (paired Rest + Simon rules) | 141 | 94 / 47 | 6 (`trials_simon == exclude`) | ✅ ⚠️ wording, see D1 |
-| After K = 5 recording QC (template GEV robust z < −3) | 139 | 92 / 47 | sub-P001 (Rest), sub-P048 (Simon) | ✅ |
-| ≥ 40 kept trials per Simon condition (conflict sample) | 136 | 89 / 47 | sub-P008, sub-P025, sub-P036 | ⚠️ missing in the chain, see D1 |
-| Sex recorded F/M → **Phase 3 / P4b prediction sample** | **135** | 88 / 47 | sub-P069 | ✅ |
-| Oddball, after K = 5 QC | 143 | 95 / 48 | | ✅ (test N 142, see D2) |
-| Interval Timing, after K = 5 QC | 137 | 92 / 45 | | ✅ (test N 136, see D2) |
-| Prediction target: MoCA < 26 in the 135 | 57 impaired | | | `phase3_model_comparison.csv` |
+Main path (Rest + Simon): **149 → 147 → 141 → 139 → 136 → 135**
 
----
+| Step | N | PD / Control | Removed | Used for |
+|---|---|---|---|---|
+| Rest recorded | 149 | 100 / 49 | | |
+| Simon recorded | 147 | 99 / 48 | 2 (sub-C023, sub-P096) | |
+| Simon trial-status exclusion (`trials_simon == exclude`) | 141 | 94 / 47 | 6 (`trials_simon == exclude`) | |
+| Recording QC (K = 5 template GEV, robust z < −3) | 139 | 92 / 47 | 2 (sub-P001 Rest, sub-P048 Simon) | Rest vs. Simon coverage |
+| ≥ 40 kept trials per Simon condition | 136 | 89 / 47 | 3 (sub-P008, sub-P025, sub-P036) | conflict analyses (see D13) |
+| Complete covariates (sex recorded F/M) | **135** | 88 / 47 | 1 (sub-P069) | prediction (Phase 3, P4b); 57 with MoCA < 26 |
+
+Side branches (task samples after K = 5 recording QC; test N in brackets):
+
+| Task | Task sample | PD / Control | Test N (Task − Rest and PD − control) |
+|---|---|---|---|
+| Oddball | 143 | 95 / 48 | **142** (94 / 48) |
+| Interval Timing | 137 | 92 / 45 | **136** (91 / 45) |
 
 ## Finding 1: E across tasks (and B in PD)
 
@@ -51,6 +57,43 @@ Other results in the same file (may be useful for context):
 | B falls from Rest in Oddball and Timing | Oddball −1.64 (q 0.036), Timing −1.71 (q 0.020); Simon −0.80 (q 0.35) |
 | Timing only | D up from Rest +2.52 (q 0.005); PD higher A +4.94 (q 0.020); PD lower D −4.37 (q 0.035) |
 
+### Full table, all states (plotted in `fig_E_across_tasks`)
+
+Same file and commit. Estimates and CIs rounded to 2 decimals, q to 3.
+
+| Test | Task | State | Estimate (pp) | 95% CI | q | N |
+|---|---|---|---|---|---|---|
+| Task − Rest | Simon | A | +2.20 | [+0.75, +3.67] | 0.005 | 139 |
+| Task − Rest | Simon | B | −0.80 | [−2.14, +0.55] | 0.347 | 139 |
+| Task − Rest | Simon | C | −3.00 | [−5.33, −0.68] | 0.029 | 139 |
+| Task − Rest | Simon | D | −0.21 | [−1.40, +0.95] | 0.745 | 139 |
+| Task − Rest | Simon | E | +1.80 | [+0.66, +2.87] | 0.005 | 139 |
+| Task − Rest | Oddball | A | +0.65 | [−0.80, +2.09] | 0.361 | 142 |
+| Task − Rest | Oddball | B | −1.64 | [−2.89, −0.33] | 0.036 | 142 |
+| Task − Rest | Oddball | C | −2.98 | [−5.67, −0.31] | 0.053 | 142 |
+| Task − Rest | Oddball | D | +1.24 | [−0.10, +2.50] | 0.084 | 142 |
+| Task − Rest | Oddball | E | +2.73 | [+1.34, +4.03] | 0.000 | 142 |
+| Task − Rest | Timing | A | +1.01 | [−0.45, +2.44] | 0.197 | 136 |
+| Task − Rest | Timing | B | −1.71 | [−2.92, −0.56] | 0.019 | 136 |
+| Task − Rest | Timing | C | −3.54 | [−5.96, −1.24] | 0.019 | 136 |
+| Task − Rest | Timing | D | +2.52 | [+1.03, +3.94] | 0.005 | 136 |
+| Task − Rest | Timing | E | +1.73 | [+0.10, +3.31] | 0.049 | 136 |
+| PD − control | Simon | A | +3.65 | [+0.12, +7.17] | 0.071 | 139 |
+| PD − control | Simon | B | +3.83 | [+1.38, +6.28] | 0.005 | 139 |
+| PD − control | Simon | C | −2.60 | [−7.68, +2.48] | 0.394 | 139 |
+| PD − control | Simon | D | −0.84 | [−3.31, +1.62] | 0.558 | 139 |
+| PD − control | Simon | E | −4.03 | [−6.58, −1.48] | 0.005 | 139 |
+| PD − control | Oddball | A | +2.72 | [−0.35, +5.79] | 0.103 | 142 |
+| PD − control | Oddball | B | +3.10 | [+0.98, +5.21] | 0.014 | 142 |
+| PD − control | Oddball | C | +3.19 | [−1.99, +8.37] | 0.252 | 142 |
+| PD − control | Oddball | D | −2.85 | [−5.58, −0.11] | 0.069 | 142 |
+| PD − control | Oddball | E | −6.16 | [−9.12, −3.20] | 0.000 | 142 |
+| PD − control | Timing | A | +4.94 | [+1.39, +8.49] | 0.019 | 136 |
+| PD − control | Timing | B | +2.56 | [+0.08, +5.05] | 0.054 | 136 |
+| PD − control | Timing | C | +0.60 | [−5.07, +6.27] | 0.835 | 136 |
+| PD − control | Timing | D | −4.37 | [−8.08, −0.67] | 0.035 | 136 |
+| PD − control | Timing | E | −3.73 | [−6.85, −0.62] | 0.035 | 136 |
+
 ### K = 4 sensitivity (descriptive, no tests)
 
 Source: table in `PROGRESS.md` (Phase 4a, "K4 side by side", commit `0305172`). No committed CSV of this table; I recomputed the means from the committed feature files `results/features/microstates_task_K4.csv`, `microstates_oddball_K4.csv`, `microstates_timing_K4.csv` (commit `0305172`; Simon/Rest K4 from `fc43817`/`36aea78`) and **all 24 values match**. 'Central' is the K = 4 map that stands for E (K4 Central vs. K5 E |r| = 0.986). PD − control = raw group means, no covariates.
@@ -65,24 +108,27 @@ Source: table in `PROGRESS.md` (Phase 4a, "K4 side by side", commit `0305172`). 
 
 ## Finding 2: conflict-related C suppression in the N2 window
 
-Source: `P2_4_bohyeon/results/p2_4_permutation_tests.csv` (commit `2f756b2`, script `P2_4_bohyeon/src/P2_4_permutation_tests.py`). N2 window = 200–350 ms after the Simon cue (`config.yaml`, `simon_conditions.windows_ms.n2: [200, 350]`; theta `[400, 750]`). ΔC = P(C | incongruent) − P(C | congruent), in proportion units (×100 = pp). N = 136 (89 PD / 47 control).
+Source: `P2_4_bohyeon/results/p2_4_permutation_tests.csv` (commit `2f756b2`, script `P2_4_bohyeon/src/P2_4_permutation_tests.py`). N2 window = 200–350 ms after the Simon cue (`config.yaml`, `simon_conditions.windows_ms.n2: [200, 350]`; theta `[400, 750]`). ΔC = P(C | incongruent) − P(C | congruent); ×100 = pp. N = 136 (89 PD / 47 control).
 
-| Claim | Estimate | Statistic | p (perm) | Multiplicity | Check |
-|---|---|---|---|---|---|
-| **PD − control difference in ΔC, N2** (age + sex adjusted) | **+2.46 pp** (SE 0.74) | HC3 t = 3.33 | 0.0006 | **p_FWER = 0.0041** (Freedman–Lane, max-T over 6 tests: ΔC, ΔE, ΔE−ΔC × N2, theta; 10,000 perms) | ✅ (D5 on method name) |
-| Controls suppress C at N2 (ΔC vs. 0) | **−1.96 pp** (SE 0.61) | t = −3.23 | 0.0020 | q = 0.012 (BH over 12) | |
-| PD do not (ΔC vs. 0) | +0.44 pp (SE 0.43) | t = 1.03 | 0.31 | q = 0.46 | |
-| Pooled (all 136) ΔC at N2 | −0.39 pp | t = −1.08 | 0.29 | q = 0.35 | |
-| PD − control ΔE, N2 | −0.43 pp | t = −0.66 | 0.52 | p_FWER 0.94 | |
-| Controls: E increases with conflict in theta window (400–750 ms) | +1.48 pp | t = 3.30 | 0.0013 | q = 0.012 | |
-| PD − control ΔE, theta | −1.35 pp | t = −2.29 | 0.019 | p_FWER 0.087 (n.s.) | |
+**Reported on the poster only as p_FWER = 0.004** (Freedman–Lane permutation, age + sex adjusted, max-statistic over 6 tests: ΔC, ΔE, ΔE − ΔC × N2, theta; 10,000 permutations).
 
-Same effect, other p-values in the repo (choose one for the poster; see D6):
+| Claim | Value | Source / commit |
+|---|---|---|
+| **PD − control difference in ΔC, N2** (age + sex adjusted) | **+2.46 pp** (SE 0.74), **p_FWER = 0.004** (0.0041) | `p2_4_permutation_tests.csv`, `2f756b2` ✅ |
+| Control mean ΔC, N2 (descriptive) | **−1.96 pp**, 95% t-CI [−3.18, −0.74], n = 47 | per-subject values `seonwoo_S1-S6_review/results/features/conflict.csv` (`80bfae8`), P2.4 sample; mean equals the P2.4 file |
+| PD mean ΔC, N2 (descriptive) | **+0.44 pp**, 95% t-CI [−0.41, +1.29], n = 89 | same |
+| Group × window interaction on ΔC (theta − N2), PD − control | −2.69 pp, p_perm = 0.0007 (sensitivity with age × window, sex × window: 0.0008) | **Not committed.** `P2_4_updated/` reproduces this value exactly (rerun Dec 5), but its sign-flip rows do not reproduce, so it was not integrated (D12). No commit to cite; not on the poster until committed |
 
-| Source | Value |
-|---|---|
-| `1115 bohyeon/state_prob/state_congruency_group_stats.csv` (commit `5e42983`) and figure `state_congruency_group_n2.png` | PD − control ΔC N2 = +2.46 pp [+1.02, +3.91], p = 0.00085, **q = 0.013** (BH over 15 state × window tests) |
-| Same P2.4 file, column `p_fdr_parametric_step1` | q = 0.0051 (BH over 6, parametric) |
+### Pooled time course (supporting panel)
+
+Source: `seonwoo_S1-S6_review/results/figures/seonwoo_state_probabilities.csv` (mean and SEM per state and time) and `seonwoo_S1-S6_review/results/stats/seonwoo_conflict_clusters.csv` (paired cluster permutation over all states, times and both signs), commit `80bfae8`; script `seonwoo_S1-S6_review/notebooks/seonwoo_conflict_stats.py`. **Groups pooled, N = 137** (the P2.4 sample + sub-P069).
+
+| Cluster (p_FWER < 0.05) | Time (ms after cue) | Mean incongruent − congruent | p_FWER |
+|---|---|---|---|
+| C lower on incongruent trials | **348–512** | −1.21 pp | 0.006 |
+| E higher on incongruent trials | **464–576** | +1.62 pp | 0.0076 |
+
+No pooled cluster lies inside the N2 window. The N2 effect is a group difference in window means, not a pooled time-resolved effect (D7, D8).
 
 ---
 
@@ -100,6 +146,8 @@ Source: `results/features/phase3_model_comparison.csv` (produced in `1155643` an
 | M3 | **0.696** | 0.692 [0.647, 0.732] | 0.674 | 0.230 |
 | EEG_LogReg (EEG features only) | 0.589 | 0.574 [0.516, 0.616] | 0.520 | 0.238 |
 
+No CI exists for the repeat-averaged AUCs in the committed files. The figure shows the repeat-averaged AUC as the point and the 2.5–97.5% range of the 20 per-repeat AUCs as the interval, labelled as such (D14).
+
 | Claim | ΔAUC | 95% CI (2,000 subject bootstraps) | Check |
 |---|---|---|---|
 | **Primary: M3 − M2** (task microstates add nothing beyond Rest EEG) | **−0.011** | **[−0.051, +0.028]** | ✅ |
@@ -114,7 +162,7 @@ Source: `results/features/p4b_eegnet_vs_logistic.csv` (produced `21ac843`, last 
 | Target | Model | AUC | 95% CI | Brier | N (pos) | Check |
 |---|---|---|---|---|---|---|
 | MoCA < 26 | EEGNet | **0.524** | [0.428, 0.623] | 0.285 | 135 (57) | ✅ |
-| | EEG_LogReg | **0.520** | [0.422, 0.615] | 0.256 | | ✅ value; ⚠️ name, D3 |
+| | EEG_LogReg | **0.520** | [0.422, 0.615] | 0.256 | | ✅ |
 | | Δ EEGNet − EEG_LogReg | +0.004 | **[−0.130, +0.135]** (crosses 0) | | | ✅ |
 | PD vs. control (positive control) | EEGNet | **0.734** | [0.640, 0.818] | 0.224 | 135 (88 PD) | ✅ |
 | | EEG_LogReg | **0.697** | [0.606, 0.782] | 0.210 | | ✅ |
@@ -129,29 +177,31 @@ Source: `results/features/p2_1_normative_E_summary.csv`, `results/features/p2_1_
 
 | Claim | Value | Check |
 |---|---|---|
-| Our K5 maps vs. Zanesco 2020 K5 (59 common channels) | A 0.969, B 0.972, C 0.974, D 0.937, **E 0.868** | ✅ |
+| **Cited:** our K5 maps vs. Zanesco 2020 K5 (59 common channels) | A 0.969, B 0.972, C 0.974, D 0.937, **E 0.868** | ✅ |
 | Our E best match is their E; runner-up | E 0.868 vs. D 0.431 (gap 0.437) | |
 | Rest-only / Simon-only E vs. Zanesco 2020 E | 0.815 / 0.905 | |
-| Zanesco 2021a K6 (62 channels): our E vs. their E | 0.843 (runner-up F 0.775) | ⚠️ D9 |
+| (Not cited) Zanesco 2021a K6: meditation paper, see D9 | 0.843 | |
 | Internal: Rest-only E vs. Simon-only E; K4 Central vs. K5 E | 0.948; 0.986 (`PROGRESS.md`, recomputed Nov 15 from `results/templates/`) | |
 
 ---
 
-## Discrepancies
+## Discrepancies (decisions of Dec 5)
 
-No **value** listed in the request differs from the files: every number above matches when rounded as given. These are naming, sample, method-wording, and figure issues to settle before the poster numbers are final. I did not change anything to resolve them.
+No **value** listed in the Dec 5 request differed from the files. The items below were naming, sample, method-wording and figure issues; each now has a decision.
 
-| # | Item | What the request / text says | What the files say | Suggested fix |
-|---|---|---|---|---|
-| D1 | Subject flow chain | 149 → 147 → **141 after label exclusion** → 139 → **135** | 147 → 141 is removal for **Simon trial status `exclude`** (6 subjects), not a label exclusion. Between 139 and 135 there are two steps: **136** (3 removed for < 40 kept trials per Simon condition) and **135** (sub-P069, sex not recorded as F/M) | Call it "trial-quality exclusion" and show 139 → 136 → 135 on the flow diagram. Finding 2 uses N = 136 |
-| D2 | Oddball / Timing N | Oddball 143, Timing 137 | Those are the task samples after QC. **Tests use 142 (Oddball) and 136 (Timing)** (paired with Rest after QC; sex-complete) | Give the test N next to each Finding 1 result |
-| D3 | P4b model name | "EEG_only 0.520" | Renamed **EEG_LogReg** in `4c3b349`; value 0.520 unchanged | Use "EEG_LogReg" (or "logistic on EEG features") on the poster |
-| D4 | PD higher B in Timing | Listed alongside significant results | Timing B: +2.56, p 0.043, **q 0.054 (not significant after BH)** | Keep the wording "same direction in Timing", as `novelty.md` already does |
-| D5 | Conflict test method | "permutation p_FWER 0.004" | `config.yaml` (`simon_conditions.permutation_test`) specifies a **paired cluster-based** test. That is the time-resolved test behind the time-course figure (pooled, incongruent vs. congruent). p_FWER 0.0041 comes from a different test: a **Freedman–Lane permutation with max-T over 6 window-mean tests** (PD − control) | Name both on the poster: "window means: Freedman–Lane permutation, FWER over 6 tests"; "time course: paired cluster permutation" |
-| D6 | Several p-values for the N2 ΔC group effect | p_FWER 0.004 | Also q = 0.013 (Bohyeon's state × window BH, printed on `state_congruency_group_n2.png`) and q = 0.0051 (parametric BH over 6) | Quote one (p_FWER = 0.004) and make any figure caption agree |
-| D7 | Conflict time-course figure | "Simon conflict time course (C/E, with clusters)" | `seonwoo_conflict_timecourse.png` is **pooled over all subjects (N = 137, not 136)**, not split by group. Its C cluster is at **≈ 345–515 ms**, i.e. **outside** the 200–350 ms N2 window; its E cluster is ≈ 460–580 ms | Do not caption it as showing the N2 group effect. Pair it with `state_congruency_group_n2.png` (by group, N2 window), or regenerate it by group |
-| D8 | "Briefly suppress C 200–350 ms" (novelty.md, contribution 1) | Suggests a time-resolved effect | The test is on the **mean over a pre-specified window**; no time-resolved group test exists. In the pooled time course, C suppression is later (≈ 345–515 ms) | Consider "suppress C in the pre-specified N2 window (200–350 ms)". `novelty.md` is kept verbatim as requested |
-| D9 | Zanesco 2021a | — | `P2_1/README_EN.md` notes the file `Zanesco 2021a.set` is from a **meditation** paper, not the SART paper | Cite Zanesco 2020 K5 (|r| = 0.868) as the main normative match |
-| D10 | "Holds with K = 4" | Contribution 2 | K = 4 results are **descriptive only** (raw means, no covariates, no tests). There is **no K = 4 conflict (N2 ΔC) file**, so K = 4 covers Finding 1 only. No committed CSV of the K4 table (values only in `PROGRESS.md`; recomputed here, all match) | Say "same direction with K = 4 (descriptive)" |
-| D11 | Phase 3 AUC versions | "AUCs M0–M3" | Three versions exist: repeat-averaged probabilities (primary), mean over 20 repeats, and repeat 1 (used for the P4b comparison: M0 0.708 … M3 0.674) | Use repeat-averaged in Finding 3 and repeat 1 only in the EEGNet comparison. Label which one each figure shows |
-| D12 | Uncommitted copies | — | `P2_4_updated/` (untracked) has the same p_FWER 0.0041 plus two new group × window interaction rows (ΔC theta − N2, PD − control −2.69 pp, p_perm 0.0007). It is not on `main`, so it has no commit | Commit it first if the poster uses the interaction |
+| # | Item | Decision | Status |
+|---|---|---|---|
+| D1 | Subject-flow wording and missing 136 step | Flow is 149 → 147 (Simon recorded) → 141 (Simon trial-status exclusion) → 139 (recording QC) → 136 (≥ 40 trials/condition; conflict analyses) → 135 (complete covariates; prediction) | ✅ resolved |
+| D2 | Oddball / Timing N | Report the test N: **142 / 136** (task samples 143 / 137 in the flow diagram) | ✅ resolved |
+| D3 | "EEG_only" | Model name is **EEG_LogReg** everywhere | ✅ resolved |
+| D4 | B in Timing (q 0.054) | Wording "same direction in Timing"; not called significant | ✅ resolved |
+| D5 | Conflict test method name | Window-mean group test: "Freedman–Lane permutation, max-statistic over 6 tests". Time course: "paired cluster permutation" | ✅ resolved |
+| D6 | Several p-values for N2 ΔC | Only **p_FWER = 0.004** is reported. `state_congruency_group_n2.png` (q = 0.013) was removed from the poster candidates and replaced by `fig_conflict_N2_by_group` | ✅ resolved |
+| D7 | Pooled time-course figure | Kept as a supporting panel (`fig_conflict_timecourse_pooled`): N2 window marked, caption says groups pooled (N = 137) and that the clusters (C 348–512 ms, E 464–576 ms) lie outside the N2 window. The group effect is shown in `fig_conflict_N2_by_group` | ✅ resolved |
+| D8 | "Briefly suppress C 200–350 ms" | novelty.md now reads "show lower C occupancy on conflict trials in the N2 window (200-350 ms)" | ✅ resolved |
+| D9 | Zanesco 2021a | Cite **Zanesco 2020** (E \|r\| = 0.868), not 2021a | ✅ resolved |
+| D10 | "Holds with K = 4" | novelty.md now reads "Finding 1 also holds descriptively with K = 4" | ✅ resolved |
+| D11 | Phase 3 AUC versions | Each panel says which version it shows: repeat-averaged (Phase 3 panel), repeat 1 (EEGNet panel) | ✅ resolved |
+| D12 | Group × window interaction (`P2_4_updated/`) | **Not integrated.** Rerun on Dec 5 (10,000 permutations, seed 42) reproduces p_FWER 0.0041 and the interaction (p_perm 0.0007 / 0.0008) exactly. But the delivered script now runs a covariate-adjusted sign-flip (section C), and its 18 sign-flip rows do not match the delivered CSV (6 still differ with `--sf-adjust none`). With the default adjustment, Control N2 ΔC q changes from 0.012 to 0.016 and Control theta ΔE − ΔC becomes FDR-significant (q 0.061 → 0.044). Check 5 ("reproducible with seed") prints False in both the committed and the updated script (exact float comparison; pre-existing) | ⏸ open: Bohyeon to confirm which sign-flip version is final and regenerate the CSV |
+| D13 | Two different "136" samples | The flow's 136 (139 paired − 3 with < 40 trials) contains sub-P069. The P2.4 conflict sample (also 136, 89 / 47) is the 135 prediction sample + sub-P001 (only sub-P001's Rest failed QC; the conflict analysis uses Simon only) and excludes sub-P069 (sex). Same counts, different membership | ✅ noted in the flow-diagram caption |
+| D14 | CI for repeat-averaged Phase 3 AUCs | No committed CI exists. The figure shows the 2.5–97.5% range over the 20 CV repeats, labelled "range over 20 CV repeats", plus the primary ΔAUC M3 − M2 with its bootstrap CI. A true CI would need a new bootstrap (not done: no new analyses) | ✅ resolved (labelled) |

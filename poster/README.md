@@ -29,10 +29,10 @@ Everything for the final poster in one place. Nothing in this folder is a new an
 | 5 | Content | Finding 3 text: prediction null + EEGNet positive control | TBD | [ ] |
 | 6 | Content | Conclusion, Contributions, Limitations, Future work (from `novelty.md`) | TBD | [ ] |
 | 7 | Content | References (Minseo's list; see `novelty.md`) | TBD | [ ] |
-| 8 | Content | Resolve every item in `results_summary.md` → Discrepancies | TBD | [ ] |
+| 8 | Content | Resolve every item in `results_summary.md` → Discrepancies (all but D12 resolved Dec 5) | TBD | [ ] |
 | 9 | Figures | Choose final figures from `figures/INDEX.md` | TBD | [ ] |
-| 10 | Figures | Regenerate chosen figures at print size (≥ 300 dpi at final width, or vector PDF/SVG); same data, no reruns of analyses | TBD | [ ] |
-| 11 | Figures | Subject-flow diagram (from `figures/subject_flow.csv`; draw as vector in the poster tool) | TBD | [ ] |
+| 10 | Figures | Regenerate figures at print size: done Dec 5, `scripts/poster_figures.py` → `figures/print/` (vector PDF/SVG + 300-dpi PNG) | TBD | [x] |
+| 11 | Figures | Subject-flow diagram: `figures/print/fig_subject_flow` | TBD | [x] |
 | 12 | Figures | Pipeline schematic (Rest + Simon → shared K = 5 templates → back-fit to Oddball, Timing) | TBD | [ ] |
 | 13 | Review | Every number on the poster checked against `results_summary.md` | TBD | [ ] |
 | 14 | Review | Wording check: association vs. prediction; "cross-task consistency", not "external validation"; K = 4 is descriptive | TBD | [ ] |
@@ -49,17 +49,17 @@ Everything for the final poster in one place. Nothing in this folder is a new an
 | TITLE + research question                  (names, logos) |
 +-----------------------------------------------------------+
 | DATASET & METHODS                                         |
-|  pipeline schematic        | 5 template maps (K = 5, A-E) |
-|  subject flow (149 -> 135) |                              |
+|  pipeline schematic        |                              |
+|  fig_subject_flow (149->135)| fig_templates_K5              |
 +-----------------------------------------------------------+
 | FINDING 1: E across tasks                                 |
-|  chuong_p4a_generalization (full width)                   |
+|  fig_E_across_tasks (full width)                          |
 +-----------------------------------------------------------+
 | FINDING 2: conflict-related C suppression (N2, 200-350 ms)|
-|  conflict time course      | PD - control N2 effect       |
+|  fig_conflict_N2_by_group  | fig_conflict_timecourse_pooled|
 +-----------------------------------------------------------+
 | FINDING 3: prediction null + EEGNet positive control      |
-|  chuong_phase3_auc         | chuong_p4b_eegnet            |
+|  fig_prediction (half)     | (text: conclusion of F3)     |
 +-----------------------------------------------------------+
 | Conclusion | Contributions | Limitations | Future work    |
 | References                                                |
