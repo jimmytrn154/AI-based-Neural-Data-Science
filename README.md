@@ -58,9 +58,17 @@ We study brain states with **EEG microstates**: the 4–5 recurring scalp patter
 | 2. Consolidation | After Oct 26 | Act on the professor's feedback; robustness checks; alpha control; fix the final features |
 | 3. Prediction | Mid-semester | Calibrated, subject-level test of the added value of EEG over behavior |
 | 4. Extensions | Late semester | Other tasks; deep learning comparison; transition networks |
-| Final | Week 16 | Final presentation |
+| Final | Dec 7 – Dec 14 | Verbal research introduction (Dec 7); poster PDF due Dec 9; poster presentation (Dec 14). See [Final deadlines and submission](#final-deadlines-and-submission) |
 
 Phases 2–4 will be adjusted after the professor's feedback on October 26.
+
+### Final deadlines and submission
+
+| Date | What | Details |
+|---|---|---|
+| **Mon Dec 7** | Research introductions and peer feedback (rehearsal for the final presentation) | Regular classroom. Undergraduate students 13:00–14:00 (1 hour); graduate students 14:00–14:30 (30 minutes). Each team introduces its research **verbally in about 3 minutes, without slides or handouts**, followed by feedback and peer evaluation. |
+| **Wed Dec 9, 23:59** | **Poster PDF due** (for printing) | Email the PDF to the TA. File name `team#_poster.pdf` (e.g. `UG1_poster.pdf`). Size **A0, portrait (841 × 1189 mm)**. |
+| **Mon Dec 14** | Final poster presentation | TD Room, 10th floor, Building 104. |
 
 ### Phase 1 analysis plan
 
