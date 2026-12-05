@@ -1,6 +1,6 @@
 # Team Tasks: who does what, with which files, producing what
 
-BME54701 team project: brain-state reorganization from rest to task in Parkinson's disease.
+BME54701 team project: brain-state differences between rest and task in Parkinson's disease (wording changed Dec 5: the recording order is not documented; see `README.md` → Order of recordings).
 
 This file describes **each member's tasks, the inputs they need, and the outputs they must deliver**. It complements:
 
@@ -24,7 +24,7 @@ After the Phase 2 presentation (Nov 9) the professor asked for four validity che
 
 **Naming.** The Nov 9 deck's new analyses "B7" and "B8" are called **P2-B7** (conflict state contrast) and **P2-B8** (conflict group windows) here, to keep them apart from the Phase 1 tasks B7 (robustness) and B8 (slides) below. Their scripts keep their names: `bohyeon 261112/src/B7_conflict_state_contrast.py`, `B8_conflict_group_windows.py` (see `bohyeon 261112/README.md`).
 
-**Research question:** Phase 2 scope narrowed to validating and explaining the C-down / E-up pattern (rest -> Simon and congruent -> incongruent); the main research question is unchanged.
+**Research question:** Phase 2 scope narrowed to validating and explaining the C-down / E-up pattern (Simon vs. rest, and incongruent vs. congruent); the main research question is unchanged apart from the Dec 5 wording ("between rest and task").
 
 - **Main question** (answered in Phase 3): Do differences in brain-state dynamics between rest and task carry information about cognitive function in PD, beyond resting EEG and behavioral tests?
 - **Sub-questions RQ1–RQ3** (done in Phase 1): rest vs. Simon dynamics; congruent vs. incongruent; groups and cognition.

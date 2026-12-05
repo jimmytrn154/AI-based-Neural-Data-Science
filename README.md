@@ -1,4 +1,4 @@
-# Brain-State Reorganization from Rest to Task as a Marker of Cognitive Decline in Parkinson's Disease
+# Brain-State Differences between Rest and Task as a Marker of Cognitive Decline in Parkinson's Disease
 
 Team project for **BME54701 AI-based Neural Data Science (2026-2)**, UNIST.
 Team: Tran Anh Chuong, Minseo, Seonwoo Kim, Bohyeon Rhee.
@@ -20,15 +20,17 @@ We analyze the **Iowa Parkinson's Disease (PD) EEG dataset**: 64-channel EEG fro
 
 ### Overall question
 
-Do changes in brain-state dynamics from rest to task carry information about cognitive function in PD, beyond resting EEG and behavioral tests?
+Do differences in brain-state dynamics between rest and task carry information about cognitive function in PD, beyond resting EEG and behavioral tests?
+
+**Wording (changed Dec 5, professor's feedback):** "between rest and task", not "from rest to task". The order of the Rest and task recordings is not documented (see [Order of recordings](#order-of-recordings)), so every rest–task result is a within-person contrast between conditions, not a change over time or a transition from one to the other.
 
 The clause "beyond resting EEG and behavioral tests" defines Phase 3 as a test of added value. How the questions fit together:
 
-- **Main question** (answered in Phase 3): Do changes in brain-state dynamics from rest to task carry information about cognitive function in PD, beyond resting EEG and behavioral tests?
+- **Main question** (answered in Phase 3): Do differences in brain-state dynamics between rest and task carry information about cognitive function in PD, beyond resting EEG and behavioral tests?
 - **Sub-questions RQ1–RQ3** (done in Phase 1): rest vs. Simon dynamics; congruent vs. incongruent; groups and cognition.
 - **Current focus** (Phase 2): is the C-down / E-up pattern real and robust, what is E, what does it mean, and is it new?
 
-Phase 2 scope narrowed to validating and explaining the C-down / E-up pattern (rest -> Simon and congruent -> incongruent); the main research question is unchanged.
+Phase 2 scope narrowed to validating and explaining the C-down / E-up pattern (Simon vs. rest, and incongruent vs. congruent); the main research question is unchanged apart from the Dec 5 wording.
 
 We study brain states with **EEG microstates**: the 4–5 recurring scalp patterns that the brain switches between every 60–120 ms. They are found by polarity-invariant modified k-means clustering of the maps at peaks of global field power (GFP), an unsupervised method from Lecture 5.
 
@@ -36,7 +38,7 @@ We study brain states with **EEG microstates**: the 4–5 recurring scalp patter
 
 **Phase 1 (unsupervised, presented October 26):**
 
-- **RQ1. Rest vs. task.** Do the same microstate classes describe rest and the Simon task? How do duration, coverage and transitions change from rest to Simon within the same people?
+- **RQ1. Rest vs. task.** Do the same microstate classes describe rest and the Simon task? How do duration, coverage and transitions differ between rest and Simon within the same people?
 - **RQ2. Conflict.** Within Simon, do microstate time courses differ between congruent and incongruent trials, and when?
 - **RQ3. Groups and cognition (preliminary).** Do these patterns differ between PD and controls, and do they relate to MoCA and Simon error rates?
 - **Exploratory. Recovery after conflict.** Does the brain take longer to return to baseline after an incongruent trial, and can this be measured reliably before the next stimulus?
@@ -47,8 +49,8 @@ We study brain states with **EEG microstates**: the 4–5 recurring scalp patter
   - the number of microstate classes (K);
   - possible blink contamination;
   - whether alpha activity explains them (spectral parameterization).
-- **RQ5. Added value (Phase 3).** Do resting microstates, and then rest-to-task reorganization, improve prediction of cognitive impairment (MoCA < 26) beyond demographics and behavior? Are the predicted probabilities well calibrated?
-- **RQ6. Generalization (Phase 4).** Do the reorganization measures generalize to Oddball and Timing in the same people? Do stronger models (e.g., EEGNet) improve on interpretable features?
+- **RQ5. Added value (Phase 3).** Do resting microstates, and then rest–task differences, improve prediction of cognitive impairment (MoCA < 26) beyond demographics and behavior? Are the predicted probabilities well calibrated?
+- **RQ6. Generalization (Phase 4).** Do the rest–task differences generalize to Oddball and Timing in the same people? Do stronger models (e.g., EEGNet) improve on interpretable features?
 
 ### Phases
 
@@ -397,6 +399,17 @@ Look channels up by name and never hard-code an index: `raw.ch_names.index("Cz")
 | Interpolated channels per recording (excl. Rest) | 1.83 ± 0.93 |
 
 If your numbers are far from these, check your pipeline before reporting a finding.
+
+### Order of recordings
+
+Checked Dec 5 in the course files and in the original OpenNeuro datasets (ds004584 Rest, ds004580 Simon, ds004574 Oddball, ds004579 Timing):
+
+- **Not documented:** none of the four datasets states the task order. There are no `*_scans.tsv` or session files, no acquisition times, and the course files have no recording date (MNE `meas_date` is empty).
+- **Original file numbers:** each person's raw files are numbered with a fixed last digit per task: Rest `…1` (149 / 149), Simon `…3`, Oddball `…4`, Timing `…5` (e.g. PD1001, PD1003, PD1004, PD1005). This looks like a fixed protocol sequence with Rest first, but no document confirms that the numbers mean order.
+- **Behavior-file timestamps (Simon and Oddball only):** both tasks were run on the same day, and Simon started before Oddball in all 144 people with both files (median 19 min earlier, range 16–114 min).
+- **Rest has no timestamp,** so whether Rest was recorded before or after the tasks, and how long before, cannot be verified.
+
+**Consequence:** we describe rest–task results as differences *between* rest and task in the same people, not as a change *from* rest *to* task. Time-in-session effects (fatigue, practice, electrode drift) cannot be separated from task effects.
 
 ### What the data can and cannot support
 

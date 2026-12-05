@@ -1,6 +1,6 @@
 # Novelty, contributions, limitations
 
-Text agreed Dec 5 (two wording changes: contribution 1, "lower C occupancy … in the N2 window"; contribution 2, "Finding 1 also holds descriptively with K = 4").
+Text agreed Dec 5 (two wording changes: contribution 1, "lower C occupancy … in the N2 window"; contribution 2, "Finding 1 also holds descriptively with K = 4"). Later on Dec 5, after the professor's feedback on the research question: "rises from Rest" → "is higher than at Rest", and the limitation states what is known about the recording order (`README.md` → Order of recordings).
 
 Contributions (to our knowledge, not previously examined with microstates in PD):
 1. Temporal specificity: healthy controls show lower C occupancy on conflict trials
@@ -8,7 +8,7 @@ Contributions (to our knowledge, not previously examined with microstates in PD)
    pre-specified N2 window). Prior conflict-EEG work in PD has focused on spectral
    (theta/delta) power.
 2. Cross-task consistency: with one shared set of templates across Rest, Simon,
-   Oddball and Interval Timing, E coverage rises from Rest in every task, PD show
+   Oddball and Interval Timing, E coverage is higher than at Rest in every task, PD show
    lower E in every task and more B during tasks (Simon, Oddball; same direction in
    Timing). Finding 1 also holds descriptively with K = 4. Same cohort, so cross-task consistency, not external
    validation.
@@ -18,11 +18,12 @@ Contributions (to our knowledge, not previously examined with microstates in PD)
    EEGNet detected PD diagnosis (positive control).
 One-sentence version: Using shared microstate templates across rest and three tasks,
 we show which brain-state differences in PD are time-specific (conflict-related C
-suppression), which are consistent across tasks (higher E during tasks, lower E in
-PD), and that none adds predictive value for cognitive impairment beyond simpler
+suppression), which are consistent across tasks (higher E during tasks than at rest,
+lower E in PD), and that none adds predictive value for cognitive impairment beyond simpler
 measures.
-Limitations: task order and recording times unavailable (rest-task differences may
-include time-in-session effects); PD on usual levodopa; MoCA < 26 is a screen;
+Limitations: Rest-task recording order not documented (Simon preceded Oddball the
+same day; Rest time unknown), so rest-task differences may include time-in-session
+effects; PD on usual levodopa; MoCA < 26 is a screen;
 N = 135 limits prediction; EEGNet trained from scratch, single 5-fold repeat.
 Future work: linear probe / fine-tuning of pretrained EEG foundation models; larger
 or pooled cohorts; continuous MoCA target; subject-level deep models.

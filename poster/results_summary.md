@@ -39,7 +39,7 @@ Task − Rest: mean change, bootstrap CI, sign-flip p (10,000 flips). PD − con
 
 | Claim | Task | Estimate (pp) | CI | p | q | N (PD/C) | Check |
 |---|---|---|---|---|---|---|---|
-| E coverage rises from Rest | Simon | **+1.80** | [+0.66, +2.87] | 0.0022 | 0.0055 | 139 (92/47) | ✅ |
+| E coverage higher than at Rest (Task − Rest) | Simon | **+1.80** | [+0.66, +2.87] | 0.0022 | 0.0055 | 139 (92/47) | ✅ |
 | | Oddball | **+2.73** | [+1.34, +4.03] | 0.0001 | 0.0005 | 142 (94/48) | ✅ |
 | | Timing | **+1.73** | [+0.10, +3.31] | 0.035 | 0.049 | 136 (91/45) | ✅ |
 | PD lower E (PD − control) | Simon | **−4.03** | [−6.58, −1.48] | 0.0019 | 0.0055 | 139 (92/47) | ✅ |
@@ -53,9 +53,9 @@ Other results in the same file (may be useful for context):
 
 | Claim | Values (Task − Rest unless stated) |
 |---|---|
-| C falls from Rest in all tasks | Simon −3.00 (q 0.029), Oddball −2.98 (q 0.053), Timing −3.54 (q 0.020) |
-| B falls from Rest in Oddball and Timing | Oddball −1.64 (q 0.036), Timing −1.71 (q 0.020); Simon −0.80 (q 0.35) |
-| Timing only | D up from Rest +2.52 (q 0.005); PD higher A +4.94 (q 0.020); PD lower D −4.37 (q 0.035) |
+| C lower than at Rest in all tasks | Simon −3.00 (q 0.029), Oddball −2.98 (q 0.053), Timing −3.54 (q 0.020) |
+| B lower than at Rest in Oddball and Timing | Oddball −1.64 (q 0.036), Timing −1.71 (q 0.020); Simon −0.80 (q 0.35) |
+| Timing only | D higher than at Rest +2.52 (q 0.005); PD higher A +4.94 (q 0.020); PD lower D −4.37 (q 0.035) |
 
 ### Full table, all states (plotted in `fig_E_across_tasks`)
 
@@ -182,6 +182,19 @@ Source: `results/features/p2_1_normative_E_summary.csv`, `results/features/p2_1_
 | Rest-only / Simon-only E vs. Zanesco 2020 E | 0.815 / 0.905 | |
 | (Not cited) Zanesco 2021a K6: meditation paper, see D9 | 0.843 | |
 | Internal: Rest-only E vs. Simon-only E; K4 Central vs. K5 E | 0.948; 0.986 (`PROGRESS.md`, recomputed Nov 15 from `results/templates/`) | |
+
+---
+
+## Recording order (limitation; checked Dec 5)
+
+Source: the original OpenNeuro `participants.tsv` files (ds004584 Rest, ds004580 Simon, ds004574 Oddball, ds004579 Timing; public, CC0) and the course files. Details are in `README.md` → Order of recordings. Because of this, the research question says "between rest and task".
+
+| Claim | Value |
+|---|---|
+| Task order documented? | No (no scans or session files, no acquisition times; course files have no recording date) |
+| Original file number, last digit per task | Rest 1, Simon 3, Oddball 4, Timing 5 (fixed for every person) |
+| Simon before Oddball, same day (behavior-file timestamps) | 144 of 144 people with both; median 19 min earlier (range 16–114) |
+| Rest recording time | Unknown (no timestamp), so the Rest–task order is unverified |
 
 ---
 

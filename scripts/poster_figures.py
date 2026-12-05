@@ -232,7 +232,7 @@ def fig_subject_flow():
 def fig_E_across_tasks():
     d = pd.read_csv(F_P4A)
     ck = Checker("fig_E_across_tasks")
-    tests = [("task_minus_rest", "Task − Rest coverage (pp)", "Change from Rest"),
+    tests = [("task_minus_rest", "Task − Rest coverage (pp)", "Task − Rest difference"),
              ("pd_minus_control", "PD − control coverage (pp)", "PD − control (age + sex adjusted)")]
     fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 11.5), sharey=False)
     off = {"Simon": -0.24, "Oddball": 0.0, "IntervalTiming": 0.24}

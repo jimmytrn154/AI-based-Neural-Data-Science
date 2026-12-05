@@ -1,6 +1,6 @@
 # Project Progress Tracker
 
-BME54701 team project: brain-state reorganization from rest to task in Parkinson's disease.
+BME54701 team project: brain-state differences between rest and task in Parkinson's disease (wording changed Dec 5: the recording order is not documented; see `README.md` → Order of recordings).
 See `README.md` for the plan and `docs/proposal.tex` for the full proposal.
 
 **Status key:** ⬜ not started · 🟨 in progress · ✅ done · 🟥 blocked · ⏸️ postponed
@@ -193,7 +193,7 @@ See `README.md` for the plan and `docs/proposal.tex` for the full proposal.
 **Limitations of the work so far:**
 - E partly splits across two maps at K = 7 (\|r\| = 0.82 with F, 0.83 with G); at K = 4–6 it has one clear counterpart.
 - P2-B7's group difference in D is **unadjusted** (no age/sex); P2-B8 holds the adjusted version (N2 D −2.90 points, FDR p = 0.041).
-- **Task order and recording times are unavailable** (checked Dec 1: MNE `meas_date` is empty, `EEG.etc` has no times, no `*_scans.tsv` or `.vmrk` files locally, and the BrainVision `bvtime` stamps were truncated to their low 32 bits). Rest–task differences may therefore include time-in-session effects (fatigue, practice, electrode drift) that cannot be separated from task effects.
+- **Task order and recording times are unavailable** (checked Dec 1: MNE `meas_date` is empty, `EEG.etc` has no times, no `*_scans.tsv` or `.vmrk` files locally, and the BrainVision `bvtime` stamps were truncated to their low 32 bits). Rest–task differences may therefore include time-in-session effects (fatigue, practice, electrode drift) that cannot be separated from task effects. **Dec 5 follow-up (original OpenNeuro metadata):** the original file numbers have a fixed last digit per task (Rest 1, Simon 3, Oddball 4, Timing 5), and the behavior-file timestamps show Simon before Oddball on the same day in all 144 people with both (median 19 min). Rest has no timestamp, so the Rest–task order is still unverified. The research question now says "between rest and task" (`README.md` → Order of recordings).
 
 All numbers above were checked against the outputs on Nov 15 (`bohyeon 261112/README.md`). The P2-B7 and P2-B8 samples differ by sub-P069 (sex recorded "F\|M", dropped from the sex-adjusted P2-B8 models).
 
@@ -577,6 +577,7 @@ This table maps each feedback item to where it is answered. "Uncommitted" means 
 | 14 | Group difference with C or E as the variable | P2.4 (`2f756b2`): N2 ΔC PD − control +2.46, p_FWER 0.004. The theta − N2 interaction (`P2_4_updated/`) is uncommitted and does not reproduce (results_summary D12) | partial |
 | 15 | C / E vs behaviour and clinical scores | RQ3 in `bohyeon 261112/` (`5e42983`); P2.5 (`8ee14e7`); P2.7 (`440c6a6`); Phase 3 (`4c3b349`). All null | done |
 | 16 | Novelty / literature | `poster/novelty.md` (`2d9fa9b`). The reference list (P2.6, Minseo) has not been delivered | partial |
+| 17 | Research question "from rest to task" assumes an order we don't know; clarify the order | `README.md` → Overall question and Order of recordings (Dec 5 docs commit): question reworded to "between rest and task"; order checked in the original OpenNeuro metadata (not documented; Simon before Oddball in 144 / 144; Rest time unknown). Same wording in `poster/`, `PROGRESS.md`, `docs/TEAM_TASKS.md` | done |
 
 ---
 
@@ -639,6 +640,7 @@ This table maps each feedback item to where it is answered. "Uncommitted" means 
 | Dec 5 | Poster decisions D1–D14 (`poster/results_summary.md` → Discrepancies): flow 149 → 147 → 141 → 139 → 136 → 135; test Ns Oddball 142 / Timing 136; model name EEG_LogReg; N2 ΔC reported only as p_FWER 0.004; cite Zanesco 2020 (not 2021a). D12 (P2.4 interaction) open | Chuong |
 | Dec 5 | K = 5 stays primary (Dec 1 decision unchanged). Professor's K questions answered with the existing per-subject maps only: template separation (`template_analysis/`, `245f2d2`) and subset stability (`e154ef4`); no other result changed | Chuong |
 | Dec 5 | `results/templates/summary.json`, `k_selection.csv` and `results/k_validation/*.csv` committed despite the `results/**` ignore rule (no demographics; needed to cite K numbers) | Chuong |
+| Dec 5 | Research question reworded after the professor's feedback: "differences in brain-state dynamics **between rest and task**" (was "from rest to task"), because the Rest–task recording order is not documented. Results are described as Task − Rest differences, not changes over time | Chuong (professor's request) |
 
 ## Blockers
 
@@ -700,3 +702,4 @@ This table maps each feedback item to where it is answered. "Uncommitted" means 
 | Dec 3 | Chuong | Label column dropped from committed P4b out-of-fold files (`5c00b09`); README data note (`649299f`) | Poster |
 | Dec 5 | Chuong | README final deadlines (`ce76159`). Poster materials in `poster/` (`0bbca07`): results summary with sources and commits, Discrepancies D1–D14, novelty text, figure index. Print-size figures (`2d9fa9b`): `scripts/poster_figures.py`, six figures, every drawn number checked against the results summary. `P2_4_updated/` not integrated (D12) | Professor's feedback |
 | Dec 5 | Chuong | Professor's feedback (read-only audit, then two requested items): `template_analysis/` made reproducible and committed (`245f2d2`; silhouette CSVs byte-identical to Nov 22; summary.json, k_selection.csv); subset stability 15 → all at K = 4 / 5 for shared, Rest-only, Simon-only maps (`e154ef4`, 306 fits, 14 s); numbers in `poster/results_summary.md`, `fig_subset_stability`, feedback table above (`60c3d82`) | Poster PDF by Dec 9 |
+| Dec 5 | Chuong | Research question reworded to "between rest and task" (README, PROGRESS, TEAM_TASKS, poster docs, `fig_E_across_tasks` label). Recording order checked in the original OpenNeuro metadata: not documented; file numbers Rest 1 / Simon 3 / Oddball 4 / Timing 5; Simon before Oddball in 144 / 144 (same day, median 19 min); Rest time unknown | — |
