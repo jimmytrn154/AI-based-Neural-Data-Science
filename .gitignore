@@ -14,6 +14,8 @@ results/**
 !results/features/*.csv
 !results/tables/*.csv
 !results/figures/*
+# Ablation without E (Dec 6): summary and per-subject tables, no demographics
+!results/ablation_noE/*.csv
 # Microstate templates (derived maps, no EEG): downloadable for teammates (Oct 23)
 !results/templates/*.fif
 

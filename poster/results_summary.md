@@ -1,6 +1,6 @@
 # Results summary for the poster
 
-Every number the poster may use. All values were **read from committed files on `main`** (no reruns), except the **K validation** section (added Dec 5 at the professor's request; computed from the saved per-subject template maps, commits `245f2d2`, `e154ef4`). Each row gives the claim, the value, the source file, and the commit that produced it ("last" = the commit that last changed the file, when that was a rename or re-save).
+Every number the poster may use. All values were **read from committed files on `main`** (no reruns), except the **K validation** section (added Dec 5 at the professor's request; computed from the saved per-subject template maps, commits `245f2d2`, `e154ef4`) and the **Ablation without E** section (added Dec 6 at the professor's request; new back-fit with the A–D templates, `scripts/ablation_noE.py`). Each row gives the claim, the value, the source file, and the commit that produced it ("last" = the commit that last changed the file, when that was a rename or re-save).
 
 Units: coverage in **percentage points (pp)** unless stated. CI = 95% CI. q = Benjamini–Hochberg. Checked on 2026-12-05 against `main` at `ce76159`.
 
@@ -291,6 +291,63 @@ A, B and C at K = 5 (shared) have medians of 0.975, 0.983 and 0.977 at n = 15 an
   - With Simon-only maps it is mixed, and D-like at full n.
   - When the 4th map is E-like, C covers the D topography (C vs D median |r| 0.830–0.884).
 - With 5 states, D and E are both recovered in every subset from n = 90 (shared), but E is the least stable state at small n.
+
+---
+
+## Ablation without E (professor's feedback item 7; Dec 6)
+
+Source: `results/ablation_noE/generalization_noE.csv`, `conflict_noE.csv` (script `scripts/ablation_noE.py`). These are new computations, not read from earlier files. They do not change any K5 result.
+
+**What was done.** We set the rules before running and report the results as they came out.
+- **Templates.** The official `templates_K5.fif` with E removed. The A, B, C and D maps are unchanged.
+- **Back-fitting.** Same settings as K5: 2–20 Hz, 250 Hz, smoothing factor 10 with half-window 10, minimum segment 5 samples, edges rejected.
+- **Recording QC.** Recomputed for the A–D templates. It excludes the same Rest, Simon and Oddball recordings as K5. Interval Timing loses 2 more (sub-C023, sub-P018), so its test N is 134 (90/44) instead of 136.
+- **Tests.** Same tests as `p4a_generalization`, with one BH family of 8 tests per task (Simon is its own family here).
+- **N2 ΔC.** Same P2.4 Freedman–Lane code, sample (136) and seed (10,000 permutations). The max-statistic runs over the **2** C tests (N2 and late window), because ΔE and ΔE − ΔC do not exist without E.
+
+**Checks.**
+- Run through the same code, the K5 inputs reproduce all 30 rows of `p4a_generalization.csv` exactly.
+- K5 conflict values recomputed by the same epoch code match `conflict.csv` (max |diff| 5e-13).
+- **Holds** means the same sign and the same side of q (or p_FWER) = 0.05 as K5 (the rule of `config.yaml` → `phase2.blink_sensitivity_reruns.holds_if`).
+
+| Result | Task | K5 (official) estimate [CI], p / q | A–D only estimate [CI], p / q | Holds without E? |
+|---|---|---|---|---|
+| E higher than at Rest (Task − Rest) | Simon | +1.80 [+0.66, +2.87], p 0.0022 / q 0.0055 | — (no E) | not testable |
+| | Oddball | +2.73 [+1.34, +4.03], p 0.0001 / q 0.0005 | — | not testable |
+| | Timing | +1.73 [+0.10, +3.31], p 0.035 / q 0.049 | — | not testable |
+| PD lower E (PD − control) | Simon | −4.03 [−6.58, −1.48], p 0.0019 / q 0.0055 | — | not testable |
+| | Oddball | −6.16 [−9.12, −3.20], p 0.00004 / q 0.0004 | — | not testable |
+| | Timing | −3.73 [−6.85, −0.62], p 0.019 / q 0.035 | — | not testable |
+| PD higher B (PD − control) | Simon | +3.83 [+1.38, +6.28], p 0.0022 / q 0.0055 | +3.51 [+1.07, +5.95], p 0.0048 / q 0.019 | **yes** |
+| | Oddball | +3.10 [+0.98, +5.21], p 0.0041 / q 0.014 | +2.45 [+0.32, +4.59], p 0.024 / q 0.064 | **no** (same sign, q > 0.05) |
+| | Timing | +2.56 [+0.08, +5.05], p 0.043 / q 0.054 | +2.15 [−0.41, +4.71], p 0.10 / q 0.11 | not significant in either (same sign) |
+| C lower than at Rest (Task − Rest) | Simon | −3.00 [−5.33, −0.68], p 0.014 / q 0.029 | −2.59 [−4.98, −0.16], p 0.038 / q 0.10 | **no** (same sign, q > 0.05) |
+| | Oddball | −2.98 [−5.67, −0.31], p 0.026 / q 0.053 | −2.48 [−5.18, +0.22], p 0.061 / q 0.12 | not significant in either (same sign) |
+| | Timing | −3.54 [−5.96, −1.24], p 0.0055 / q 0.019 | −3.52 [−6.05, −1.12], p 0.0040 / q 0.014 | **yes** |
+| N2 ΔC, PD − control (age + sex) | Simon epochs | +2.46 pp [+1.02, +3.91], p_perm 0.0006, p_FWER 0.004 (6 tests); 0.0016 over the same 2 tests | +2.43 pp [+0.95, +3.90], p_perm 0.0013, p_FWER 0.0024 (2 tests) | **yes** |
+
+Ns: Simon 139 (92/47), Oddball 142 (94/48), Timing K5 136 (91/45) vs. A–D 134 (90/44); N2 ΔC 136 (89/47). CIs: bootstrap for Task − Rest, HC3 for PD − control. The N2 CIs are HC3 Wald intervals for description only; the test is the permutation p.
+
+**Where the E samples went.** These are mean shares of the samples K5 labelled E, over recordings or subjects (descriptive, no tests). In the continuous data E is 12% (Rest) to 14% (Oddball) of samples.
+
+| Data | → A | → B | → C | → D |
+|---|---|---|---|---|
+| Rest (148 recordings) | 17.5% | 18.1% | 33.8% | 30.4% |
+| Simon (140) | 18.3% | 18.3% | 31.0% | 32.4% |
+| Simon − Rest (139 paired, bootstrap CI) | +0.7 [−0.3, +1.7] | −0.0 [−1.4, +1.3] | **−2.3 [−3.9, −0.6]** | **+1.7 [+0.4, +3.0]** |
+| Oddball (143) / Timing (135) | 17.1 / 17.4% | 17.6 / 17.5% | 31.7 / 30.8% | 33.6 / 34.2% |
+| Simon cue epochs, −200 to 800 ms (136) | 18.5% | 18.1% | 31.2% | 32.1% |
+
+Less than 0.1% of E samples became unlabelled. Because of smoothing and the minimum segment length, removing E also relabels 7–11% of the samples K5 had labelled A–D. In total about 18% (Rest) to 21% (Oddball) of samples change label.
+
+**Reading:**
+- Finding 2 (N2 ΔC) does not depend on E. Most of the old E samples go to C (about 31–34%), yet the effect hardly changes (+2.43 vs. +2.46 pp) and survives correction.
+- Without an E map, the group difference shows up mainly in **D**:
+  - PD − control D: Oddball −5.98 [−9.64, −2.31], q 0.0056; Timing −6.41 [−10.91, −1.91], q 0.014; Simon −2.64, q 0.15.
+  - Task − Rest D: Oddball +2.76 (q 0.0048), Timing +3.51 (q 0.0008).
+  - D is where the largest share of E samples goes.
+- B in PD holds for Simon but not for Oddball.
+- C Task − Rest holds for Timing but not for Simon.
 
 ---
 
