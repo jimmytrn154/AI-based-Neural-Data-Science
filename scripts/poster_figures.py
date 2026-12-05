@@ -42,6 +42,7 @@ F_TC = ROOT / "seonwoo_S1-S6_review/results/figures/seonwoo_state_probabilities.
 F_CLUST = ROOT / "seonwoo_S1-S6_review/results/stats/seonwoo_conflict_clusters.csv"
 F_P3 = ROOT / "results/features/phase3_model_comparison.csv"
 F_P4B = ROOT / "results/features/p4b_eegnet_vs_logistic.csv"
+F_KVAL = ROOT / "results/k_validation/subset_stability_summary.csv"
 
 # ------------------------------------------------------------------ physical size and style
 CM = 1 / 2.54
@@ -86,6 +87,7 @@ _SECTIONS = {
     "f1": "## Finding 1",
     "f2": "## Finding 2",
     "f3": "## Finding 3",
+    "kval": "## K validation",
 }
 
 
@@ -401,11 +403,77 @@ def fig_prediction():
     save(fig, "fig_prediction", HALF_W)
 
 
+# ================================================================== g. subset stability (K validation)
+def fig_subset_stability():
+    s = pd.read_csv(F_KVAL)
+    s = s[s.kind == "subsets"]
+    ck = Checker("fig_subset_stability")
+    ns = ["15", "30", "60", "90", "120", "all"]
+    xs = [15, 30, 60, 90, 120, 138]
+    src = [("shared", "Shared Rest + Simon", "-", "o"), ("rest", "Rest-only", (0, (5, 3)), "s"),
+           ("simon", "Simon-only", (0, (1.5, 2.5)), "^")]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, 30 * CM), gridspec_kw={"wspace": 0.34})
+
+    # left: K = 4, share of subsets whose 4th map is E/Central-like (D-like = 100 - this)
+    for key, lab, ls, mk in src:
+        g = s[(s.K == 4) & (s.source == key)].set_index("n").loc[ns]
+        y = g.pct_E_like.to_numpy()
+        for v, n in zip(y, ns):
+            ck.add("kval", f"{v:.0f}", f"K4 {key} n={n} %E-like")
+        a1.plot(xs, y, ls=ls, marker=mk, color="0.1", ms=20, mfc="white" if key != "shared" else "0.1", mew=3,
+                lw=PT["line"] + 1, label=lab)
+    a1.set_ylim(-5, 105); a1.set_yticks([0, 25, 50, 75, 100])
+    a1.set_ylabel("4th map E/Central-like (% of subsets)")
+    sec = a1.secondary_yaxis("right", functions=(lambda y: 100 - y, lambda y: 100 - y))
+    sec.set_ylabel("4th map D-like (% of subsets)", fontsize=PT["label"]); sec.tick_params(labelsize=PT["tick"])
+    sec.set_yticks([0, 25, 50, 75, 100])
+    a1.set_title("K = 4: which map is the 4th?", pad=16, loc="left")
+    a1.legend(loc="lower left", bbox_to_anchor=(0.0, 1.06), ncol=3, frameon=False, fontsize=PT["annot"],
+              handlelength=3.2, columnspacing=1.2)
+
+    # right: K = 5, recovery |r| of D and E (median; band = IQR for shared maps)
+    for key, lab, ls, mk in src:
+        g = s[(s.K == 5) & (s.source == key)].set_index("n").loc[ns]
+        for st in ("D", "E"):
+            med = g[f"{st}_median"].to_numpy()
+            for v, n in zip(med, ns):
+                ck.add("kval", f"{v:.3f}", f"K5 {key} {st} n={n} median")
+            if key == "shared":
+                lo, hi = g[f"{st}_q25"].to_numpy(), g[f"{st}_q75"].to_numpy()
+                for n, a, b in zip(ns[:-1], lo[:-1], hi[:-1]):
+                    ck.add("kval", f"{a:.3f}", f"K5 {st} q25 n={n}"); ck.add("kval", f"{b:.3f}", f"K5 {st} q75 n={n}")
+                a2.fill_between(xs, lo, hi, color=STATE[st], alpha=0.22, lw=0)
+            a2.plot(xs, med, ls=ls, marker=mk, color=STATE[st], ms=18, mfc="white" if key != "shared" else STATE[st],
+                    mew=3, lw=PT["line"] + 1)
+    a2.axhline(0.9, color=GREY, lw=2, ls=(0, (4, 3)))
+    a2.text(75, 0.902, "|r| = 0.9", ha="left", va="bottom", fontsize=PT["annot"], color=GREY)
+    a2.set_ylim(0.84, 1.006)
+    a2.set_ylabel("|r| with official K5 map (median)")
+    a2.set_title("K = 5: recovery of D and E", pad=16, loc="left")
+    a2.legend(handles=[Patch(color=STATE[st], label=f"State {st}") for st in ("D", "E")] +
+              [Line2D([], [], color="0.1", ls=ls, marker=mk, ms=16, mfc="white" if key != "shared" else "0.1", mew=3,
+                      lw=PT["line"], label=lab) for key, lab, ls, mk in src],
+              loc="lower right", frameon=False, fontsize=PT["annot"], handlelength=3.2)
+
+    for ax in (a1, a2):
+        ax.set_xticks(xs, ["15", "30", "60", "90", "120", "all"])
+        ax.set_xlim(8, 145)
+        ax.set_xlabel("Subjects per subset (n)")
+    fig.text(0.075, 0.035, f"10 group-stratified subsets per n ({ck.add('kval', '1', 'one fit at all')} fit at n = all: "
+            f"K4 {ck.add('kval', '138', 'K4 all')}, K5 {ck.add('kval', '139', 'K5 all')}); band = IQR (shared maps)",
+            va="bottom", fontsize=PT["annot"], color=GREY)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.80, bottom=0.2)
+    ck.run()
+    save(fig, "fig_subset_stability", FULL_W)
+
+
+FIGURES = [fig_templates, fig_subject_flow, fig_E_across_tasks, fig_conflict_N2_by_group,
+           fig_conflict_timecourse_pooled, fig_prediction, fig_subset_stability]
+
 if __name__ == "__main__":
-    fig_templates()
-    fig_subject_flow()
-    fig_E_across_tasks()
-    fig_conflict_N2_by_group()
-    fig_conflict_timecourse_pooled()
-    fig_prediction()
+    # optional: figure names to make only those, e.g. `poster_figures.py fig_subset_stability`
+    want = sys.argv[1:]
+    for f in FIGURES:
+        if not want or f.__name__ in want:
+            f()
     print(f"All figures written to {OUT.relative_to(ROOT)}")

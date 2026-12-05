@@ -185,6 +185,102 @@ Source: `results/features/p2_1_normative_E_summary.csv`, `results/features/p2_1_
 
 ---
 
+## K validation: template separation and subset stability
+
+Added Dec 5 (professor's feedback). These are computed, not just read: both scripts work from the saved per-subject maps (`fitted_data` in `results/templates/templates_K*.fif`, `36aea78`). They do not change any other result.
+
+### K selection (as committed)
+
+Source: `results/templates/k_selection.csv` and `results/templates/summary.json` (committed in `245f2d2`; produced by `notebooks/chuong_final_templates.py`). The metrics come from pycrostates on the group-level fit. They are not the same computation as the silhouette in the next table.
+
+| K | n fit | Silhouette | Calinski–Harabasz | GEV of templates, subjects mean |
+|---|---|---|---|---|
+| 4 | 138 | 0.642 | 452 | 0.548 |
+| 5 | 139 | 0.500 | 291 | 0.568 |
+| 6 | 138 | 0.403 | 221 | 0.584 |
+| 7 | 139 | 0.366 | 389 | 0.593 |
+
+- The silhouette ranks K = 4 first. `summary.json` records `primary_k` = 4 from this ranking, but K = 5 was chosen for the analyses (team decision).
+- Davies–Bouldin is about 10^15 for K = 4, 6 and 7 (1.90 for K = 5), which is degenerate, so it is not cited.
+
+### Template cluster separation (in-sample)
+
+Source: `template_analysis/results/` (`245f2d2`; script `template_analysis/code/template_cluster_separation.py`). Distance is 1 − |r| on the per-subject maps the group clustering was fit on. The analysis is in-sample, and its silhouettes are identical to the Nov 22 outputs.
+
+| | K = 4 | K = 5 | K = 6 | K = 7 |
+|---|---|---|---|---|
+| Overall silhouette | 0.409 | 0.343 | 0.293 | 0.281 |
+
+| State silhouette, K = 5 | A 0.365 | B 0.310 | C 0.412 | D 0.307 | E 0.213 |
+|---|---|---|---|---|---|
+
+- K = 4 state silhouettes: A 0.405, B 0.363, C 0.463, Central 0.283.
+- Template–template |r| (`template_K4_vs_K5_template_distance.csv`): K4 Central vs K5 E 0.986, and K4 Central vs K5 D 0.409.
+- Nearest K5 state to D is C, at a template distance of 0.204 (`template_K4_K5_nearest_state.csv`).
+
+### Subset stability (15 → all subjects)
+
+Source: `results/k_validation/subset_stability.csv` (one row per fit) and `subset_stability_summary.csv` (commit `e154ef4`; script `scripts/k_validation_subset_stability.py`, 306 fits, 14 s).
+
+**Method:**
+- For n = 15, 30, 60, 90 and 120, 10 subsets per n were drawn, stratified by group (2:1 PD:Control, e.g. 10/5 at n = 15) with the config seed, from the 138 subjects common to the K4 and K5 fits. The same subsets were used for every K and data source.
+- At n = all there is one fit on the full fit set (K4 138, K5 139). This reproduces the official templates (K5 shared: |r| = 1.000 for all five states).
+- Group-level modified k-means uses the official settings (n_init 100, max_iter 300, seed 42), on per-subject maps from three sources: shared Rest+Simon, Rest-only, or Simon-only.
+- **K = 4:** the 4th map is the one left after Hungarian matching to K5 A, B and C. It is labelled D-like if its |r| with K5 D is greater than with K5 E; otherwise it is E/Central-like.
+- **K = 5:** Hungarian matching to the official K5 A–E.
+
+**K = 4: share of subsets whose 4th map is E/Central-like (%; D-like = 100 − this)**
+
+| Source | n = 15 | 30 | 60 | 90 | 120 | all |
+|---|---|---|---|---|---|---|
+| Shared Rest+Simon | 60 | 70 | 90 | 100 | 100 | 100 |
+| Rest-only | 60 | 30 | 30 | 50 | 20 | 0 |
+| Simon-only | 60 | 50 | 70 | 70 | 50 | 0 |
+
+**K = 4: median |r| of the 4th map with K5 D / K5 E, and of the C-matched map with K5 D (does C absorb D?)**
+
+| Source | n = 15 | 30 | 60 | 90 | 120 | all |
+|---|---|---|---|---|---|---|
+| Shared: 4th vs D / E | 0.586 / 0.777 | 0.557 / 0.900 | 0.539 / 0.946 | 0.414 / 0.982 | 0.365 / 0.990 | 0.409 / 0.986 |
+| Shared: C vs D | 0.843 | 0.830 | 0.868 | 0.879 | 0.884 | 0.882 |
+| Rest-only: 4th vs D / E | 0.668 / 0.845 | 0.830 / 0.701 | 0.869 / 0.695 | 0.815 / 0.503 | 0.993 / 0.288 | 0.994 / 0.244 |
+| Rest-only: C vs D | 0.817 | 0.775 | 0.845 | 0.802 | 0.732 | 0.718 |
+| Simon-only: 4th vs D / E | 0.681 / 0.798 | 0.783 / 0.745 | 0.396 / 0.974 | 0.451 / 0.963 | 0.803 / 0.771 | 0.875 / 0.691 |
+| Simon-only: C vs D | 0.833 | 0.855 | 0.887 | 0.878 | 0.837 | 0.829 |
+
+The C-matched map's |r| with K5 C has a median of 0.949–0.997 in every cell. K5 C and K5 D are themselves similar: template distance 0.204, i.e. |r| about 0.80.
+
+**K = 5: recovery of D and E (median |r| [IQR]; % of subsets with |r| ≥ 0.9)**
+
+| Source | State | n = 15 | 30 | 60 | 90 | 120 | all |
+|---|---|---|---|---|---|---|---|
+| Shared | D | 0.971 [0.915, 0.979]; 80% | 0.976 [0.940, 0.988]; 80% | 0.987 [0.968, 0.996]; 90% | 0.996 [0.991, 0.998]; 100% | 0.996 [0.990, 1.000]; 100% | 1.000; 100% |
+| Shared | E | 0.943 [0.877, 0.972]; 70% | 0.951 [0.905, 0.977]; 80% | 0.995 [0.986, 0.996]; 100% | 0.993 [0.986, 0.997]; 100% | 0.999 [0.995, 0.999]; 100% | 1.000; 100% |
+| Rest-only | D | 0.979 [0.964, 0.990]; 90% | 0.983 [0.933, 0.993]; 80% | 0.995 [0.987, 0.997]; 90% | 0.996 [0.994, 0.998]; 100% | 0.996 [0.996, 0.997]; 100% | 0.996; 100% |
+| Rest-only | E | 0.927 [0.841, 0.952]; 70% | 0.894 [0.754, 0.965]; 50% | 0.973 [0.922, 0.981]; 80% | 0.985 [0.973, 0.987]; 90% | 0.982 [0.981, 0.985]; 100% | 0.984; 100% |
+| Simon-only | D | 0.975 [0.932, 0.984]; 90% | 0.979 [0.956, 0.987]; 100% | 0.990 [0.983, 0.995]; 100% | 0.993 [0.986, 0.995]; 100% | 0.995 [0.994, 0.997]; 100% | 0.997; 100% |
+| Simon-only | E | 0.933 [0.765, 0.959]; 60% | 0.917 [0.855, 0.965]; 60% | 0.976 [0.962, 0.984]; 90% | 0.976 [0.969, 0.980]; 100% | 0.983 [0.981, 0.986]; 100% | 0.983; 100% |
+
+A, B and C at K = 5 (shared) have medians of 0.975, 0.983 and 0.977 at n = 15 and ≥ 0.996 from n = 60. Per-state values for every source are in `subset_stability_summary.csv`.
+
+**Reference maps vs. official K5 D / E (|r|):**
+- Draft K4 map D (15 subjects): 0.988 / 0.278.
+- Official K4 Central: 0.409 / 0.986.
+- Rest-only K4 4th map: 0.994 / 0.244.
+- Simon-only K4 4th map: 0.875 / 0.691.
+- (The Rest-only and Simon-only 4th maps carry the stored label "Central" only because of label matching.)
+
+**Reading:**
+- With 4 states, which map becomes the 4th depends on the sample:
+  - At 15 subjects (the draft's size) it was D-like in 4 of 10 subsets, which is how the draft got a D.
+  - With shared Rest+Simon maps it is E/Central-like in every subset from n = 90 on.
+  - With Rest-only maps it is D-like at full n (Central absent).
+  - With Simon-only maps it is mixed, and D-like at full n.
+  - When the 4th map is E-like, C covers the D topography (C vs D median |r| 0.830–0.884).
+- With 5 states, D and E are both recovered in every subset from n = 90 (shared), but E is the least stable state at small n.
+
+---
+
 ## Discrepancies (decisions of Dec 5)
 
 No **value** listed in the Dec 5 request differed from the files. The items below were naming, sample, method-wording and figure issues; each now has a decision.

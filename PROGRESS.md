@@ -549,6 +549,31 @@ So the core of Phase 4 (generalization and deep learning) is now required. The f
 
 ---
 
+## Professor feedback (Dec 5)
+
+This table maps each feedback item to where it is answered. "Uncommitted" means the work exists in the working tree but is not in git. Numbers for 1, 2, 3 and 6 are in `poster/results_summary.md` → "K validation".
+
+| # | Feedback item | Where answered (file, commit) | Status |
+|---|---|---|---|
+| 1 | K = 5 vs K = 4 from the data (GEV, cluster criteria) | `results/templates/summary.json`, `k_selection.csv` (`245f2d2`). The metrics favour K = 4; K = 5 was chosen by team decision (this file, line 71, Oct 23) | done |
+| 2 | Map visualisation (PCA / t-SNE / UMAP) | `template_analysis/` (`245f2d2`), embeddings of the per-subject maps coloured by state, K = 4–7; in-sample | done |
+| 3 | Are D and E too similar? | `template_analysis/results/` (`245f2d2`): K5 template \|r\| D–E 0.26; nearest state to D is C (C–D distance 0.204); E has the lowest silhouette (0.213) | done |
+| 4 | How well the states explain the data (GEV) | `summary.json` (`245f2d2`); per-task `*_gev_total` in the feature files (Rest 46.3, Simon 43.4, Oddball 42.2, Timing 40.3 %) | explained in text |
+| 5 | Rest and task combined; task-specific refits | `summary.json` → `task_specific_by_k` (`245f2d2`), and the Rest-only / Simon-only K5 vs shared \|r\| ≥ 0.98 in this file, line 72 | done |
+| 6 | Subset stability 15 → all; the K = 4 "D vs Central" switch | `scripts/k_validation_subset_stability.py`, `results/k_validation/subset_stability*.csv` (`e154ef4`); `poster/figures/print/fig_subset_stability` | done |
+| 7 | Ablation without E (K = 4 / A–D only) | P4a K = 4 table (`0305172`). The A1–A6 K4 and K4-without-Central runs are uncommitted; their inputs are not in the repo and those templates are not from our pipeline | partial |
+| 8 | Changes in A, B and D, not only C and E | `results/features/p4a_generalization.csv` (`b5d1d46`), all states × 3 tasks; P2.2 (`c1aff79`) | done |
+| 9 | N2 and theta windows | `config.yaml` → `simon_conditions.windows_ms` (`f8f4319`); `docs/proposal.tex` (no citation yet) | explained in text |
+| 10 | Eyes-open rest | Dataset Guide §3.5 (outside the repo); README.md | explained in text |
+| 11 | Alpha / beta / ERP | P2.8 alpha/aperiodic adjustment (`8ee14e7`); ERP at Cz in `seonwoo_S1-S6_review` (`80bfae8`); beta not done | partial |
+| 12 | Amplitude / GFP rest vs task | — | not done |
+| 13 | Why E increases and not other states | P2.2 compositional (CLR) analysis (`c1aff79`) | done |
+| 14 | Group difference with C or E as the variable | P2.4 (`2f756b2`): N2 ΔC PD − control +2.46, p_FWER 0.004. The theta − N2 interaction (`P2_4_updated/`) is uncommitted and does not reproduce (results_summary D12) | partial |
+| 15 | C / E vs behaviour and clinical scores | RQ3 in `bohyeon 261112/` (`5e42983`); P2.5 (`8ee14e7`); P2.7 (`440c6a6`); Phase 3 (`4c3b349`). All null | done |
+| 16 | Novelty / literature | `poster/novelty.md` (`2d9fa9b`). The reference list (P2.6, Minseo) has not been delivered | partial |
+
+---
+
 ## Decision log
 
 | Date | Decision | Agreed by |

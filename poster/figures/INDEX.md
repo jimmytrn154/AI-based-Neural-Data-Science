@@ -12,7 +12,7 @@ Each figure is saved as **vector PDF + SVG** (for the poster file) and a **300-d
 - **Sans-serif text (Arial):** axis labels 28 pt, ticks 24 pt, panel titles 32 pt, annotations ≥ 22 pt; lines ≥ 3 pt.
 - **Colors (Okabe-Ito, colorblind-safe):** PD = vermillion, control = blue; states A = orange, B = sky blue, C = green, D = pink, E = purple.
 
-After drawing, the script checks every number drawn or annotated against `poster/results_summary.md` and stops on any mismatch. All six figures pass (206 numbers in total).
+After drawing, the script checks every number drawn or annotated against `poster/results_summary.md` and stops on any mismatch. All seven figures pass (283 numbers in total). `scripts/poster_figures.py fig_subset_stability` makes one figure only.
 
 | File (`print/…`) | Width | Print size (cm) | PNG pixels (300 dpi) | Source data (commit) | Caption (one line) |
 |---|---|---|---|---|---|
@@ -22,6 +22,7 @@ After drawing, the script checks every number drawn or annotated against `poster
 | `fig_conflict_N2_by_group` | half | 38.0 × 34.3 | 4488 × 4050 | per-subject ΔC from `seonwoo_S1-S6_review/results/features/conflict.csv` (`80bfae8`); test from `P2_4_bohyeon/results/p2_4_permutation_tests.csv` (`2f756b2`) | Conflict effect on C in the N2 window (200–350 ms), incongruent − congruent: controls show lower C occupancy, PD do not (PD − control +2.46 pp, p_FWER = 0.004, Freedman–Lane permutation, max-statistic over 6 tests); dots = people, markers = mean ± 95% CI. |
 | `fig_conflict_timecourse_pooled` | half | 38.0 × 38.1 | 4488 × 4500 | `seonwoo_S1-S6_review/results/figures/seonwoo_state_probabilities.csv` and `…/stats/seonwoo_conflict_clusters.csv` (`80bfae8`) | Incongruent − congruent probability of C and E over time, **groups pooled (N = 137)**, mean ± SEM; black bars = significant clusters (paired cluster permutation; C 348–512 ms, E 464–576 ms); grey = N2 window. |
 | `fig_prediction` | half | 38.0 × 48.3 | 4488 × 5700 | `results/features/phase3_model_comparison.csv`, `results/features/p4b_eegnet_vs_logistic.csv` (`4c3b349`) | Top: nested models M0–M3, **repeat-averaged** AUC (bar = range over 20 CV repeats; no CI committed, D14) and primary ΔAUC M3 − M2 = −0.011 [−0.051, +0.028]. Bottom: **repeat-1** AUC with 95% CI, EEGNet vs. EEG_LogReg, for MoCA < 26 and PD vs. control. |
+| `fig_subset_stability` | full | 78.0 × 30.0 | 9212 × 3543 | `results/k_validation/subset_stability_summary.csv` (`e154ef4`) | Subset stability of the group templates (10 group-stratified subsets per n; n = all = official fit). Left: share of K = 4 fits whose 4th map is E/Central-like (right axis: D-like) for shared, Rest-only and Simon-only maps. Right: K = 5 median \|r\| of D and E with the official maps (band = IQR, shared maps). Supplementary / Q&A panel. |
 
 Not drawn yet: the **group × window interaction** p (p_perm 0.0007) in `fig_conflict_N2_by_group`. It is not committed (`results_summary.md` D12). When it is, add it as one more annotation and one row in `results_summary.md`.
 
