@@ -16,8 +16,13 @@ results/**
 !results/figures/*
 # Ablation without E (Dec 6): summary and per-subject tables, no demographics
 !results/ablation_noE/*.csv
+# Exploratory follow-up (Dec 6): aggregate metric tables only (embedding cache stays local)
+!results/exploratory/*.csv
 # Microstate templates (derived maps, no EEG): downloadable for teammates (Oct 23)
 !results/templates/*.fif
+
+# Third-party code and weights cloned by scripts/exploratory_foundation.py (LaBraM)
+external/
 
 # Python / notebooks
 __pycache__/

@@ -3,3 +3,5 @@
 #   .venv/bin/python -m pip install -r requirements-dl.txt
 # Plain PyTorch implementation of EEGNet (no braindecode); MPS on Apple silicon, CPU fallback.
 torch==2.5.1
+# Exploratory B (Dec 6): LaBraM frozen encoder (scripts/exploratory_foundation.py); timm is stubbed
+einops==0.8.2

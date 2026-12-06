@@ -1,6 +1,6 @@
 # Results summary for the poster
 
-Every number the poster may use. All values were **read from committed files on `main`** (no reruns), except the **K validation** section (added Dec 5 at the professor's request; computed from the saved per-subject template maps, commits `245f2d2`, `e154ef4`) and the **Ablation without E** section (added Dec 6 at the professor's request; new back-fit with the A–D templates, `scripts/ablation_noE.py`). Each row gives the claim, the value, the source file, and the commit that produced it ("last" = the commit that last changed the file, when that was a rename or re-save).
+Every number the poster may use. All values were **read from committed files on `main`** (no reruns), except the **K validation** section (added Dec 5 at the professor's request; computed from the saved per-subject template maps, commits `245f2d2`, `e154ef4`) and the **Ablation without E** section (added Dec 6 at the professor's request; new back-fit with the A–D templates, `scripts/ablation_noE.py`), and the **Exploratory** section (added Dec 6 after the main results; spectral baseline and LaBraM probe, `scripts/exploratory_spectral.py`, `scripts/exploratory_foundation.py`). Each row gives the claim, the value, the source file, and the commit that produced it ("last" = the commit that last changed the file, when that was a rename or re-save).
 
 Units: coverage in **percentage points (pp)** unless stated. CI = 95% CI. q = Benjamini–Hochberg. Checked on 2026-12-05 against `main` at `ce76159`.
 
@@ -348,6 +348,69 @@ Less than 0.1% of E samples became unlabelled. Because of smoothing and the mini
   - D is where the largest share of E samples goes.
 - B in PD holds for Simon but not for Oddball.
 - C Task − Rest holds for Timing but not for Simon.
+
+---
+
+## Exploratory (added Dec 6, after the main results; reported as it came out)
+
+Sources: `results/exploratory/spectral_baseline.csv` (`scripts/exploratory_spectral.py`) and `results/exploratory/foundation_probe.csv` (`scripts/exploratory_foundation.py`). New computations, not read from earlier files; no existing result changed. Same 135 Phase 3 subjects, folds and pipeline as `scripts/phase3_models.py` (StandardScaler + L2 logistic, C by inner 3-fold CV on AUC). All models are EEG-only except M0. Refitted here, EEG_LogReg and M0 reproduce the committed Phase 3 / P4b values exactly (MoCA repeat 1: 0.520 and 0.708; PD repeat 1: 0.697). EEGNet = its committed repeat-1 out-of-fold probabilities. CIs: 2,000 subject bootstraps, with the same resamples for every model of a target and sample.
+
+**What was run.**
+- **Spectral baseline.** Built from the committed P2.8 table (`p2_8_rest_spectral.csv`, posterior median). Columns used: `rest_alpha_peak_cf_hz` (alpha peak frequency), `rest_alpha_peak_height_log10` (alpha power above the aperiodic fit), `rest_aperiodic_exponent`, `rest_aperiodic_offset_log10`. The table has no relative theta/alpha/beta power, so none was used.
+  - P2.8 QC (`rest_analysis_qc_pass`) passes **110 of 135** (MoCA 46/64; PD 71/39). The model runs on these 110, with EEG_LogReg, M0 and EEGNet re-evaluated on the same 110.
+  - 14 of the 110 have no alpha peak. Their alpha peak frequency is imputed with the training-fold median.
+- **Foundation probe.** LaBraM-Base (ICLR 2024; official weights `labram-base.pth`, repo commit `c431221`), chosen over CBraMod because it takes channels by name (10-10 vocabulary). CBraMod's weights were pretrained on 19-channel data only.
+  - The encoder is frozen; CPU, eval mode, no fine-tuning.
+  - Rest recordings: **62 of 64 channels** mapped (I1 and I2 are not in its list); 0.1–75 Hz with a 60 Hz notch; 200 Hz; µV/100.
+  - Non-overlapping 4 s windows, never crossing EEGLAB boundaries (median 36 per subject, range 30–85).
+  - Mean-pooled 200-d embedding per subject → PCA(20, whitened) inside folds → the same logistic model.
+- **M0** = age, sex, group for MoCA; age, sex for PD vs. control (group *is* the label).
+
+| Target | Model | N (pos) | AUC repeat 1 [95% CI] | Brier repeat 1 | AUC 20-repeat avg. prob. [95% CI] | Brier (avg.) |
+|---|---|---|---|---|---|---|
+| MoCA < 26 | M0 (age, sex, group) | 135 (57) | 0.708 [0.614, 0.793] | 0.211 | 0.723 [0.631, 0.803] | 0.208 |
+| | EEG_LogReg | 135 (57) | 0.520 [0.422, 0.615] | 0.256 | 0.589 [0.497, 0.681] | 0.238 |
+| | EEGNet | 135 (57) | 0.524 [0.428, 0.623] | 0.285 | — | — |
+| | **LaBraM probe** | 135 (57) | **0.586 [0.489, 0.686]** | 0.246 | **0.612 [0.513, 0.709]** | 0.235 |
+| | Δ LaBraM − EEG_LogReg | | +0.066 [−0.062, +0.197] | | +0.023 [−0.103, +0.144] | |
+| | **Spectral** (P2.8 QC sample) | 110 (46) | **0.289 [0.195, 0.383]** | 0.260 | **0.176 [0.107, 0.264]** | 0.253 |
+| | EEG_LogReg, same 110 | 110 (46) | 0.433 [0.326, 0.541] | 0.248 | 0.505 [0.395, 0.614] | 0.245 |
+| | M0, same 110 | 110 (46) | 0.703 [0.597, 0.796] | 0.212 | 0.718 [0.618, 0.809] | 0.208 |
+| | EEGNet, same 110 | 110 (46) | 0.532 [0.424, 0.646] | 0.279 | — | — |
+| | Δ Spectral − EEG_LogReg (110) | | −0.144 [−0.247, −0.041] | | −0.329 [−0.462, −0.194] | |
+| PD vs. control | M0 (age, sex) | 135 (88) | 0.618 [0.519, 0.710] | 0.217 | 0.566 [0.464, 0.661] | 0.226 |
+| | EEG_LogReg | 135 (88) | 0.697 [0.606, 0.782] | 0.210 | 0.688 [0.600, 0.775] | 0.210 |
+| | EEGNet | 135 (88) | 0.734 [0.640, 0.818] | 0.224 | — | — |
+| | **LaBraM probe** | 135 (88) | **0.712 [0.613, 0.800]** | 0.212 | **0.749 [0.661, 0.833]** | 0.192 |
+| | Δ LaBraM − EEG_LogReg | | +0.015 [−0.105, +0.132] | | +0.061 [−0.050, +0.172] | |
+| | **Spectral** (P2.8 QC sample) | 110 (71) | **0.478 [0.371, 0.590]** | 0.241 | **0.525 [0.410, 0.638]** | 0.240 |
+| | EEG_LogReg, same 110 | 110 (71) | 0.698 [0.590, 0.799] | 0.202 | 0.685 [0.580, 0.786] | 0.207 |
+| | M0, same 110 | 110 (71) | 0.569 [0.454, 0.680] | 0.227 | 0.574 [0.456, 0.683] | 0.224 |
+| | EEGNet, same 110 | 110 (71) | 0.764 [0.661, 0.852] | 0.215 | — | — |
+| | Δ Spectral − EEG_LogReg (110) | | −0.220 [−0.378, −0.054] | | −0.160 [−0.329, +0.010] | |
+
+Mean AUC over the 20 repeats [2.5–97.5% of repeats]: LaBraM MoCA 0.594 [0.523, 0.679], PD 0.709 [0.634, 0.753]; Spectral MoCA 0.353 [0.299, 0.396], PD 0.510 [0.442, 0.569].
+
+**Below-chance spectral AUC for MoCA.**
+- Each spectral feature alone has AUC 0.48–0.49 for MoCA (in-sample, no model), so the features carry no MoCA signal.
+- Across the 5 folds of repeat 1, the inner CV picks C anywhere from 0.001 to 100 (checked separately, not in the CSV).
+- With labels shuffled (200 permutations, repeat 1), this pipeline gives a null AUC of 0.456 [0.327, 0.587]. The observed 0.289 is below that range (two-sided permutation p = 0.010).
+- We read it as no usable signal plus the known downward bias of cross-validated AUC when features are uninformative, **not** as a reversed effect. We did not establish the mechanism.
+- For PD vs. control, the observed 0.478 is at chance (null 0.445 [0.302, 0.602], p = 0.73).
+- Without alpha peak frequency (3 features, no imputation), MoCA gives 0.263 and PD 0.523 (repeat 1).
+
+**Reading, one sentence per model.**
+- **M0:** beats chance for MoCA (0.708, CI above 0.5) and is still the best MoCA model. For PD (age and sex only) it does not beat chance (0.618 [0.519, 0.710]), and is below EEG_LogReg.
+- **EEG_LogReg:** does not beat chance for MoCA (0.520 [0.422, 0.615]) but does for PD (0.697 [0.606, 0.782]), as before.
+- **EEGNet:** does not beat chance for MoCA (0.524) but does for PD (0.734 [0.640, 0.818]). Neither is distinguishable from EEG_LogReg (P4b).
+- **Spectral baseline:**
+  - MoCA: falls *below* chance (0.289 [0.195, 0.383]; see above) and below EEG_LogReg on the same 110 (Δ −0.144 [−0.247, −0.041]).
+  - PD: at chance (0.478 [0.371, 0.590]) and below EEG_LogReg (Δ −0.220 [−0.378, −0.054]).
+- **LaBraM probe:**
+  - MoCA: at chance on repeat 1 (0.586 [0.489, 0.686]). With 20-repeat averaging the CI just clears 0.5 (0.612 [0.513, 0.709]). It does not beat EEG_LogReg (Δ +0.066 [−0.062, +0.197]) and stays well below M0.
+  - PD: beats chance (0.712 [0.613, 0.800]; averaged 0.749 [0.661, 0.833]) but is not distinguishable from EEG_LogReg (Δ +0.015 [−0.105, +0.132]) or EEGNet.
+
+**Bottom line (exploratory).** Neither the resting spectral features nor a frozen pretrained EEG foundation model recovers cognitive status beyond what age, sex and group give. The LaBraM embedding detects diagnosis about as well as EEG_LogReg and EEGNet, so it does carry disease-related information. It still does not separate MoCA, so the MoCA null is unlikely to be only a feature-engineering problem. Exploratory and unregistered: not for the poster's main claims.
 
 ---
 
