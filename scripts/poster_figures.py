@@ -43,6 +43,8 @@ F_CLUST = ROOT / "seonwoo_S1-S6_review/results/stats/seonwoo_conflict_clusters.c
 F_P3 = ROOT / "results/features/phase3_model_comparison.csv"
 F_P4B = ROOT / "results/features/p4b_eegnet_vs_logistic.csv"
 F_KVAL = ROOT / "results/k_validation/subset_stability_summary.csv"
+F_SPEC = ROOT / "results/exploratory/spectral_baseline.csv"      # exploratory (Dec 6)
+F_FOUND = ROOT / "results/exploratory/foundation_probe.csv"      # exploratory (Dec 6)
 
 # ------------------------------------------------------------------ physical size and style
 CM = 1 / 2.54
@@ -88,6 +90,7 @@ _SECTIONS = {
     "f2": "## Finding 2",
     "f3": "## Finding 3",
     "kval": "## K validation",
+    "expl": "## Exploratory",
 }
 
 
@@ -354,7 +357,9 @@ def fig_prediction():
     p3 = pd.read_csv(F_P3); p4 = pd.read_csv(F_P4B)
     ck = Checker("fig_prediction")
     get = lambda a, m, met: p3[(p3.analysis == a) & (p3["sample"] == "all") & (p3.model == m) & (p3.metric == met)].iloc[0]
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(HALF_W, 19.0), gridspec_kw={"height_ratios": [1, 1], "hspace": 0.62})
+    fig = plt.figure(figsize=(HALF_W, 21.0))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1, 1], hspace=0.5)
+    a1 = fig.add_subplot(gs[0, :])
 
     # panel 1: Phase 3, repeat-averaged AUC; interval = 2.5-97.5% of the 20 per-repeat AUCs (no committed CI, D14)
     models = ["M0", "M1", "M2", "M3"]
@@ -376,31 +381,89 @@ def fig_prediction():
     a1.text(0.0, -0.14, "M0 age, sex, group · M1 + behavior · M2 + Rest E, B · M3 + task microstates\n"
             "bar = range of AUC over 20 CV repeats (2.5–97.5%)", transform=a1.transAxes, va="top", fontsize=PT["annot"], color=GREY)
 
-    # panel 2: P4b repeat 1, EEGNet vs EEG_LogReg, both targets
-    tg = [("moca", "MoCA < 26"), ("diagnosis", "PD vs. control")]
-    mods = [("EEGNet", "#333333", "o"), ("EEG_LogReg", "#999999", "s")]
-    for i, (t, tl) in enumerate(tg):
-        for j, (m, col, mk) in enumerate(mods):
-            r = p4[(p4.target == t) & (p4.model == m) & (p4.folds == "repeat 1")].iloc[0]
-            x = i + (j - 0.5) * 0.36
-            a2.errorbar(x, r.auc, yerr=[[r.auc - r.auc_ci_low], [r.auc_ci_high - r.auc]], fmt=mk, color=col, ms=22,
-                        mew=3, mec="0.1", elinewidth=PT["line"] + 1, capthick=PT["line"] + 1)
-            a2.text(x + 0.05, r.auc_ci_high + 0.012, ck.add("f3", f"{r.auc:.3f}", f"{t} {m}"), ha="center", va="bottom", fontsize=PT["annot"])
-            ck.add("f3", f"{r.auc_ci_low:.3f}", f"{t} {m} lo"); ck.add("f3", f"{r.auc_ci_high:.3f}", f"{t} {m} hi")
-        dlt = p4[(p4.target == t) & (p4.model == "delta EEGNet - EEG_LogReg")].iloc[0]
-        a2.text(i, 0.33, f"Δ = {ck.add('f3', fmt(dlt.auc, 3), t + ' delta')}\n[{ck.add('f3', fmt(dlt.auc_ci_low, 3), t + ' d lo')}, "
-                f"{ck.add('f3', fmt(dlt.auc_ci_high, 3), t + ' d hi')}]", ha="center", va="bottom", fontsize=PT["annot"])
-    a2.axhline(0.5, color=GREY, lw=2, ls=(0, (4, 3)))
-    a2.set_xticks([0, 1], [t[1] for t in tg]); a2.set_xlim(-0.6, 1.6); a2.set_ylim(0.3, 0.95)
-    a2.set_ylabel("AUC (95% CI)")
-    a2.set_title("EEGNet vs. logistic: repeat-1 AUC", pad=16, loc="left")
-    a2.legend(handles=[Line2D([], [], marker=mk, ls="none", ms=20, mew=3, mec="0.1", mfc=col, label=m) for m, col, mk in mods],
-              loc="upper left", frameon=False, fontsize=PT["annot"] + 2)
-    a2.text(0.0, -0.14, f"Same N = {ck.add('f3', '135', 'N')} people and folds (repeat 1) for both models",
-            transform=a2.transAxes, va="top", fontsize=PT["annot"], color=GREY)
-    fig.subplots_adjust(left=0.17, right=0.97, top=0.955, bottom=0.085)
+    # panels 2-3: EEG-only model comparison (replaces the Dec 5 EEGNet-vs-logistic panel)
+    _model_comparison(fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1]), ck)
+    _model_comparison_legend(fig, 0.0)
+    fig.text(0.55, 0.075, f"Bottom: repeat-1 AUC, N = {ck.add('expl', '135', 'N')}; Spectral: 20-repeat averaged, "
+             f"n = {ck.add('expl', '110', 'spectral n')} (P2.8 QC)", ha="center", fontsize=PT["annot"], color=GREY)
+    fig.subplots_adjust(left=0.24, right=0.97, top=0.955, bottom=0.15, wspace=0.08)
     ck.run()
     save(fig, "fig_prediction", HALF_W)
+
+
+# ================================================================== f2. EEG-only model comparison
+# Order top to bottom; filled = main analyses, hollow = exploratory (added Dec 6, after the main results).
+COMPARISON = [("EEG_LogReg", "EEG_LogReg\n(microstates)", False), ("Spectral", "Spectral\n(n = 110)", True),
+              ("EEGNet", "EEGNet", False), ("LaBraM_probe", "LaBraM probe", True)]
+
+
+def _comparison_rows(target: str) -> dict:
+    """AUC rows: repeat 1 (EEG_LogReg, EEGNet from P4b; LaBraM), Spectral 20-repeat averaged (n = 110)."""
+    p4, sp, fo = pd.read_csv(F_P4B), pd.read_csv(F_SPEC), pd.read_csv(F_FOUND)
+    one = lambda d, **kw: d.loc[np.logical_and.reduce([d[k] == v for k, v in kw.items()])].iloc[0]
+    return {
+        "EEG_LogReg": one(p4, target=target, model="EEG_LogReg", folds="repeat 1"),
+        "EEGNet": one(p4, target=target, model="EEGNet", folds="repeat 1"),
+        "LaBraM_probe": one(fo, target=target, model="LaBraM_probe", folds="repeat 1"),
+        "Spectral": one(sp, target=target, sample="spectral_qc", model="Spectral",
+                        folds="20 repeats, averaged probabilities"),
+        "M0": one(fo, target=target, model="M0", folds="repeat 1"),
+    }
+
+
+def _model_comparison(ax_moca, ax_pd, ck):
+    ys = np.arange(len(COMPARISON))[::-1]
+    for ax, (t, title) in zip((ax_moca, ax_pd), (("moca", "MoCA < 26"), ("diagnosis", "PD vs. control"))):
+        rows = _comparison_rows(t)
+        b = rows["M0"]
+        lo, hi = ck.add("expl", f"{b.auc_ci_low:.3f}", t + " M0 lo"), ck.add("expl", f"{b.auc_ci_high:.3f}", t + " M0 hi")
+        if t == "moca":      # M0 = age, sex, group: shaded band
+            ax.axvspan(b.auc_ci_low, b.auc_ci_high, color="#E69F00", alpha=0.22, lw=0, zorder=0)
+            ax.axvline(b.auc, color="#E69F00", lw=PT["line"], zorder=1)
+            lab = f"M0 {ck.add('expl', f'{b.auc:.3f}', 'moca M0')}"
+        else:                # M0 contains group (= the label): age + sex baseline only, dashed band
+            ax.axvspan(b.auc_ci_low, b.auc_ci_high, fc="0.93", ec="0.45", ls=(0, (4, 3)), lw=2, zorder=0)
+            ax.axvline(b.auc, color="0.45", lw=2, ls=(0, (4, 3)), zorder=1)
+            lab = f"age + sex {ck.add('expl', f'{b.auc:.3f}', 'diagnosis age+sex')}"
+        ax.text(b.auc, len(COMPARISON) - 0.45, lab, ha="center", va="bottom", fontsize=PT["annot"],
+                color="#B07700" if t == "moca" else "0.35", fontweight="bold", zorder=4, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
+        for y, (m, _, expl) in zip(ys, COMPARISON):
+            r = rows[m]
+            ax.plot([r.auc_ci_low, r.auc_ci_high], [y, y], color="0.15", lw=PT["line"] + 1, solid_capstyle="round", zorder=2)
+            ax.plot(r.auc, y, "o", ms=22, mew=3.5, mec="0.1", mfc="white" if expl else "0.15", zorder=3)
+            ax.text(r.auc_ci_high + 0.02, y, ck.add("expl", f"{r.auc:.3f}", f"{t} {m}"), va="center", ha="left",
+                    fontsize=PT["annot"], zorder=4, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
+            ck.add("expl", f"{r.auc_ci_low:.3f}", f"{t} {m} lo"); ck.add("expl", f"{r.auc_ci_high:.3f}", f"{t} {m} hi")
+            ck.add("expl", str(int(r.n)), f"{t} {m} n")
+        ax.axvline(0.5, color=GREY, lw=2, ls=(0, (4, 3)), zorder=1)
+        ax.text(0.49, -0.5, "chance", ha="right", va="bottom", fontsize=PT["annot"], color=GREY)
+        ax.set_xlim(0.05, 1.0); ax.set_ylim(-0.6, len(COMPARISON) + 0.35)
+        ax.set_xticks([0.2, 0.5, 0.8])
+        ax.set_xlabel("AUC (95% CI)")
+        ax.set_title(title, pad=16, loc="left")
+    ax_moca.set_yticks(ys, [lab for _, lab, _ in COMPARISON])
+    ax_pd.set_yticks(ys, [""] * len(ys)); ax_pd.tick_params(axis="y", length=0)
+
+
+def _model_comparison_legend(fig, y):
+    h = [Line2D([], [], marker="o", ls="none", ms=20, mew=3.5, mec="0.1", mfc="0.15", label="main analysis"),
+         Line2D([], [], marker="o", ls="none", ms=20, mew=3.5, mec="0.1", mfc="white", label="exploratory"),
+         Patch(fc="#E69F00", alpha=0.35, label="M0 age, sex, group"),
+         Patch(fc="0.93", ec="0.45", ls=(0, (4, 3)), lw=2, label="age + sex (PD)")]
+    fig.legend(handles=h, loc="lower center", ncol=2, frameon=False, fontsize=PT["annot"], bbox_to_anchor=(0.55, y),
+               handletextpad=0.4, columnspacing=1.4)
+
+
+def fig_model_comparison():
+    ck = Checker("fig_model_comparison")
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(HALF_W, 11.0))
+    _model_comparison(a1, a2, ck)
+    _model_comparison_legend(fig, 0.0)
+    fig.text(0.55, 0.15, f"Repeat-1 AUC, N = {ck.add('expl', '135', 'N')}; Spectral: 20-repeat averaged, "
+             f"n = {ck.add('expl', '110', 'spectral n')} (P2.8 QC)", ha="center", fontsize=PT["annot"], color=GREY)
+    fig.subplots_adjust(left=0.24, right=0.97, top=0.92, bottom=0.27, wspace=0.08)
+    ck.run()
+    save(fig, "fig_model_comparison", HALF_W)
 
 
 # ================================================================== g. subset stability (K validation)
@@ -468,7 +531,7 @@ def fig_subset_stability():
 
 
 FIGURES = [fig_templates, fig_subject_flow, fig_E_across_tasks, fig_conflict_N2_by_group,
-           fig_conflict_timecourse_pooled, fig_prediction, fig_subset_stability]
+           fig_conflict_timecourse_pooled, fig_prediction, fig_model_comparison, fig_subset_stability]
 
 if __name__ == "__main__":
     # optional: figure names to make only those, e.g. `poster_figures.py fig_subset_stability`

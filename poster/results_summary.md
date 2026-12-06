@@ -410,6 +410,12 @@ Mean AUC over the 20 repeats [2.5–97.5% of repeats]: LaBraM MoCA 0.594 [0.523,
   - MoCA: at chance on repeat 1 (0.586 [0.489, 0.686]). With 20-repeat averaging the CI just clears 0.5 (0.612 [0.513, 0.709]). It does not beat EEG_LogReg (Δ +0.066 [−0.062, +0.197]) and stays well below M0.
   - PD: beats chance (0.712 [0.613, 0.800]; averaged 0.749 [0.661, 0.833]) but is not distinguishable from EEG_LogReg (Δ +0.015 [−0.105, +0.132]) or EEGNet.
 
+**Figure.** `poster/figures/print/fig_model_comparison` (also the bottom of `fig_prediction`, replacing the Dec 5 EEGNet-vs-EEG_LogReg panel). Values drawn:
+- Repeat 1 (N = 135) for EEG_LogReg, EEGNet and LaBraM.
+- Spectral: the 20-repeat averaged value, n = 110 (MoCA 0.176 [0.107, 0.264]; PD 0.525 [0.410, 0.638]).
+- MoCA panel: M0 shaded band. PD panel: age + sex dashed band (M0 is not shown, because it contains group).
+- Spectral and LaBraM are drawn hollow (exploratory).
+
 **Bottom line (exploratory).** Neither the resting spectral features nor a frozen pretrained EEG foundation model recovers cognitive status beyond what age, sex and group give. The LaBraM embedding detects diagnosis about as well as EEG_LogReg and EEGNet, so it does carry disease-related information. It still does not separate MoCA, so the MoCA null is unlikely to be only a feature-engineering problem. Exploratory and unregistered: not for the poster's main claims.
 
 ---
@@ -430,7 +436,7 @@ No **value** listed in the Dec 5 request differed from the files. The items belo
 | D8 | "Briefly suppress C 200–350 ms" | novelty.md now reads "show lower C occupancy on conflict trials in the N2 window (200-350 ms)" | ✅ resolved |
 | D9 | Zanesco 2021a | Cite **Zanesco 2020** (E \|r\| = 0.868), not 2021a | ✅ resolved |
 | D10 | "Holds with K = 4" | novelty.md now reads "Finding 1 also holds descriptively with K = 4" | ✅ resolved |
-| D11 | Phase 3 AUC versions | Each panel says which version it shows: repeat-averaged (Phase 3 panel), repeat 1 (EEGNet panel) | ✅ resolved |
+| D11 | Phase 3 AUC versions | Each panel says which version it shows: repeat-averaged (Phase 3 panel), repeat 1 (model-comparison panels; Spectral is the exception, 20-repeat averaged, labelled; the EEGNet panel was replaced Dec 6) | ✅ resolved |
 | D12 | Group × window interaction (`P2_4_updated/`) | **Not integrated.** Rerun on Dec 5 (10,000 permutations, seed 42) reproduces p_FWER 0.0041 and the interaction (p_perm 0.0007 / 0.0008) exactly. But the delivered script now runs a covariate-adjusted sign-flip (section C), and its 18 sign-flip rows do not match the delivered CSV (6 still differ with `--sf-adjust none`). With the default adjustment, Control N2 ΔC q changes from 0.012 to 0.016 and Control theta ΔE − ΔC becomes FDR-significant (q 0.061 → 0.044). Check 5 ("reproducible with seed") prints False in both the committed and the updated script (exact float comparison; pre-existing) | ⏸ open: Bohyeon to confirm which sign-flip version is final and regenerate the CSV |
 | D13 | Two different "136" samples | The flow's 136 (139 paired − 3 with < 40 trials) contains sub-P069. The P2.4 conflict sample (also 136, 89 / 47) is the 135 prediction sample + sub-P001 (only sub-P001's Rest failed QC; the conflict analysis uses Simon only) and excludes sub-P069 (sex). Same counts, different membership | ✅ noted in the flow-diagram caption |
 | D14 | CI for repeat-averaged Phase 3 AUCs | No committed CI exists. The figure shows the 2.5–97.5% range over the 20 CV repeats, labelled "range over 20 CV repeats", plus the primary ΔAUC M3 − M2 with its bootstrap CI. A true CI would need a new bootstrap (not done: no new analyses) | ✅ resolved (labelled) |
