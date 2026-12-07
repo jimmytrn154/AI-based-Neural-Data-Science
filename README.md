@@ -52,7 +52,7 @@ We study brain states with **EEG microstates**: the 4–5 recurring scalp patter
 - **RQ5. Added value (Phase 3).** Do resting microstates, and then rest–task differences, improve prediction of cognitive impairment (MoCA < 26) beyond demographics and behavior? Are the predicted probabilities well calibrated?
 - **RQ6. Generalization (Phase 4).** Do the rest–task differences generalize to Oddball and Timing in the same people? Do stronger models (e.g., EEGNet) improve on interpretable features?
 
-### Phases
+### Phases 📊
 
 | Phase | When | Goal |
 |---|---|---|
@@ -64,7 +64,7 @@ We study brain states with **EEG microstates**: the 4–5 recurring scalp patter
 
 Phases 2–4 will be adjusted after the professor's feedback on October 26.
 
-### Final deadlines and submission
+### Final deadlines and submission 
 
 | Date | What | Details |
 |---|---|---|
