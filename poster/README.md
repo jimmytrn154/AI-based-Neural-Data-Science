@@ -5,6 +5,7 @@ Everything for the final poster in one place. Every number is read from files in
 | File | What it is |
 |---|---|
 | `README.md` | Deadlines, requirements, checklist, proposed layout |
+| `content_plan.md` | **Decided content (Dec 7):** sections, figures, numbers, portrait layout with height budget, owner and reviewer per section, timeline |
 | `results_summary.md` | Every number the poster may use, with source file and commit; **K validation** (K selection, template separation, subset stability); **Discrepancies** section at the end |
 | `novelty.md` | Contributions, one-sentence version, limitations, future work; references to cite (TODO) |
 | `talk_script.md` | Script of the 3-minute verbal introduction (Mon Dec 7) |
@@ -22,28 +23,30 @@ Everything for the final poster in one place. Every number is read from files in
 
 | # | Step | Task | Owner | Done |
 |---|---|---|---|---|
-| 1 | Content | Title and one-line research question | TBD | [ ] |
-| 2 | Content | Dataset & methods text (cohort, tasks, preprocessing, K = 5 shared templates, statistics) | TBD | [ ] |
-| 3 | Content | Finding 1 text: E across tasks (numbers from `results_summary.md`, Finding 1) | TBD | [ ] |
-| 4 | Content | Finding 2 text: conflict-related C suppression (N2) | TBD | [ ] |
-| 5 | Content | Finding 3 text: prediction null + EEGNet positive control | TBD | [ ] |
-| 6 | Content | Conclusion, Contributions, Limitations, Future work (from `novelty.md`) | TBD | [ ] |
-| 7 | Content | References (Minseo's list; see `novelty.md`) | TBD | [ ] |
-| 8 | Content | Resolve every item in `results_summary.md` → Discrepancies (all but D12 resolved Dec 5) | TBD | [ ] |
-| 9 | Figures | Choose final figures from `figures/INDEX.md` (`fig_subset_stability` is a supplementary / Q&A panel) | TBD | [ ] |
+| 1 | Content | Title and one-line research question | Minseo | [ ] |
+| 2 | Content | Dataset & methods text (cohort, tasks, preprocessing, K = 5 shared templates, statistics) | Seonwoo | [ ] |
+| 3 | Content | Finding 1 text: E across tasks (numbers from `results_summary.md`, Finding 1) | Chuong | [ ] |
+| 4 | Content | Finding 2 text: conflict-related C suppression (N2) | Bohyeon | [ ] |
+| 5 | Content | Finding 3 text: prediction null + EEGNet positive control | Seonwoo | [ ] |
+| 6 | Content | Conclusion, Contributions, Limitations, Future work (from `novelty.md`) | Minseo | [ ] |
+| 7 | Content | References (Minseo's list; see `novelty.md`) | Minseo | [ ] |
+| 8 | Content | Resolve every item in `results_summary.md` → Discrepancies (all but D12 resolved Dec 5) | Bohyeon (D12) | [ ] |
+| 9 | Figures | Choose final figures from `figures/INDEX.md`: decided Dec 7 in `content_plan.md` (`fig_subset_stability` is now the main K panel; `fig_model_comparison` replaces `fig_prediction`; subject flow and pooled time course to Q&A) | Chuong | [x] |
 | 10 | Figures | Regenerate figures at print size: done Dec 5, `scripts/poster_figures.py` → `figures/print/` (vector PDF/SVG + 300-dpi PNG) | TBD | [x] |
 | 11 | Figures | Subject-flow diagram: `figures/print/fig_subject_flow` | TBD | [x] |
-| 12 | Figures | Pipeline schematic (Rest + Simon → shared K = 5 templates → back-fit to Oddball, Timing) | TBD | [ ] |
-| 12b | Content | Professor's feedback (Dec 5): K = 5 vs K = 4 answered with template separation and subset stability (`results_summary.md` → K validation; `PROGRESS.md` → Professor feedback (Dec 5)); decide whether one sentence or the subset-stability panel goes on the poster | TBD | [ ] |
-| 13 | Review | Every number on the poster checked against `results_summary.md` | TBD | [ ] |
-| 14 | Review | Wording check: association vs. prediction; "cross-task consistency", not "external validation"; K = 4 is descriptive | TBD | [ ] |
-| 15 | Review | Full team read-through; readable from ~1.5 m (body text ≥ 24 pt, titles ≥ 72 pt) | TBD | [ ] |
-| 16 | Export | PDF at A0 portrait 841 × 1189 mm, fonts embedded, images ≥ 300 dpi; check at 100% zoom | TBD | [ ] |
-| 17 | Export | File named `team#_poster.pdf` (with our team number) | TBD | [ ] |
-| 18 | Send | Email PDF to the TA by **Wed Dec 9, 23:59** | TBD | [ ] |
-| 19 | Send | Print for Mon Dec 14 | TBD | [ ] |
+| 12 | Figures | Pipeline schematic (Rest + Simon → shared K = 5 templates → back-fit to Oddball, Timing) | Seonwoo | [ ] |
+| 12b | Content | Professor's feedback (Dec 5): K = 5 vs K = 4 answered with template separation and subset stability (`results_summary.md` → K validation; `PROGRESS.md` → Professor feedback (Dec 5)); decided Dec 7: its own section (3) with `fig_subset_stability` and the K = 4–7 metric table (`content_plan.md`) | Chuong | [ ] |
+| 13 | Review | Every number on the poster checked against `results_summary.md` | Section reviewers; Chuong | [ ] |
+| 14 | Review | Wording check: association vs. prediction; "cross-task consistency", not "external validation"; K = 4 is descriptive | Minseo | [ ] |
+| 15 | Review | Full team read-through; readable from ~1.5 m (body text ≥ 24 pt, titles ≥ 72 pt) | All | [ ] |
+| 16 | Export | PDF at A0 portrait 841 × 1189 mm, fonts embedded, images ≥ 300 dpi; check at 100% zoom | Chuong | [ ] |
+| 17 | Export | File named `team#_poster.pdf` (with our team number) | Chuong | [ ] |
+| 18 | Send | Email PDF to the TA by **Wed Dec 9, 23:59** | Chuong | [ ] |
+| 19 | Send | Print for Mon Dec 14 | Chuong | [ ] |
 
 ## Proposed layout (A0 portrait, top to bottom)
+
+> **Superseded Dec 7** by the layout in `content_plan.md` (adds the K-selection section, uses `fig_model_comparison`, drops `fig_subject_flow` and the pooled time course). Kept below for reference.
 
 ```
 +-----------------------------------------------------------+

@@ -58,6 +58,33 @@ Sketch drawn to rough scale (1 line ≈ 3.3 cm of height; 50 characters ≈ 84 c
 ```
 Heights add up along the 118.9 cm edge: 10 + 15 + 24 + 24 + 36 + 9 ≈ 118 cm. Full-width figures are 78 cm wide (3 cm margins), half-width 38 cm. If it runs over, shrink section 4 first, then the robustness table.
 
+## Owners (proposed Dec 7; to confirm with the team)
+
+Each section has one owner, who writes the text and places the figure, and one reviewer, who checks every number against `results_summary.md`. Owners follow who built or reviewed the underlying work (`docs/TEAM_TASKS.md`).
+
+| Section | Owner | Reviewer | Why this owner |
+|---|---|---|---|
+| Title + one-line message | Minseo | All | Owns the novelty statement (P2.6, `novelty.md`) |
+| 1 Background & question | Minseo | Chuong | Literature check (P2.6) |
+| 2 Data & pipeline (schematic, one-line flow) | Seonwoo | Chuong | Worked on epochs and trial sequences (P2.3); Chuong checks that the pipeline is drawn correctly |
+| 3 Unsupervised: K selection | Chuong | Bohyeon | Built the templates and ran K-val.1/K-val.2; Bohyeon wrote the original Nov 22 separation code |
+| 4 Finding 1: E across tasks | Bohyeon | Minseo | Ran P4a; Bohyeon was the P4a statistics reviewer |
+| 5 Finding 2: conflict C (N2) + robustness table | Bohyeon | Seonwoo | Owns P2.4 and the robustness slide; Seonwoo made the conflict time courses (P2.3, P2.8) |
+| 6 Prediction | Chuong | Minseo | EEGNet reviewer and interpretation (P4b); Minseo did the Phase 3 design review and interpretation |
+| 7 Conclusion, limitations, future work | Minseo | All | `novelty.md` text |
+| 7 References | Minseo | Chuong | Only checked references; includes checking "Anjum et al., 2024" |
+| Layout, assembly, final number check, export, email to TA | Chuong | All (read-through) | Owns `poster_figures.py` and `results_summary.md` |
+
+Timeline (poster due Wed Dec 9, 23:59):
+
+| When | What |
+|---|---|
+| Tue Dec 8, 18:00 | Section texts and the pipeline schematic delivered to Chuong (owner), each already checked by its reviewer |
+| Tue Dec 8, 18:00 | Bohyeon: either a committed, reproducible group × window interaction (D12) or it stays off the poster |
+| Wed Dec 9, 12:00 | Chuong: assembled draft PDF shared |
+| Wed Dec 9, 18:00 | Full-team read-through done (checklist items 13–15) |
+| Wed Dec 9, before 23:59 | Chuong: export `team#_poster.pdf` and email it to the TA |
+
 ## Section contents
 
 ### Title
