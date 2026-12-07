@@ -20,43 +20,43 @@ Sketch drawn to rough scale (1 line ≈ 3.3 cm of height; 50 characters ≈ 84 c
 ```
 <------------------- 84.1 cm wide ------------------>
 +--------------------------------------------------+  ^
-| TITLE + one-line message                         |  |
-| names · team # · logos                   ~10 cm  |  |
+| TITLE + one-line message · names · team #  ~8 cm |  |
 +------------------------+-------------------------+  |
 | 1 BACKGROUND &         | 2 DATA & PIPELINE       |  |
-|   QUESTION             |   schematic with the    |  |
-|   3-4 bullets          |   K = 5 maps (A-E)      |  |
-|                        |   one-line flow ~15 cm  |  |
+|   QUESTION 3 bullets   |   schematic, 1-line flow|  |
+|                ~13 cm  |                 ~13 cm  |  |
 +------------------------+-------------------------+  |
 | 3 UNSUPERVISED: HOW MANY STATES?                 |  |
-|                                                  |  |
-|   fig_subset_stability            | K = 4-7      |  |
-|   (K = 4 4th map | K = 5 D, E)    | metric table |  |
-|                                   | + Zanesco E  |  |
-|                                          ~24 cm  |  |
-+--------------------------------------------------+  |
-| 4 FINDING 1: E across tasks, PD lower E          |  118.9 cm
-|                                                  |  tall
-|   fig_E_across_tasks (full width)                |  |
-|                                                  |  |
-|                                          ~24 cm  |  |
+| 3a fig_K_progression   | 3b embeddings, stacked  |  |
+|  15 subj K4: A B C D   |  K = 4: PCA UMAP t-SNE  |  |
+|     |  (E missing)     |   C (+ D), Central = E  |  |
+|  138 K4: A B C Central |  K = 5: PCA UMAP t-SNE  |  |
+|     |  (D merged in C) |   C and D separate      |  |
+|  139 K5: A B C D E     |                         |  |
+|                        |  caption (in-sample)    |  |
+|- - - - - - - - - - - - - - - - - - - - - - - - - |  |
+| 3c fig_subset_stability (scaled)  | 3 bullets:   |  |
+|    K = 4 4th map | K = 5 D, E     | why K = 5    |  |
+|                                          ~42 cm  |  |
++--------------------------------------------------+  118.9 cm
+| 4 FINDING 1: E across tasks, PD lower E          |  tall
+|   fig_E_across_tasks (full width, redrawn        |  |
+|   ~20 cm tall)                           ~20 cm  |  |
 +------------------------+-------------------------+  |
 | 5 FINDING 2:           | 6 PREDICTION:           |  |
-|   conflict C (N2)      |   association ≠         |  |
-|                        |   prediction            |  |
+|   conflict C (N2)      |   [M3 - M2 callout]     |  |
 |   fig_conflict_N2_     |                         |  |
-|   by_group             |   [M3 - M2 callout]     |  |
-|                        |                         |  |
-|                        |   fig_model_comparison  |  |
-|   robustness table     |   (MoCA | PD vs ctrl)   |  |
-|                        |                         |  |
-|                ~36 cm  |                 ~36 cm  |  |
+|   by_group             |   fig_model_comparison  |  |
+|                        |   (MoCA | PD vs ctrl)   |  |
+|   robustness table     |                         |  |
+|   (3 rows)     ~30 cm  |                 ~30 cm  |  |
 +------------------------+-------------------------+  |
-| 7 CONCLUSION | LIMITATIONS | FUTURE | REFERENCES |  |
-|                                           ~9 cm  |  |
+| 7 CONCLUSION | LIMITATIONS | FUTURE | REFS ~6 cm |  |
 +--------------------------------------------------+  v
 ```
-Heights add up along the 118.9 cm edge: 10 + 15 + 24 + 24 + 36 + 9 ≈ 118 cm. Full-width figures are 78 cm wide (3 cm margins), half-width 38 cm. If it runs over, shrink section 4 first, then the robustness table.
+Heights add up along the 118.9 cm edge: 8 + 13 + 42 + 20 + 30 + 6 ≈ 119 cm. Full-width figures are 78 cm wide (3 cm margins), half-width 38 cm. Section 3 grew from 24 to 42 cm (Dec 8: map progression and embeddings added), so the other sections were tightened: title 10 → 8, sections 1-2 15 → 13, Finding 1 24 → 20 (section height, incl. header and text; the figure itself is 78 × 14 cm, see `canva_plan.md`), sections 5-6 36 → 30 (robustness table cut to 3 rows), bottom 9 → 6.
+
+If it still runs over, cut in this order: (1) the K = 5 recovery panel of `fig_subset_stability` (keep the K = 4 panel; the progression figure already shows K = 5 recovering D and E); (2) the K = 4-7 metric table becomes one sentence; (3) the robustness table moves to the handout.
 
 ## Owners (proposed Dec 7; to confirm with the team)
 
@@ -68,9 +68,9 @@ Each section has one owner, who writes the text and places the figure, and one r
 | 1 Background & question | Minseo | Chuong | Literature check (P2.6) |
 | 2 Data & pipeline (schematic, one-line flow) | Seonwoo | Chuong | Worked on epochs and trial sequences (P2.3); Chuong checks that the pipeline is drawn correctly |
 | 3 Unsupervised: K selection | Chuong | Bohyeon | Built the templates and ran K-val.1/K-val.2; Bohyeon wrote the original Nov 22 separation code |
-| 4 Finding 1: E across tasks | Bohyeon | Minseo | Ran P4a; Bohyeon was the P4a statistics reviewer |
+| 4 Finding 1: E across tasks | Bohyeon | Minseo | P4a statistics reviewer; the A1–A6 storyline is the source of "PD higher B" |
 | 5 Finding 2: conflict C (N2) + robustness table | Bohyeon | Seonwoo | Owns P2.4 and the robustness slide; Seonwoo made the conflict time courses (P2.3, P2.8) |
-| 6 Prediction | Chuong | Minseo | EEGNet reviewer and interpretation (P4b); Minseo did the Phase 3 design review and interpretation |
+| 6 Prediction | Chuong | Minseo | Wrote and ran Phase 3, EEGNet (P4b) and the exploratory spectral / LaBraM runs; Minseo did the Phase 3 design review and interpretation |
 | 7 Conclusion, limitations, future work | Minseo | All | `novelty.md` text |
 | 7 References | Minseo | Chuong | Only checked references; includes checking "Anjum et al., 2024" |
 | Layout, assembly, final number check, export, email to TA | Chuong | All (read-through) | Owns `poster_figures.py` and `results_summary.md` |
@@ -103,17 +103,30 @@ Working title: **"Brain-state dynamics in Parkinson's disease track the disease,
 ### 3 Unsupervised learning: how many states? (requested component)
 Purpose: answer the professor's K = 4 vs K = 5 question honestly. Note for wording: this is **cluster validity + resampling stability**, not a hypothesis test, so it should not be called a "statistical test" on the poster.
 
-Message: *Cluster indices favour K = 4, but K = 4 is not reproducible: which map becomes its 4th state depends on the sample and the data source. K = 5 recovers the same five maps in every subset from n = 90.*
+Message: *With 4 states, two different brain states are forced to share a map, and which two depends on the sample: at 15 subjects E is missing, while in the full cohort D is merged into C. Only K = 5 keeps C, D and E apart, and it recovers the same five maps in every subset from n = 90. Cluster indices favour K = 4, but K = 4 would merge C, the state that carries the N2 conflict effect (Finding 2), with D.*
 
-Content:
-- Small table, K = 4–7: silhouette 0.642 / 0.500 / 0.403 / 0.366; GEV 54.8 / 56.8 / 58.4 / 59.3 % (`k_selection.csv`). State plainly that silhouette ranks K = 4 first.
-- Figure: **`fig_subset_stability`** (both panels).
-  - Left: at K = 4 the 4th map is E-like for shared maps from n = 90, but **D-like for Rest-only and Simon-only maps at full n**. So K = 4 either drops D (C absorbs it, |r| 0.83–0.88) or drops E.
-  - Right: at K = 5, D and E are recovered (median |r| ≥ 0.99, 100% of subsets with |r| ≥ 0.9) from n = 90.
-- Two supporting lines:
-  - E is not an artefact of our data: it matches the published K = 5 E of Zanesco 2020 (|r| = 0.868; next best 0.431).
-  - E matters: with E removed (A–D only), the PD effect moves into D and some results weaken (ablation). It is reported in the robustness table.
-- Not on the poster (Q&A handout): PCA/UMAP/t-SNE embeddings (`template_analysis/figures/`). They are in-sample and E has the lowest state silhouette (0.213), so a single embedding would invite over-reading.
+The section reads left to right, top to bottom: **3a** what happened (maps), **3b** what it looks like in map space (embeddings), **3c** proof that it is not a one-off (resampling).
+
+**3a: map progression, 15 subjects → full cohort K = 4 → K = 5** (new figure `fig_K_progression`, 38 × 18 cm; section 3 sizes trimmed Dec 8 so 3a/3b and 3c do not overlap in Canva)
+- Three rows of scalp maps, columns aligned so that each state sits under its counterpart (A, B, C, D/Central, E), polarity aligned to K = 5 (map polarity is arbitrary):
+  1. **Draft K = 4, 15 subjects** (10 PD / 5 control; `templates_K4_draft.fif`): A, B, C, **D**, and **no E** (draft D vs K5 E |r| = 0.278).
+  2. **Full-cohort K = 4, 138 subjects** (`templates_K4.fif`): A, B, C, **Central**. **D is merged into C** (K4 C vs K5 D |r| = 0.882); Central is E (vs K5 E 0.986).
+  3. **K = 5, 139 subjects** (`templates_K5.fif`): A, B, C, **D**, **E**. Both split states are back (draft D vs K5 D 0.988; K4 Central vs K5 E 0.986).
+- Each map is captioned with its |r| to the K = 5 map of its column (no arrows; Dec 8). Row titles give N only: the draft's 53.7% subject-mean GEV needs the raw recordings and was not recomputed (`results_summary.md`).
+- Make it from the three `.fif` files; the current `results/figures/chuong_templates_K4_draft.png`, `chuong_templates_K4.png` and `chuong_templates_K5.png` are screen-size, have unaligned polarity (C is flipped between K4 and K5) and can only be used as a mock-up.
+
+**3b: embeddings of the per-subject maps, K = 4 above K = 5** (Dec 8, Chuong's choice: the layout of the original `template_analysis/figures/template_K4_embedding.png` and `template_K5_embedding.png`, stacked; slot 38 × 16 cm)
+- Two rows (K = 4 on top, K = 5 below) × three projections (PCA, UMAP, t-SNE). What to see: at K = 4 the C cluster is the largest (241 maps) because it contains D; at K = 5 C and D are separate clusters.
+- The originals can only be a mock-up: their text is about 12 pt at this size, and their colours contradict the poster (K = 5 E red, D tan, C purple; K = 4 Central, which is E, in the tan K = 5 uses for D). The final version is redrawn in `scripts/poster_figures.py` with the same layout, the poster's state colours (K = 4 Central in E's purple, K = 4 C in C's green, labelled "C (+ D)") and ≥ 22 pt text. The PCA-only `fig_K_embedding` (Dec 8) is superseded.
+- Caption must say: in-sample (these are the maps the clustering was fit on), illustration only; UMAP and t-SNE distances are not meaningful; E has the lowest state silhouette (0.213).
+- The K = 4–7 metric table is dropped to make room (cut-order item 2). Its point goes into the "Why K = 5" box: silhouette ranks K = 4 first (0.642 vs 0.500 at K = 5).
+
+**3c: subset stability** (`fig_subset_stability`, regenerated at 55 × 16 cm), with 3 bullets beside it:
+- Left panel: at K = 4 the 4th map changes with the sample: D-like in 4 of 10 15-subject subsets (so the draft was not a fluke), E-like for shared maps from n = 90, and **D-like for Rest-only and Simon-only maps at full n**. K = 4 always drops either D (C absorbs it, |r| 0.83–0.88) or E.
+- Right panel: at K = 5, D and E are recovered (median |r| ≥ 0.99, 100% of subsets with |r| ≥ 0.9) from n = 90.
+- Supporting lines: E matches the published K = 5 E of Zanesco 2020 (|r| = 0.868; next best 0.431); with E removed (A–D only) the PD effect moves into D (robustness table).
+
+**Numbers check.** `scripts/poster_figures.py` refuses numbers that are not in `results_summary.md`. Before the two new figures can be drawn, add to `results_summary.md` → K validation: the draft fit (15 subjects, 10 PD / 5 control, GEV 53.7%) and draft-vs-K4/K5 template |r| (only draft D vs K5 D/E is there now), recomputed from the `.fif` files, not copied from `PROGRESS.md`.
 
 ### 4 Finding 1: state E across tasks
 Figure: `fig_E_across_tasks`. Text:
@@ -131,11 +144,11 @@ Robustness table (one row each, "holds / partly"), under the figure:
 
 | Check | Result |
 |---|---|
-| Permutation inference (Freedman–Lane, max-T) | N2 ΔC holds (p_FWER 0.004) |
 | Without state E (A–D templates) | N2 ΔC holds (+2.43 pp, p_FWER 0.0024); PD effect moves to D |
 | Blink-cleaned / blink-excluded | E increase, PD lower E and N2 ΔC hold; C decrease weakens |
 | Alpha + aperiodic adjustment (P2.8) | N2 ΔC (q 0.0068) and Rest E (q 0.0081) hold |
-| K = 4 | Finding 1 same direction |
+
+(Cut to 3 rows on Dec 8 for space. The permutation row is already in the Finding 2 text, and "K = 4: Finding 1 same direction" goes into the Finding 1 text.)
 
 ### 6 Prediction: association ≠ prediction (requested component)
 Two parts:
@@ -158,12 +171,14 @@ Using `fig_model_comparison` plus a callout instead of the full `fig_prediction`
 - P2.2 probability dependence, P2.3 C↔E transitions (null), P2.5 behavior links, recovery pilot: they support the story but are not needed to make it.
 - Pooled conflict time course: its clusters lie outside the N2 window and would need explaining.
 - Group × window interaction (p_perm 0.0007): **not committed** (D12), so it stays off until it is.
-- Template embeddings (PCA/UMAP/t-SNE), K = 6–7 details.
+- K = 6–7 details; the K = 4–7 metric table (one sentence in the "Why K = 5" box instead).
 - `fig_subject_flow` as a figure (replaced by the one-line flow).
 
 ## Open items before Dec 9
 - [ ] Pipeline schematic (section 2) does not exist yet.
-- [ ] Metric table for section 3 (from `k_selection.csv`).
+- [ ] Redraw the stacked K = 4 / K = 5 embeddings (PCA, UMAP, t-SNE) at 38 × 16 cm in the poster style (replaces `fig_K_embedding`).
+- [x] Chuong: add the draft-template numbers to `results_summary.md` (section 3, "Numbers check"), then make `fig_K_progression` (3a) and `fig_K_embedding` (3b) in `scripts/poster_figures.py`, in the print style (Okabe-Ito state colours, ≥ 22 pt text, vector + 300 dpi) and with the number check. **Done Dec 8** (`scripts/poster_figures.py`; all ten figures pass the number check).
+- [x] Regenerate the existing figures at the sizes in `canva_plan.md` §3 (final sizes fitted to the built Canva skeleton, Dec 8: `fig_K_progression` 38 × 18, `fig_K_embedding` 38 × 12, `fig_subset_stability` 55 × 16, `fig_E_across_tasks` 78 × 14, `fig_conflict_N2_by_group` 38 × 14, `fig_model_comparison` 38 × 18.5). **Done Dec 8** (`scripts/poster_figures.py`; all ten figures pass the number check).
 - [ ] References list (Minseo).
 - [ ] Team number for `team#_poster.pdf`.
 - [ ] `talk_script.md` cites "Anjum et al., 2024": check that reference before it goes on the poster.

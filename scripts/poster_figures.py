@@ -49,6 +49,8 @@ F_FOUND = ROOT / "results/exploratory/foundation_probe.csv"      # exploratory (
 # ------------------------------------------------------------------ physical size and style
 CM = 1 / 2.54
 FULL_W, HALF_W = 78 * CM, 38 * CM            # 30.7 in, 15.0 in
+# Final heights on the poster (Canva layout, Dec 8; poster/content_plan.md): figures are drawn at the size they are printed
+SUBSET_W = 55 * CM                           # fig_subset_stability sits next to the "Why K = 5" box
 PT = dict(label=28, tick=24, title=32, annot=22, line=3.0)
 
 # One palette everywhere (Okabe-Ito, colorblind-safe). Groups and states never share a color.
@@ -235,9 +237,9 @@ def fig_subject_flow():
 def fig_E_across_tasks():
     d = pd.read_csv(F_P4A)
     ck = Checker("fig_E_across_tasks")
-    tests = [("task_minus_rest", "Task − Rest coverage (pp)", "Task − Rest difference"),
-             ("pd_minus_control", "PD − control coverage (pp)", "PD − control (age + sex adjusted)")]
-    fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 11.5), sharey=False)
+    tests = [("task_minus_rest", "Task − Rest (pp)", "Task − Rest coverage"),
+             ("pd_minus_control", "PD − control (pp)", "PD − control coverage (age + sex adjusted)")]
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 14 * CM), sharey=False)
     off = {"Simon": -0.24, "Oddball": 0.0, "IntervalTiming": 0.24}
     n_task = {}
     for ax, (test, ylab, title) in zip(axes, tests):
@@ -260,15 +262,15 @@ def fig_E_across_tasks():
         ax.set_xticks(range(5), list("ABCDE"))
         for t, s in zip(ax.get_xticklabels(), "ABCDE"):
             t.set_color(STATE[s]); t.set_fontweight("bold"); t.set_fontsize(PT["tick"] + 6)
-        ax.set_xlim(-0.6, 4.6); ax.set_xlabel("Microstate"); ax.set_ylabel(ylab)
-        ax.set_title(title, pad=18)
+        ax.set_xlim(-0.6, 4.6); ax.set_ylabel(ylab)
+        ax.set_title(title, pad=12)
     handles = [Line2D([], [], marker=TASK_MARKER[t], ls="none", ms=19, mew=3.5, mec="0.2", mfc="0.2",
                       label=f"{TASK_NAME[t]} (N = {ck.add('f1', str(n_task[t]), t + ' N')})") for t in TASK_MARKER]
     handles += [Line2D([], [], marker="o", ls="none", ms=19, mew=3.5, mec="0.2", mfc="0.2", label="filled: q < 0.05"),
                 Line2D([], [], marker="o", ls="none", ms=19, mew=3.5, mec="0.2", mfc="white", label="hollow: q ≥ 0.05")]
     fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=PT["annot"] + 2,
                bbox_to_anchor=(0.5, 0.0), handletextpad=0.3, columnspacing=1.6)
-    fig.subplots_adjust(left=0.07, right=0.99, top=0.9, bottom=0.2, wspace=0.18)
+    fig.subplots_adjust(left=0.065, right=0.99, top=0.88, bottom=0.25, wspace=0.16)
     ck.run()
     save(fig, "fig_E_across_tasks", FULL_W)
 
@@ -286,36 +288,37 @@ def fig_conflict_N2_by_group():
     ck = Checker("fig_conflict_N2_by_group")
     sf = p24[(p24.analysis == "sign_flip") & (p24.window == "n2") & (p24.feature == "delta_C")].set_index("group")
 
-    fig, ax = plt.subplots(figsize=(HALF_W, 13.5))
+    # Horizontal layout (Dec 8): the poster slot is 38 x 14 cm, too short for a vertical strip plot
+    fig, ax = plt.subplots(figsize=(HALF_W, 14 * CM))
     rng = np.random.default_rng(0)      # jitter only
-    for xi, g in enumerate(["Control", "PD"]):
-        x = c.loc[c.group == g, "dC"].to_numpy(); n = len(x)
+    ypos = {"Control": 1.0, "PD": 0.0}
+    for g in ["Control", "PD"]:
+        x = c.loc[c.group == g, "dC"].to_numpy(); n = len(x); y0 = ypos[g]
         m = x.mean(); h = stats.t.ppf(0.975, n - 1) * x.std(ddof=1) / np.sqrt(n)
         assert np.isclose(m, sf.loc[g, "estimate"] * 100), (g, m)       # same mean as the committed P2.4 file
-        ax.scatter(xi + rng.uniform(-0.14, 0.14, n), x, s=110, color=GROUP[g], alpha=0.45, lw=0, zorder=2)
-        ax.errorbar(xi + 0.36, m, yerr=h, fmt="o", color="0.1", mfc=GROUP[g], mec="0.1", ms=24, mew=3,
-                    elinewidth=PT["line"] + 1, capsize=12, capthick=PT["line"] + 1, zorder=4)
-        ax.text(xi + 0.36, m + h + 0.7, f"{ck.add('f2', fmt(m), g + ' mean')} pp\n[{ck.add('f2', fmt(m - h), g + ' CI low')}, "
-                f"{ck.add('f2', fmt(m + h), g + ' CI high')}]", va="bottom", ha="center", fontsize=PT["annot"], zorder=5,
-                bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.9))
+        ax.scatter(x, y0 + 0.1 + rng.uniform(-0.12, 0.12, n), s=70, color=GROUP[g], alpha=0.45, lw=0, zorder=2)
+        ax.errorbar(m, y0 - 0.25, xerr=h, fmt="o", color="0.1", mfc=GROUP[g], mec="0.1", ms=20, mew=3,
+                    elinewidth=PT["line"] + 1, capsize=10, capthick=PT["line"] + 1, zorder=4)
+        ax.text(m + h + 0.6, y0 - 0.25, f"{ck.add('f2', fmt(m), g + ' mean')} pp [{ck.add('f2', fmt(m - h), g + ' CI low')}, "
+                f"{ck.add('f2', fmt(m + h), g + ' CI high')}]", va="center", ha="left", fontsize=PT["annot"], zorder=5,
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.9))
         ck.add("f2", str(n), g + " n")
-    ax.axhline(0, color=GREY, lw=2)
-    ax.set_xticks([0, 1], [f"Control\n(n = {(c.group == 'Control').sum()})", f"PD\n(n = {(c.group == 'PD').sum()})"])
-    for t, g in zip(ax.get_xticklabels(), ["Control", "PD"]):
+    ax.axvline(0, color=GREY, lw=2)
+    ax.set_yticks([ypos["Control"], ypos["PD"]],
+                  [f"Control\n(n = {(c.group == 'Control').sum()})", f"PD\n(n = {(c.group == 'PD').sum()})"])
+    for t, g in zip(ax.get_yticklabels(), ["Control", "PD"]):
         t.set_color(GROUP[g]); t.set_fontweight("bold")
-    ax.set_xlim(-0.35, 1.7)
-    ax.set_ylabel("Conflict effect on C, N2 window\nincongruent − congruent (pp)")
-    ylo, yhi = ax.get_ylim(); ax.set_ylim(ylo, yhi + (yhi - ylo) * 0.22)
-    y = yhi + (yhi - ylo) * 0.06
-    ax.plot([0, 0, 1, 1], [y - 0.8, y, y, y - 0.8], color="0.1", lw=PT["line"])
-    ax.text(0.5, y + 0.6, f"PD − control: {ck.add('f2', fmt(r.estimate * 100), 'group diff')} pp,  "
-            f"p_FWER = {ck.add('f2', f'{r.p_fwer_maxstat:.3f}', 'p_FWER')}",
-            ha="center", va="bottom", fontsize=PT["annot"] + 2, fontweight="bold")
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(-0.5, 1.35)
+    ax.set_xlabel("Conflict effect on C in N2 (pp)")
+    ax.set_title(f"PD − control: {ck.add('f2', fmt(r.estimate * 100), 'group diff')} pp,  "
+                 f"p_FWER = {ck.add('f2', f'{r.p_fwer_maxstat:.3f}', 'p_FWER')}", loc="left", fontsize=PT["annot"] + 6, pad=10)
     assert round(r.p_fwer_maxstat, 3) == 0.004, r.p_fwer_maxstat
-    fig.text(0.58, 0.015, "N2 = 200–350 ms after the cue; dots = people;\nlarge marker = group mean ± 95% CI; age + sex adjusted test",
-             ha="center", va="bottom", fontsize=PT["annot"], color=GREY)
+    fig.text(0.02, 0.015, "Incongruent − congruent, 200–350 ms after the cue; dots = people;\n"
+             "marker = group mean ± 95% CI; test adjusted for age + sex",
+             ha="left", va="bottom", fontsize=PT["annot"], color=GREY)
     # Interaction p (group x window) is not plotted: not committed (results_summary.md D12).
-    fig.subplots_adjust(left=0.2, right=0.97, top=0.97, bottom=0.17)
+    fig.subplots_adjust(left=0.2, right=0.98, top=0.88, bottom=0.36)
     ck.run()
     save(fig, "fig_conflict_N2_by_group", HALF_W)
 
@@ -456,12 +459,12 @@ def _model_comparison_legend(fig, y):
 
 def fig_model_comparison():
     ck = Checker("fig_model_comparison")
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(HALF_W, 11.0))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(HALF_W, 18.5 * CM))
     _model_comparison(a1, a2, ck)
     _model_comparison_legend(fig, 0.0)
-    fig.text(0.55, 0.15, f"Repeat-1 AUC, N = {ck.add('expl', '135', 'N')}; Spectral: 20-repeat averaged, "
+    fig.text(0.55, 0.165, f"Repeat-1 AUC, N = {ck.add('expl', '135', 'N')}; Spectral: 20-repeat averaged, "
              f"n = {ck.add('expl', '110', 'spectral n')} (P2.8 QC)", ha="center", fontsize=PT["annot"], color=GREY)
-    fig.subplots_adjust(left=0.24, right=0.97, top=0.92, bottom=0.27, wspace=0.08)
+    fig.subplots_adjust(left=0.24, right=0.97, top=0.92, bottom=0.35, wspace=0.08)
     ck.run()
     save(fig, "fig_model_comparison", HALF_W)
 
@@ -475,7 +478,7 @@ def fig_subset_stability():
     xs = [15, 30, 60, 90, 120, 138]
     src = [("shared", "Shared Rest + Simon", "-", "o"), ("rest", "Rest-only", (0, (5, 3)), "s"),
            ("simon", "Simon-only", (0, (1.5, 2.5)), "^")]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(FULL_W, 30 * CM), gridspec_kw={"wspace": 0.34})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(SUBSET_W, 16 * CM), gridspec_kw={"wspace": 0.42})
 
     # left: K = 4, share of subsets whose 4th map is E/Central-like (D-like = 100 - this)
     for key, lab, ls, mk in src:
@@ -486,13 +489,11 @@ def fig_subset_stability():
         a1.plot(xs, y, ls=ls, marker=mk, color="0.1", ms=20, mfc="white" if key != "shared" else "0.1", mew=3,
                 lw=PT["line"] + 1, label=lab)
     a1.set_ylim(-5, 105); a1.set_yticks([0, 25, 50, 75, 100])
-    a1.set_ylabel("4th map E/Central-like (% of subsets)")
+    a1.set_ylabel("E-like (% of subsets)")
     sec = a1.secondary_yaxis("right", functions=(lambda y: 100 - y, lambda y: 100 - y))
-    sec.set_ylabel("4th map D-like (% of subsets)", fontsize=PT["label"]); sec.tick_params(labelsize=PT["tick"])
+    sec.set_ylabel("D-like (%)", fontsize=PT["label"]); sec.tick_params(labelsize=PT["tick"])
     sec.set_yticks([0, 25, 50, 75, 100])
-    a1.set_title("K = 4: which map is the 4th?", pad=16, loc="left")
-    a1.legend(loc="lower left", bbox_to_anchor=(0.0, 1.06), ncol=3, frameon=False, fontsize=PT["annot"],
-              handlelength=3.2, columnspacing=1.2)
+    a1.set_title("K = 4: which map is the 4th?", pad=12, loc="left")
 
     # right: K = 5, recovery |r| of D and E (median; band = IQR for shared maps)
     for key, lab, ls, mk in src:
@@ -511,27 +512,146 @@ def fig_subset_stability():
     a2.axhline(0.9, color=GREY, lw=2, ls=(0, (4, 3)))
     a2.text(75, 0.902, "|r| = 0.9", ha="left", va="bottom", fontsize=PT["annot"], color=GREY)
     a2.set_ylim(0.84, 1.006)
-    a2.set_ylabel("|r| with official K5 map (median)")
-    a2.set_title("K = 5: recovery of D and E", pad=16, loc="left")
-    a2.legend(handles=[Patch(color=STATE[st], label=f"State {st}") for st in ("D", "E")] +
-              [Line2D([], [], color="0.1", ls=ls, marker=mk, ms=16, mfc="white" if key != "shared" else "0.1", mew=3,
-                      lw=PT["line"], label=lab) for key, lab, ls, mk in src],
-              loc="lower right", frameon=False, fontsize=PT["annot"], handlelength=3.2)
+    a2.set_ylabel("median |r| with K5")
+    a2.set_title("K = 5: recovery of D and E", pad=12, loc="left")
+    a2.legend(handles=[Patch(color=STATE[st], label=f"State {st}") for st in ("D", "E")],
+              loc="lower right", frameon=False, fontsize=PT["annot"])
+    # one legend for the three data sources, below both panels
+    fig.legend(handles=[Line2D([], [], color="0.1", ls=ls, marker=mk, ms=16, mfc="white" if key != "shared" else "0.1",
+                               mew=3, lw=PT["line"], label=lab) for key, lab, ls, mk in src],
+               loc="lower center", bbox_to_anchor=(0.5, 0.075), ncol=3, frameon=False, fontsize=PT["annot"],
+               handlelength=3.2, columnspacing=2.0)
 
     for ax in (a1, a2):
         ax.set_xticks(xs, ["15", "30", "60", "90", "120", "all"])
         ax.set_xlim(8, 145)
         ax.set_xlabel("Subjects per subset (n)")
-    fig.text(0.075, 0.035, f"10 group-stratified subsets per n ({ck.add('kval', '1', 'one fit at all')} fit at n = all: "
+    fig.text(0.5, 0.005, f"10 group-stratified subsets per n ({ck.add('kval', '1', 'one fit at all')} fit at n = all: "
             f"K4 {ck.add('kval', '138', 'K4 all')}, K5 {ck.add('kval', '139', 'K5 all')}); band = IQR (shared maps)",
-            va="bottom", fontsize=PT["annot"], color=GREY)
-    fig.subplots_adjust(left=0.075, right=0.985, top=0.80, bottom=0.2)
+            ha="center", va="bottom", fontsize=PT["annot"], color=GREY)
+    fig.subplots_adjust(left=0.085, right=0.985, top=0.9, bottom=0.37)
     ck.run()
-    save(fig, "fig_subset_stability", FULL_W)
+    save(fig, "fig_subset_stability", SUBSET_W)
+
+
+# ================================================================== h. K progression: draft K4 (15) -> full K4 -> K5
+def _templates(name):
+    """Group templates (unit norm) and state names from results/templates/templates_<name>.fif."""
+    from pycrostates.io import read_cluster
+    m = read_cluster(ROOT / "results" / "templates" / f"templates_{name}.fif")
+    T = np.asarray(m.cluster_centers_, float)
+    return m, T / np.linalg.norm(T, axis=1, keepdims=True), list(m.cluster_names)
+
+
+def fig_K_progression():
+    """Three rows of maps in the K = 5 columns A-E: the 15-subject draft K = 4 has no E, the full-cohort
+    K = 4 merges D into C, K = 5 has both. |r| = absolute spatial correlation with the K = 5 map of the column."""
+    import mne
+    from matplotlib.patches import Circle
+    mne.set_log_level("ERROR")
+    ck = Checker("fig_K_progression")
+    m5, T5, n5 = _templates("K5")
+    assert n5 == list("ABCDE"), n5
+    rows = [("K4_draft", {"A": "A", "B": "B", "C": "C", "D": "D"}, "15", "Draft fit\n(15 people)\nK = 4"),
+            ("K4", {"A": "A", "B": "B", "C": "C", "Central": "E"}, "138", "All people\n(138)\nK = 4"),
+            ("K5", {s: s for s in "ABCDE"}, "139", "All people\n(139)\nK = 5")]
+
+    fig = plt.figure(figsize=(HALF_W, 18 * CM))
+    gs = fig.add_gridspec(3, 6, width_ratios=[1.25, 1, 1, 1, 1, 1], left=0.005, right=0.995, top=0.9, bottom=0.11,
+                          hspace=0.62, wspace=0.1)
+    for j, st in enumerate("ABCDE"):     # column headers = K = 5 states
+        x = gs[0, j + 1].get_position(fig)
+        fig.text((x.x0 + x.x1) / 2, 0.945, st, ha="center", va="center", fontsize=PT["title"] + 8,
+                 fontweight="bold", color=STATE[st])
+    for i, (name, col, n_subj, label) in enumerate(rows):
+        m, T, names = _templates(name)
+        assert m.info["ch_names"] == m5.info["ch_names"]
+        R = np.abs(T @ T5.T)
+        lab = fig.add_subplot(gs[i, 0]); lab.axis("off")
+        ck.add("kval", n_subj, f"{name} subjects")
+        lab.text(0.0, 0.5, label, ha="left", va="center", fontsize=PT["tick"], fontweight="bold", linespacing=1.15)
+        for j, st in enumerate("ABCDE"):
+            ax = fig.add_subplot(gs[i, j + 1])
+            here = [n for n, c in col.items() if c == st]
+            if not here:                 # empty cell: the state this fit does not have
+                ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.set_aspect("equal"); ax.axis("off")
+                ax.add_patch(Circle((0.5, 0.5), 0.45, fill=False, ls=(0, (4, 3)), ec="0.6", lw=2.5))
+                if st == "E":            # draft: no E; best draft match for K5 E
+                    best = names[int(R[:, 4].argmax())]
+                    v = ck.add("kval", f"{R[:, 4].max():.3f}", "draft best match for E")
+                    txt, cap = "no E", f"best: {best} {v}"
+                else:                    # full K4: no D, it is inside C
+                    v = ck.add("kval", f"{R[names.index('C'), 3]:.3f}", "K4 C vs K5 D")
+                    txt, cap = "no D", f"inside C ({v})"
+                ax.text(0.5, 0.5, txt, ha="center", va="center", fontsize=PT["annot"] + 4, color="0.3", fontweight="bold")
+                ax.text(0.5, -0.06, cap, transform=ax.transAxes, ha="center", va="top", fontsize=PT["annot"], color="0.25")
+                continue
+            k = names.index(here[0]); jj = "ABCDE".index(st)
+            assert R[k].argmax() == jj, (name, here[0], R[k])       # the map is in the column it best matches
+            mp = T[k] * np.sign(T[k] @ T5[jj])                       # polarity aligned to K = 5 (polarity is arbitrary)
+            v = np.abs(mp).max()
+            mne.viz.plot_topomap(mp, m5.info, axes=ax, show=False, cmap="RdBu_r", vlim=(-v, v), contours=4,
+                                 sensors=False, outlines="head", sphere="auto")
+            for ln in ax.lines:
+                ln.set_linewidth(2.2)
+            if name == "K5":
+                continue
+            cap = ck.add("kval", f"{R[k, jj]:.3f}", f"{name} {here[0]} vs K5 {st}")
+            if here[0] == "Central":
+                cap = f"Central {cap}"
+            if name == "K4" and here[0] == "C":
+                cap = f"{cap}; D " + ck.add("kval", f"{R[k, 3]:.3f}", "K4 C vs K5 D")
+            ax.text(0.5, -0.06, cap, transform=ax.transAxes, ha="center", va="top", fontsize=PT["annot"],
+                    color="0.25", fontweight="bold" if st in ("C", "D", "E") else "normal")
+    fig.text(0.005, 0.005, "Numbers: |r| with the K = 5 map of the same column. Polarity aligned to K = 5.",
+             ha="left", va="bottom", fontsize=PT["annot"], color=GREY)
+    ck.run()
+    save(fig, "fig_K_progression", HALF_W)
+
+
+# ================================================================== i. K embedding: PCA of the per-subject maps, K4 | K5
+def fig_K_embedding():
+    """PCA of the per-subject maps the group clustering was fit on (in-sample), K = 4 next to K = 5.
+    Maps, label matching and polarity alignment from template_analysis/code/template_cluster_separation.py."""
+    import importlib.util
+    from sklearn.decomposition import PCA
+    spec = importlib.util.spec_from_file_location("tcs", ROOT / "template_analysis/code/template_cluster_separation.py")
+    tcs = importlib.util.module_from_spec(spec); spec.loader.exec_module(tcs)
+    ck = Checker("fig_K_embedding")
+    fig, axes = plt.subplots(1, 2, figsize=(HALF_W, 12 * CM))
+    show = {"Central": "Central\n(= E)", "C4": "C (+ D)"}
+    rng = np.random.default_rng(0)       # draw order only
+    for ax, k in zip(axes, (4, 5)):
+        with np.errstate(all="ignore"):
+            X, lab, T, names, _ = tcs.load_k(k)
+            pca = PCA(n_components=2, random_state=tcs.SEED).fit(X)
+            Z, ev = pca.transform(X), pca.explained_variance_ratio_ * 100
+        cen = lambda st: Z[lab == names.index(st)].mean(0)
+        if cen("C")[0] < 0: Z[:, 0] *= -1        # PCA signs are arbitrary: C to the right, A to the top in both panels
+        if cen("A")[1] < 0: Z[:, 1] *= -1
+        order = rng.permutation(len(lab))
+        cols = np.array([STATE["E" if names[i] == "Central" else names[i]] for i in lab])
+        ax.scatter(Z[order, 0], Z[order, 1], s=26, c=cols[order], alpha=0.6, lw=0)
+        for i, st in enumerate(names):
+            ck.add("kval", str(int((lab == i).sum())), f"K{k} {st} maps")
+            c = np.median(Z[lab == i], axis=0)
+            txt = show["C4"] if (k == 4 and st == "C") else show.get(st, st)
+            ax.text(*c, txt, ha="center", va="center", fontsize=PT["annot"] + 4, fontweight="bold",
+                    color=STATE["E" if st == "Central" else st], linespacing=1.0,
+                    bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.85))
+        ax.set_title(f"K = {k} ({ck.add('kval', str(len(lab)), f'K{k} maps')} maps)", loc="left", pad=10,
+                     fontsize=PT["title"] - 4)
+        ax.set_xlabel(f"PC1 ({ck.add('kval', f'{ev[0]:.1f}', f'K{k} PC1')}%)")
+        ax.set_ylabel(f"PC2 ({ck.add('kval', f'{ev[1]:.1f}', f'K{k} PC2')}%)")
+        ax.set_xticks([]); ax.set_yticks([])
+    fig.subplots_adjust(left=0.07, right=0.99, top=0.87, bottom=0.16, wspace=0.14)
+    ck.run()
+    save(fig, "fig_K_embedding", HALF_W)
 
 
 FIGURES = [fig_templates, fig_subject_flow, fig_E_across_tasks, fig_conflict_N2_by_group,
-           fig_conflict_timecourse_pooled, fig_prediction, fig_model_comparison, fig_subset_stability]
+           fig_conflict_timecourse_pooled, fig_prediction, fig_model_comparison, fig_subset_stability,
+           fig_K_progression, fig_K_embedding]
 
 if __name__ == "__main__":
     # optional: figure names to make only those, e.g. `poster_figures.py fig_subset_stability`

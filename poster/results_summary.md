@@ -231,6 +231,57 @@ Source: `template_analysis/results/` (`245f2d2`; script `template_analysis/code/
 - Template–template |r| (`template_K4_vs_K5_template_distance.csv`): K4 Central vs K5 E 0.986, and K4 Central vs K5 D 0.409.
 - Nearest K5 state to D is C, at a template distance of 0.204 (`template_K4_K5_nearest_state.csv`).
 
+### Map progression: draft K = 4 (15 subjects) → full-cohort K = 4 → K = 5
+
+Added Dec 8 for the poster (`fig_K_progression`). Computed by `scripts/poster_figures.py` from the saved templates (`results/templates/templates_K4_draft.fif`, `templates_K4.fif`, `templates_K5.fif`, `36aea78`); no refit. |r| = absolute spatial correlation of the group templates, 64 channels (centred and uncentred agree to 4 decimals).
+
+- **Draft fit:** 15 subjects (10 PD / 5 control; `src.microstates.draft_subjects`, sub-P048 replaced by sub-P009), Rest + Simon, K = 4; 60 per-subject maps. Labels A–D were assigned by eye on Oct 22.
+- **Full cohort:** K = 4 on 138 subjects (552 maps), K = 5 on 139 subjects (695 maps).
+
+Draft K = 4 (rows) vs K = 5 (columns):
+
+| | A | B | C | D | E |
+|---|---|---|---|---|---|
+| Draft A | 0.993 | 0.375 | 0.561 | 0.414 | 0.004 |
+| Draft B | 0.512 | 0.969 | 0.373 | 0.530 | 0.018 |
+| Draft C | 0.548 | 0.520 | 0.986 | 0.700 | 0.474 |
+| Draft D | 0.259 | 0.665 | 0.761 | 0.988 | 0.278 |
+
+Full-cohort K = 4 (rows) vs K = 5 (columns):
+
+| | A | B | C | D | E |
+|---|---|---|---|---|---|
+| K4 A | 0.999 | 0.356 | 0.590 | 0.407 | 0.065 |
+| K4 B | 0.405 | 0.996 | 0.493 | 0.610 | 0.081 |
+| K4 C | 0.504 | 0.605 | 0.986 | 0.882 | 0.204 |
+| K4 Central | 0.045 | 0.044 | 0.195 | 0.409 | 0.986 |
+
+Draft K = 4 (rows) vs full-cohort K = 4 (columns):
+
+| | A | B | C | Central |
+|---|---|---|---|---|
+| Draft A | 0.995 | 0.393 | 0.506 | 0.043 |
+| Draft B | 0.485 | 0.980 | 0.469 | 0.083 |
+| Draft C | 0.559 | 0.474 | 0.951 | 0.338 |
+| Draft D | 0.297 | 0.685 | 0.857 | 0.422 |
+
+**Reading:**
+- The draft has no E: the best draft match for K5 E is C at 0.474.
+- The full-cohort K = 4 has no D: K4 C covers both K5 C (0.986) and K5 D (0.882), and draft D's best full-cohort K = 4 match is C (0.857).
+- K = 5 contains both: draft D → K5 D 0.988; K4 Central → K5 E 0.986.
+- The subject-mean template GEV of the draft (53.7%, `PROGRESS.md`) needs the raw recordings and was not recomputed. It is not drawn.
+
+### Embedding of the per-subject maps (PCA)
+
+Added Dec 8 for the poster (`fig_K_embedding`). Same maps, label matching and polarity alignment as `template_analysis/code/template_cluster_separation.py` (`load_k`), PCA with 2 components (seed 42). In-sample: these are the maps the group clustering was fit on.
+
+| K | Maps | PC1 / PC2 variance | Maps per state |
+|---|---|---|---|
+| 4 | 552 | 46.4% / 27.7% | A 137, B 116, C 241, Central 58 |
+| 5 | 695 | 49.5% / 20.5% | A 162, B 152, C 200, D 115, E 66 |
+
+Values equal the Nov 22 figures (`template_analysis/figures/template_K{4,5}_embedding.png`).
+
 ### Subset stability (15 → all subjects)
 
 Source: `results/k_validation/subset_stability.csv` (one row per fit) and `subset_stability_summary.csv` (commit `e154ef4`; script `scripts/k_validation_subset_stability.py`, 306 fits, 14 s).
