@@ -282,6 +282,37 @@ phase4:
     comparison: "repeat 1 next to EEG_LogReg and M0-M3 (MoCA target, Phase 3 rows, not refitted); PD vs control next to EEG_LogReg refitted with target = diagnosis (M0-M3 contain group); delta AUC EEGNet - EEG_LogReg with a paired bootstrap CI"
     seed: "random_seed for torch, numpy, the validation split and data order"
     device: "MPS (Apple GPU), CPU fallback"
+  eegnet_v2:                              # Dec 9, set BEFORE any v2 training, after docs/diagnostics/moca_failure.md
+    reason: "v1: best epoch = 1 in 10 / 10 runs; for MoCA the validation loss at that checkpoint was above ln 2 in 5 / 5 folds (subjects memorised within the first epoch, ~430 steps, before the first validation check)"
+    inherits: "everything in phase4.eegnet (data, subjects, architecture, max-norm, optimizer, learning rate, batch size, class-weighted cross-entropy, validation split, z-scoring, subject prediction, metrics, seed, device) EXCEPT the keys below"
+    model:
+      dropout: 0.5                        # Lawhern et al. 2018 cross-subject default (v1: 0.25)
+    folds:
+      moca: "repeat 1 of results/features/phase3_folds.csv (unchanged; stratified on MoCA)"
+      diagnosis: "repeat 1 of results/features/phase3_folds_pd.csv (stratified on diagnosis; evaluation_v2)"
+    sampling: "subject-balanced: every epoch each fitting subject contributes min(32, its kept trials), drawn at random without replacement (new draw each epoch, numpy Generator seeded with random_seed); pooled, shuffled, batches of 64"
+    class_weights: "n / (2 * n_class) over one epoch's subject-balanced sample, i.e. each fitting subject counted min(32, n_trials) times"
+    validation:
+      loss: "class-weighted cross-entropy (fitting weights) over all kept trials of the validation subjects, as v1"
+      schedule: "at step 0 (untrained model) and after every 50 optimisation steps"
+      checkpoint: "lowest validation loss over all evaluations; step 0 allowed and reported if chosen"
+      early_stopping: "patience 10 evaluations (500 steps)"
+      max_epochs: 100
+    sanity_check: "fold 1, both targets (MoCA folds as above; diagnosis folds as above), BEFORE the full run: report the best step, its validation loss against ln 2 = 0.693, and the validation curve. Pass for diagnosis only if the best validation loss < 0.693; otherwise stop and report. No test-subject predictions in the sanity check"
+    outputs: "files with a _v2 suffix; v1 files are never overwritten"
+
+# -------------------------------------------------------------
+# 6e. Evaluation v2 (Dec 9, set BEFORE any v2 fold or model, after
+#     docs/diagnostics/moca_failure.md). Committed v1 results stay as they are
+# -------------------------------------------------------------
+evaluation_v2:
+  reason: "pooled out-of-fold AUC is biased down when test folds differ in class balance (diagnosis on MoCA-stratified folds: PD fraction 0.44-0.89 per fold; 135 folds restricted to the spectral QC 110 or to PD only); e.g. EEG_LogReg PD at C = 0.001: pooled repeat-averaged AUC 0.29 vs mean within-fold AUC 0.71"
+  scheme: "RepeatedStratifiedKFold(n_splits = 5, n_repeats = 20, random_state = random_seed), stratified on the model's target, over exactly the subjects of the analysis; columns subject_id, repeat (1-20), fold (1-5); no labels in the file"
+  moca_135: "results/features/phase3_folds.csv, unchanged (already stratified on MoCA < 26)"
+  diagnosis_135: "results/features/phase3_folds_pd.csv: the 135 Phase 3 subjects stratified on diagnosis (PD = 1). Used by every PD-vs-control model from now on"
+  subsets: "re-stratify inside the subset on the target (never restrict the 135 folds): results/features/folds_<subset>_<target>.csv; defined now: spectral_qc_moca and spectral_qc_diagnosis (the 110 Phase 3 subjects passing P2.8 rest_analysis_qc_pass), within_pd_moca (the 88 PD of the 135)"
+  metrics: "src/evaluation.py, one shared helper: pooled out-of-fold AUC (per repeat; repeat 1 with a 95% percentile CI from 2000 subject bootstrap resamples, random_seed; mean and range over repeats) AND mean within-fold AUC (over repeat x fold). Report both from now on"
+  reporting: "spectral models: pooled AUC on re-stratified folds only; never the AUC of the 20-repeat averaged probability (most biased summary when features carry no signal)"
 
 # -------------------------------------------------------------
 # 7. Outputs and naming
