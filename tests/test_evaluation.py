@@ -60,3 +60,17 @@ def test_oof_arrays_roundtrip():
     oof, fid = ev.oof_arrays(f, ids, preds)
     assert oof.shape == fid.shape == (2, 20)
     assert fid[0, 0] == f[(f.repeat == 1) & (f.subject_id == ids[0])].fold.item()
+
+
+def test_rank_auc_matches_sklearn_and_paired_delta():
+    from sklearn.metrics import roc_auc_score
+    rng = np.random.default_rng(1)
+    y = rng.integers(0, 2, 80)
+    P = np.round(rng.normal(size=(3, 80)) + 0.5 * y, 1)          # ties on purpose
+    assert np.allclose(ev._auc_rows(y, P), [roc_auc_score(y, p) for p in P])
+    est, lo, hi = ev.bootstrap_mean_auc(y, P[:1], seed=0, n_boot=300)
+    assert est == pytest.approx(roc_auc_score(y, P[0])) and lo < est < hi
+    d = ev.paired_delta(y, P, P, seed=0, n_boot=200)
+    assert d["delta"] == 0 and d["ci_low"] == 0 and d["ci_high"] == 0
+    d = ev.paired_delta(y, P[:1], -P[:1], seed=0, n_boot=200)
+    assert d["delta"] == pytest.approx(2 * roc_auc_score(y, P[0]) - 1)

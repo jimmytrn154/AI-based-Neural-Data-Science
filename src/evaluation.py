@@ -115,6 +115,63 @@ def evaluate(y, oof, fold_ids, seed, n_boot=N_BOOT):
             "n_folds_within": len(within)}
 
 
+def _auc_rows(y, P):
+    """Rank (Mann-Whitney) AUC of every row of P against y; ties get average ranks."""
+    from scipy.stats import rankdata
+    r = rankdata(P, axis=1)
+    pos = y == 1
+    n1, n0 = pos.sum(), (~pos).sum()
+    return (r[:, pos].sum(1) - n1 * (n1 + 1) / 2) / (n1 * n0)
+
+
+def _boot_indices(y, seed, n_boot=N_BOOT):
+    """The subject resamples used by every bootstrap below (one-class resamples redrawn), so
+    all models of one target and sample share them."""
+    rng, out = np.random.default_rng(seed), []
+    while len(out) < n_boot:
+        i = rng.integers(0, len(y), len(y))
+        if y[i].min() != y[i].max():
+            out.append(i)
+    return out
+
+
+def bootstrap_mean_auc(y, oof, seed, n_boot=N_BOOT, level=0.95):
+    """Pooled AUC averaged over the rows (repeats) of ``oof``, with a subject-bootstrap CI.
+    One row (repeat 1) gives the same quantity as ``bootstrap_auc_ci``."""
+    y, oof = np.asarray(y).astype(int), np.atleast_2d(oof)
+    est = float(_auc_rows(y, oof).mean())
+    b = [_auc_rows(y[i], oof[:, i]).mean() for i in _boot_indices(y, seed, n_boot)]
+    a = (1 - level) / 2 * 100
+    return est, float(np.percentile(b, a)), float(np.percentile(b, 100 - a))
+
+
+def paired_delta(y, oof_a, oof_b, seed, fold_ids=None, n_boot=N_BOOT, level=0.95):
+    """Delta AUC = AUC(a) - AUC(b) of two models on the SAME subjects and folds.
+
+    Pooled AUC per repeat, averaged over repeats (rows); 95% CI from a paired subject bootstrap
+    (one resample drawn for both models and all repeats). With ``fold_ids`` also the mean
+    within-fold delta (point estimate). Returns dict delta, ci_low, ci_high, delta_within_fold.
+    """
+    y = np.asarray(y).astype(int)
+    A, B = np.atleast_2d(oof_a), np.atleast_2d(oof_b)
+    assert A.shape == B.shape and A.shape[1] == len(y)
+    est = float((_auc_rows(y, A) - _auc_rows(y, B)).mean())
+    b = [(_auc_rows(y[i], A[:, i]) - _auc_rows(y[i], B[:, i])).mean() for i in _boot_indices(y, seed, n_boot)]
+    a = (1 - level) / 2 * 100
+    out = {"delta": est, "ci_low": float(np.percentile(b, a)), "ci_high": float(np.percentile(b, 100 - a)),
+           "delta_within_fold": np.nan}
+    if fold_ids is not None:
+        F = np.atleast_2d(fold_ids)
+        d = []
+        for r in range(A.shape[0]):
+            for k in np.unique(F[r]):
+                m = F[r] == k
+                if 0 < y[m].sum() < m.sum():
+                    d.append(roc_auc_score(y[m], A[r, m]) - roc_auc_score(y[m], B[r, m]))
+        out["delta_within_fold"] = float(np.mean(d))
+    return out
+
+
 def oof_arrays(folds, subject_ids, preds):
     """Arrange long-format predictions into evaluate() inputs.
 

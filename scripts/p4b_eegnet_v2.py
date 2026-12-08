@@ -98,7 +98,9 @@ def run_fold(target, fold, ids, X, y, folds, predict_test):
 
     torch.manual_seed(SEED)
     rng = np.random.default_rng(SEED)
-    model = v1.EEGNet(p=DROPOUT).to(v1.DEVICE)
+    # channels and samples from the data (64 x 128 for the v1 Simon input; 62-channel Simon and
+    # 62 x 512 Rest windows in scripts/mc_eegnet.py); temporal kernel stays 64 = half of 128 Hz
+    model = v1.EEGNet(n_ch=xf_t.shape[1], n_t=xf_t.shape[2], p=DROPOUT).to(v1.DEVICE)
     opt = torch.optim.Adam(model.parameters(), lr=T["learning_rate"])
     bs = T["batch_size"]
 

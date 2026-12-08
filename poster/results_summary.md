@@ -477,6 +477,72 @@ Mean AUC over the 20 repeats [2.5–97.5% of repeats]: LaBraM MoCA 0.594 [0.523,
 
 ---
 
+## Model comparison (matched inputs, v2)
+
+Added Dec 9 (exploratory; branch `model-comparison`). Source: `results/exploratory/model_comparison_matched.csv` (`scripts/model_comparison_matched.py`; summary metrics only, no labels). Inputs: `scripts/mc_inputs.py` (Rest windows for EEGNet, LaBraM Simon embeddings) and `scripts/mc_eegnet.py` (EEGNet v2 out-of-fold probabilities, `results/exploratory/mc_eegnet_{rest,simon}_{oof,log,curves}.csv`). Figure: `poster/figures/print/fig_model_comparison_matched` (`scripts/poster_fig_model_comparison.py`).
+
+**Evaluation (v2, `config.yaml` → `evaluation_v2`; every metric from `src/evaluation.py`).**
+- Folds: MoCA `phase3_folds.csv`; PD vs. control `phase3_folds_pd.csv` (stratified on diagnosis); Spectral on the P2.8 QC 110 with `folds_spectral_qc_{moca,diagnosis}.csv`, against the baseline refitted on the same 110 and folds.
+- Every model: pooled out-of-fold AUC with a 2,000-resample subject-bootstrap 95% CI, and the mean within-fold AUC. Logistic models: repeat 1 and the 20-repeat mean (pooled AUC per repeat, averaged). EEGNet: repeat 1 only.
+- Every Δ: paired subject-level bootstrap (2,000 resamples, seed 42, the same resamples for every model of one target and sample).
+- Baselines: MoCA M0 = age, sex, group; PD = age + sex. On the PD-stratified folds age + sex gives 0.562 (repeat 1), not the 0.618 of the MoCA folds used before.
+- Spectral: pooled AUC on the re-stratified QC folds only (reporting rule above). Its 20-repeat column is the mean of the per-repeat pooled AUCs, not the AUC of averaged probabilities.
+
+**Matched inputs.**
+- All deep models use the same **62 channels** (I1 and I2 dropped: LaBraM has no position for them).
+- **Rest.** One set of non-overlapping 4-s windows, identical for both deep models (LaBraM preprocessing: 0.1–75 Hz, 60 Hz notch, 200 Hz; no window crosses an EEGLAB boundary): 5,291 windows, 30–85 per subject. LaBraM uses them at 200 Hz (existing embeddings, re-evaluated on the new PD folds). EEGNet uses the same windows resampled to 128 Hz (512 samples), subject-balanced sampling over windows; subject prediction = mean of window probabilities.
+- **Simon.** Correct-trial cue epochs. EEGNet: the v1 cache (−0.2 to 0.8 s, 128 Hz) with I1/I2 dropped by name. LaBraM: same trials, 148–373 per subject. Each −1 to 2.5 s epoch was notch-filtered at 60 Hz, low-passed at 75 Hz and resampled 500 → 200 Hz, then cropped to −0.2 to 0.8 s = **one 200-sample patch per channel** (LaBraM's patch is 1 s at 200 Hz), so every trial is 62 channel tokens × 1 time patch, scaled to µV/100. No 0.1 Hz high-pass: the 3.5-s epoch is too short for it. Embedding = mean over the 62 tokens, then over trials (200-d per subject).
+- **EEGNet v2** protocol unchanged (`config.yaml` → `phase4.eegnet_v2`): dropout 0.5, ≤ 32 trials/windows per subject per epoch, validation at step 0 and every 50 steps, best checkpoint, patience 10. Simon: every fold left step 0 (best steps 200–500; best validation loss 0.546–0.681 vs. ~0.70 at step 0). Rest: MoCA best steps 50–1,100; PD folds 3 and 5 kept the untrained network (step 0) and folds 1 and 4 stopped at step 50 with < 0.002 loss gain, so EEGNet barely learned from 4-s rest windows (≈ 3,400 training windows per fold vs. ≈ 27,500 Simon trials).
+- Logistic models: StandardScaler + L2 logistic, C from 10⁻³ to 10³ by inner 3-fold CV inside each training fold. LaBraM: PCA(20, whitened) fitted in the training folds. Microstate Rest = `rest_cov_A..E`; Simon = `simon_cov_A..E` + N2 ΔC + theta ΔE; Rest + Simon = EEG_LogReg (Phase 3, pre-specified). Cz delta (Singh 2023): Cz total and evoked delta (1–4 Hz, 0.4–0.75 s, dB) from `scripts/diagnostics/moca_positive_control.py`.
+
+**Analyses.**
+- *Direct* (descriptive): EEG model alone minus baseline, same subjects and folds.
+- *Incremental* (the fair test): baseline + EEG minus baseline. Logistic models are refitted with the baseline covariates added (LaBraM: PCA on the embedding, concatenated with the scaled covariates).
+- † **EEGNet incremental = stacking**: L2 logistic (nested C) on the baseline covariates + EEGNet's out-of-fold logit, in the same repeat-1 folds. It **reuses out-of-fold outputs**: a training subject's logit comes from a network whose training set included the stacker's test fold, so it is mildly optimistic.
+
+Bold = pre-specified (EEG_LogReg Rest + Simon, EEGNet Simon); the rest are exploratory. Italic rows = the non-EEG reference.
+
+**MoCA < 26.**
+
+| Model | Input | N (pos) | AUC repeat 1 [95% CI] | Within-fold | Δ vs. baseline, repeat 1 | Baseline + EEG, repeat 1 | Δ incremental, repeat 1 | AUC 20-rep. mean [95% CI] | Δ incremental, 20-rep. mean |
+|---|---|---|---|---|---|---|---|---|---|
+| *M0 (age, sex, group)* | non-EEG | 135 (57) | 0.708 [0.614, 0.793] | 0.723 | — | — | — | 0.705 [0.620, 0.782] | — |
+| Microstate LogReg | Rest | 135 (57) | 0.484 [0.376, 0.585] | 0.550 | −0.224 [−0.357, −0.099] | 0.689 [0.595, 0.777] | −0.019 [−0.091, +0.054] | 0.535 [0.445, 0.620] | +0.001 [−0.047, +0.046] |
+| Microstate LogReg | Simon | 135 (57) | 0.682 [0.589, 0.770] | 0.671 | −0.026 [−0.150, +0.093] | 0.686 [0.593, 0.774] | −0.021 [−0.123, +0.078] | 0.652 [0.570, 0.733] | −0.031 [−0.091, +0.027] |
+| **Microstate LogReg** | Rest + Simon | 135 (57) | 0.520 [0.422, 0.615] | 0.532 | −0.188 [−0.308, −0.068] | 0.625 [0.526, 0.718] | −0.083 [−0.173, +0.004] | 0.574 [0.496, 0.653] | −0.045 [−0.098, +0.003] |
+| EEGNet † | Rest | 135 (57) | 0.587 [0.490, 0.687] | 0.496 | −0.120 [−0.237, +0.003] | 0.634 [0.529, 0.724] | −0.074 [−0.146, −0.008] | — | — |
+| **EEGNet** † | Simon | 135 (57) | 0.597 [0.501, 0.690] | 0.620 | −0.111 [−0.238, +0.017] | 0.695 [0.599, 0.779] | −0.013 [−0.087, +0.059] | — | — |
+| LaBraM | Rest | 135 (57) | 0.586 [0.489, 0.686] | 0.602 | −0.122 [−0.238, −0.007] | 0.608 [0.508, 0.704] | −0.100 [−0.212, +0.006] | 0.594 [0.516, 0.671] | −0.058 [−0.120, +0.002] |
+| LaBraM | Simon | 135 (57) | 0.570 [0.468, 0.663] | 0.557 | −0.138 [−0.247, −0.034] | 0.629 [0.532, 0.719] | −0.079 [−0.169, +0.002] | 0.581 [0.501, 0.658] | −0.061 [−0.112, −0.013] |
+| Cz delta (Singh 2023) | Simon | 135 (57) | 0.630 [0.535, 0.722] | 0.674 | −0.078 [−0.203, +0.042] | 0.710 [0.620, 0.794] | +0.003 [−0.073, +0.075] | 0.634 [0.555, 0.713] | +0.015 [−0.039, +0.070] |
+| *M0 (age, sex, group) (QC 110)* | non-EEG | 110 (46) | 0.672 [0.566, 0.771] | 0.720 | — | — | — | 0.683 [0.592, 0.771] | — |
+| Spectral | Rest | 110 (46) | 0.365 [0.265, 0.472] | 0.371 | −0.307 [−0.441, −0.174] | 0.646 [0.540, 0.748] | −0.026 [−0.093, +0.035] | 0.353 [0.312, 0.394] | −0.043 [−0.070, −0.019] |
+
+**PD vs. control.**
+
+| Model | Input | N (pos) | AUC repeat 1 [95% CI] | Within-fold | Δ vs. baseline, repeat 1 | Baseline + EEG, repeat 1 | Δ incremental, repeat 1 | AUC 20-rep. mean [95% CI] | Δ incremental, 20-rep. mean |
+|---|---|---|---|---|---|---|---|---|---|
+| *age + sex* | non-EEG | 135 (88) | 0.562 [0.459, 0.659] | 0.626 | — | — | — | 0.573 [0.494, 0.649] | — |
+| Microstate LogReg | Rest | 135 (88) | 0.605 [0.506, 0.702] | 0.626 | +0.043 [−0.100, +0.192] | 0.659 [0.568, 0.747] | +0.097 [−0.011, +0.202] | 0.580 [0.496, 0.665] | +0.047 [−0.037, +0.134] |
+| Microstate LogReg | Simon | 135 (88) | 0.741 [0.650, 0.826] | 0.713 | +0.179 [+0.045, +0.316] | 0.748 [0.661, 0.832] | +0.186 [+0.073, +0.308] | 0.689 [0.605, 0.772] | +0.139 [+0.048, +0.234] |
+| **Microstate LogReg** | Rest + Simon | 135 (88) | 0.687 [0.596, 0.778] | 0.704 | +0.125 [−0.012, +0.268] | 0.729 [0.633, 0.814] | +0.167 [+0.052, +0.288] | 0.683 [0.604, 0.763] | +0.136 [+0.055, +0.225] |
+| EEGNet † | Rest | 135 (88) | 0.578 [0.475, 0.676] | 0.555 | +0.016 [−0.131, +0.160] | 0.585 [0.487, 0.684] | +0.023 [−0.074, +0.117] | — | — |
+| **EEGNet** † | Simon | 135 (88) | 0.806 [0.725, 0.874] | 0.823 | +0.244 [+0.119, +0.374] | 0.833 [0.757, 0.897] | +0.271 [+0.169, +0.376] | — | — |
+| LaBraM | Rest | 135 (88) | 0.691 [0.598, 0.783] | 0.703 | +0.129 [−0.002, +0.263] | 0.646 [0.547, 0.744] | +0.084 [−0.038, +0.210] | 0.729 [0.653, 0.804] | +0.160 [+0.071, +0.251] |
+| LaBraM | Simon | 135 (88) | 0.749 [0.663, 0.827] | 0.777 | +0.187 [+0.065, +0.310] | 0.800 [0.721, 0.874] | +0.238 [+0.144, +0.336] | 0.695 [0.617, 0.767] | +0.172 [+0.081, +0.262] |
+| Cz delta (Singh 2023) | Simon | 135 (88) | 0.625 [0.521, 0.731] | 0.625 | +0.063 [−0.073, +0.200] | 0.656 [0.561, 0.755] | +0.094 [−0.003, +0.192] | 0.601 [0.514, 0.691] | +0.089 [+0.006, +0.170] |
+| *age + sex (QC 110)* | non-EEG | 110 (71) | 0.605 [0.488, 0.715] | 0.634 | — | — | — | 0.612 [0.509, 0.710] | — |
+| Spectral | Rest | 110 (71) | 0.584 [0.467, 0.694] | 0.586 | −0.020 [−0.185, +0.143] | 0.652 [0.542, 0.758] | +0.047 [−0.051, +0.145] | 0.545 [0.450, 0.635] | +0.014 [−0.055, +0.080] |
+
+**Reading.**
+- **MoCA < 26: no EEG model adds to M0.** Every incremental Δ (repeat 1) has a CI that includes 0 or lies below it: from −0.100 (LaBraM Rest) to +0.003 (Cz delta). Alone, every EEG model is below M0; the closest is Microstate Simon (0.682 [0.589, 0.770], Δ −0.026), which adds nothing once group is in the model (Δ −0.021 [−0.123, +0.078]), consistent with it carrying disease rather than cognitive information. Cz delta (Singh 2023) alone is 0.630 [0.535, 0.722] and adds +0.003 [−0.073, +0.075] to M0. Matching inputs (62 channels, same windows or trials) did not change the MoCA null.
+- **PD vs. control: Simon carries the signal.** Simon inputs beat the age + sex baseline for all three learned model families: EEGNet Simon 0.806 [0.725, 0.874] (incremental † +0.271 [+0.169, +0.376]), LaBraM Simon 0.749 (incremental +0.238 [+0.144, +0.336]), Microstate Simon 0.741 (+0.186 [+0.073, +0.308]). Cz delta (two Simon features) does not (0.625, Δ +0.063 [−0.073, +0.200]). Rest-only inputs are weaker: Microstate Rest 0.605 and EEGNet Rest 0.578 are not distinguishable from the baseline; LaBraM Rest 0.691 is borderline on repeat 1 (Δ +0.129 [−0.002, +0.263]) and clears it on the 20-repeat mean (incremental +0.160 [+0.071, +0.251]). EEG_LogReg (Rest + Simon) adds +0.167 [+0.052, +0.288].
+- **Spectral (QC 110):** MoCA 0.365 [0.265, 0.472] on re-stratified folds, still below chance (cross-validation bias of uninformative features; see the reporting rule above), and it adds nothing to M0 (−0.026 [−0.093, +0.035]). PD 0.584 [0.467, 0.694], no different from age + sex (−0.020 [−0.185, +0.143]).
+- **Pooled vs. within-fold.** They differ by at most 0.066 in every row except EEGNet Rest for MoCA (pooled 0.587, within-fold 0.496). There the within-fold ranking is at chance, so treat that pooled value as chance too.
+- Caveat: EEGNet is a single repeat and its incremental row is stacked (†). Its Simon PD advantage over LaBraM Simon and Microstate Simon has not been tested pairwise here.
+
+---
+
 ## Discrepancies (decisions of Dec 5)
 
 No **value** listed in the Dec 5 request differed from the files. The items below were naming, sample, method-wording and figure issues; each now has a decision.
