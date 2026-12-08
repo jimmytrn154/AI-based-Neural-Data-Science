@@ -449,6 +449,12 @@ Mean AUC over the 20 repeats [2.5–97.5% of repeats]: LaBraM MoCA 0.594 [0.523,
 - We read it as no usable signal plus the known downward bias of cross-validated AUC when features are uninformative, **not** as a reversed effect. We did not establish the mechanism.
 - For PD vs. control, the observed 0.478 is at chance (null 0.445 [0.302, 0.602], p = 0.73).
 - Without alpha peak frequency (3 features, no imputation), MoCA gives 0.263 and PD 0.523 (repeat 1).
+- Mechanism (Dec 9, `docs/diagnostics/moca_failure.md`): the 4-feature fit on all 110 reaches only in-sample AUC 0.518; leave-one-out gives 0.000 at C = 0.001 and fresh stratified 5-fold CV 0.33–0.37, so the value is the cross-validation bias of uninformative features. The 135 MoCA folds restricted to the 110 also differ in class balance (impaired fraction 0.29–0.55 per fold), which pushes the pooled and especially the repeat-averaged AUC further down. Imputation was inside the folds (no leakage).
+
+**Reporting rule for spectral results (Dec 9, `config.yaml` → `evaluation_v2.reporting`).**
+- Show spectral models **only as pooled out-of-fold AUC on folds re-stratified inside the QC 110** (`results/features/folds_spectral_qc_moca.csv`, `folds_spectral_qc_diagnosis.csv`), next to the mean within-fold AUC (`src/evaluation.py`).
+- **Never** show the AUC of the 20-repeat averaged probability for spectral models (0.176 above). It is the most biased summary when features carry no signal.
+- The v1 numbers in the tables above came from the restricted 135 folds. Keep them only as the record of what was run; they are superseded for the poster once the v2 rerun exists.
 
 **Reading, one sentence per model.**
 - **M0:** beats chance for MoCA (0.708, CI above 0.5) and is still the best MoCA model. For PD (age and sex only) it does not beat chance (0.618 [0.519, 0.710]), and is below EEG_LogReg.
