@@ -23,12 +23,16 @@ Canva design: https://www.canva.com/design/DAHdD2xQjqU/edit (one page; skeleton 
 **Figures placed, Dec 8 (third pass):** the print PNGs are in at their exact size, with no scaling, cropping or stretching: 3a `fig_K_progression` (1436 × 680), 3c `fig_subset_stability` (2079 × 604), 4 `fig_E_across_tasks` (2948 × 529), 5 `fig_conflict_N2_by_group` (1436 × 529), 6 `fig_model_comparison` (1436 × 699). The old mock-ups, their "MOCK-UP (scaled)" labels and the grey placeholders under them are gone. 3b is now the stacked-embeddings slot (1436 × 605) with a mock-up: `template_K4_embedding.png` above `template_K5_embedding.png`, each 919 × 302, centred, labelled "MOCK-UP". The K = 4–7 metric table is deleted; its point is in the "Why K = 5" box. The 3b caption is at y 1569 (not 1574) with line height 1.0: at 32 px it wraps to 3 lines, and with the 1.2 line height or at y 1574 it ran into 3c.
 
 **Still to do:**
-- [ ] Font → Arimo (by hand in Canva).
-- [ ] Section texts from the owners into their tagged boxes (Tue Dec 8, 18:00). Section 5 bullets: at most 4 lines.
-- [ ] Reviews: schematic (Seonwoo), robustness table (Bohyeon), "Why K = 5" text (Chuong); then remove the "[… to confirm]" marks.
-- [ ] q 0.0068 (robustness table): add it to `results_summary.md` or drop it from the row.
-- [ ] 3b: replace the two stacked mock-up images with the poster-style stacked-embeddings PNG (exactly 1436 × 605 at x 1625, y 959), then delete the "MOCK-UP" label and the grey box behind it.
-- [ ] Steps 6–8: draft PDF (Wed Dec 9, 12:00), number check, final export and email.
+- [x] Font → Arimo (done by hand; the PDF embeds Arimo Regular, Italic and Bold).
+- [x] Section texts in their boxes (saved Dec 8, fourth pass): "[owner] …" instruction lines removed, placeholder grey italics switched to body style, section 6 callout written (AUCs 0.723 → 0.696, ΔAUC M3 − M2 −0.011 [−0.051, +0.028], takeaway). Section 1 ends at y 824. Conclusion and Limitations shortened by Chuong to fit (Minseo to check the wording); References at 24 px (team decision, Dec 8), so it ends at 4397. Other font sizes unchanged.
+- [ ] Reviews: schematic (Seonwoo), robustness table (Bohyeon). The table rows now match `content_plan.md` / `results_summary.md` (blink: 9 Simon recordings excluded, +2.47 pp, q 0.010; alpha: +2.70 pp, q 0.0068). "Why K = 5" checked and its mark removed (Dec 8).
+- [x] q 0.0068 (robustness table): in `results_summary.md`, Robustness of N2 ΔC (P2.8 row, q_bh 0.006819).
+- [x] 3b: the original `template_K4_embedding.png` / `template_K5_embedding.png` stack stays as the final figure (decided Dec 8; the generated `fig_K_embedding_stacked.png` is not used). "MOCK-UP" label removed (saved Dec 8); the grey box behind it was deleted (Dec 8, fourth pass).
+- [x] Step 6: PDF exported Dec 8 (Canva PDF "pro", 1 page, 2384 × 3370.5 pt, Arimo embedded).
+- [x] Step 7: number check (Dec 8). Every number in the Canva text is in `results_summary.md`; the claims were checked in context (control ΔC −1.96, 4 of 10 subsets D-like, K = 5 D/E 100% from n = 90, AUCs, ΔAUC CI). Figure numbers are checked by `scripts/poster_figures.py`. Fixed on the way: robustness table rows filled in, placeholder brackets removed from the names line, "Why K = 5" heading moved back into its box after the 3c row was moved.
+- [x] Step 8a: final file `poster/UG5_poster.pdf` (re-export from Canva if anything changes after the team read-through).
+- [ ] Content validation: more rounds before submission (decided Dec 8). Re-export `UG5_poster.pdf` after each round of changes.
+- [ ] Step 8b: email `UG5_poster.pdf` to the TA before Wed Dec 9, 23:59, on hold until validation is done (email text drafted, not sent).
 
 ## 1. The canvas
 
@@ -78,13 +82,13 @@ Sizes updated Dec 8 (the placeholders and mock-ups in Canva are already at these
 |---|---|---|---|---|---|---|
 | 2 | Pipeline schematic | built in Canva | — | 6 boxes + arrows | 1436 × 150 | 1625, 660 |
 | 3a | `fig_K_progression` | placed | 38 × 18 | **38 × 18** | 1436 × 680 | 113, 959 |
-| 3b | stacked embeddings (K = 4 above K = 5) | mock-up | — | **38 × 16** | 1436 × 605 | 1625, 959 |
+| 3b | stacked embeddings (K = 4 above K = 5): original `template_K4/K5_embedding.png` | placed (final) | — | **38 × 16** | 1436 × 605 | 1625, 959 |
 | 3c | `fig_subset_stability` | placed | 55 × 16 | **55 × 16** | 2079 × 604 | 113, 1673 |
 | 4 | `fig_E_across_tasks` | placed | 78 × 14 | **78 × 14** | 2948 × 529 | 113, 2548 |
 | 5 | `fig_conflict_N2_by_group` | placed | 38 × 14 | **38 × 14** | 1436 × 529 | 113, 3407 |
 | 6 | `fig_model_comparison` | placed | 38 × 18.5 | **38 × 18.5** | 1436 × 699 | 1625, 3450 |
 
-`fig_K_embedding.png` is not used: the stacked embeddings replace it.
+`fig_K_embedding.png` and `fig_K_embedding_stacked.png` are not used: 3b keeps the original `template_K4_embedding.png` above `template_K5_embedding.png`.
 
 No scalp-map row in the schematic: the maps are shown in 3a.
 
@@ -108,7 +112,7 @@ Every section starts with its header (72 px text + rule ≈ 2.5 cm = 95 px). The
 | Element | x | y | w × h (px) |
 |---|---|---|---|
 | 3a `fig_K_progression` | 113 | 959 | 1436 × 680 |
-| 3b stacked embeddings (mock-up: K4 at 1884, 959 and K5 at 1884, 1262, each 919 × 302) | 1625 | 959 | 1436 × 605 |
+| 3b stacked embeddings (final, original images: K4 at 1884, 959 and K5 at 1884, 1262, each 919 × 302) | 1625 | 959 | 1436 × 605 |
 | 3b caption (32 px, 3 lines, line height 1.0) | 1625 | 1569 | 1436 × 102 (ends 1671) |
 | 3c `fig_subset_stability` | 113 | 1673 | 2079 × 604 |
 | 3c "Why K = 5" callout | 2230 | 1673 | 830 × 605 |
@@ -131,7 +135,7 @@ Every section starts with its header (72 px text + rule ≈ 2.5 cm = 95 px). The
 | Blink-cleaned / blink-excluded | holds |
 | Alpha + aperiodic adjusted | holds (q 0.0068) |
 
-The p_FWER = 0.004 of the main test stays in the bullets and is the only p-value there. **q 0.0068 is not in `results_summary.md` yet** (its source is `P2_8_Seonwoo/04_docs/REPORT_EN.md`, which also reports one specification at 0.0664): add it to `results_summary.md`, or drop it from the row, before the poster goes out.
+The p_FWER = 0.004 of the main test stays in the bullets and is the only p-value there. q 0.0068 is in `results_summary.md` (Robustness of N2 ΔC, P2.8 row).
 
 **6 Prediction (x 1625, y 3107 → 4185, w 1436).** Header, then the callout box (primary test M0 → M3, AUCs, **ΔAUC M3 − M2 = −0.011 [−0.051, +0.028]**, takeaway line), y 3207 → 3437. Then `fig_model_comparison` 1436 × 699 (18.5 cm) at y 3450 → 4149. At 19 cm the takeaway line ran about 10 px past the bottom of the section.
 
@@ -142,7 +146,7 @@ The p_FWER = 0.004 of the main test stays in the bullets and is the only p-value
 1. **Skeleton (done Dec 8):** title band, the 6 section headers + 4 bottom-band headers at the positions above, grey placeholder rectangles at each figure's final size, and placeholder text boxes at the right width and font size. Placeholders show at once whether the text the owners send fits.
 2. **Existing figures (done Dec 8):** upload and place `fig_subset_stability`, `fig_E_across_tasks`, `fig_conflict_N2_by_group` and `fig_model_comparison` as they are, as mock-ups (scaled into their boxes). Replace them with the regenerated print sizes when those are made.
 3. **Text, Tue Dec 8, 18:00:** paste each owner's reviewed text into its box. If it overflows, the owner shortens it. Do not reduce the font.
-4. **New figures (done Dec 8, except 3b):** `fig_K_progression`, `fig_subset_stability`, `fig_E_across_tasks`, `fig_conflict_N2_by_group` and `fig_model_comparison` placed at print size. 3b still has the stacked mock-up until its poster-style PNG exists.
+4. **New figures (done Dec 8):** `fig_K_progression`, `fig_subset_stability`, `fig_E_across_tasks`, `fig_conflict_N2_by_group` and `fig_model_comparison` placed at print size. 3b keeps the original stacked K4/K5 embedding images; `fig_K_embedding_stacked.png` is not used.
 5. **Native elements (done Dec 8, to be reviewed):** pipeline schematic (Seonwoo), robustness table (Bohyeon), "Why K = 5" callout (Chuong). The metric table was removed.
 6. **Draft PDF, Wed Dec 9, 12:00:** Share → Download → **PDF Print**, flatten off, crop marks off. Check the page size with the pypdf line in section 1 (about `[0, 0, 2384, 3370]`) and look at every figure at 100 % zoom.
 7. **Number check:** go through the PDF against `results_summary.md` (checklist item 13). Canva text is not covered by the script's automatic check, so every hand-typed number has to be checked by eye.
@@ -150,8 +154,8 @@ The p_FWER = 0.004 of the main test stays in the bullets and is the only p-value
 
 ## 6. Open decisions
 
-- [ ] Accept the 7 cm budget cut above (or cut content instead).
-- [ ] Regenerate the four existing figures at the new heights (section 3).
-- [ ] Bottom band: references at 18 pt, or a QR code.
-- [ ] Logo: yes/no; team number.
+- [x] Accept the 7 cm budget cut above (built that way).
+- [x] Regenerate the four existing figures at the new heights (section 3; done Dec 8).
+- [x] Bottom band: references at 24 px (18 pt), decided Dec 8.
+- [x] Logo: yes (title band, right); team number UG5.
 - [ ] Who edits in Canva. Canva has no merge, so only one person should move layout elements at a time. Text owners paste into their own boxes only.

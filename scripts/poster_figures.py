@@ -609,49 +609,63 @@ def fig_K_progression():
     save(fig, "fig_K_progression", HALF_W)
 
 
-# ================================================================== i. K embedding: PCA of the per-subject maps, K4 | K5
-def fig_K_embedding():
-    """PCA of the per-subject maps the group clustering was fit on (in-sample), K = 4 next to K = 5.
-    Maps, label matching and polarity alignment from template_analysis/code/template_cluster_separation.py."""
+# ================================================================== i. K embedding: K = 4 row above K = 5 row; PCA, UMAP, t-SNE
+def fig_K_embedding_stacked():
+    """Per-subject maps the group clustering was fit on (in-sample), embedded with PCA, UMAP and t-SNE;
+    K = 4 on top, K = 5 below (Dec 8: layout of template_analysis/figures/template_K{4,5}_embedding.png, stacked).
+    Maps, label matching, polarity alignment, distance and embedding settings are those of
+    template_analysis/code/template_cluster_separation.py; only the drawing is in the poster style."""
     import importlib.util
     from sklearn.decomposition import PCA
+    from sklearn.manifold import TSNE
     spec = importlib.util.spec_from_file_location("tcs", ROOT / "template_analysis/code/template_cluster_separation.py")
     tcs = importlib.util.module_from_spec(spec); spec.loader.exec_module(tcs)
-    ck = Checker("fig_K_embedding")
-    fig, axes = plt.subplots(1, 2, figsize=(HALF_W, 12 * CM))
-    show = {"Central": "Central\n(= E)", "C4": "C (+ D)"}
+    ck = Checker("fig_K_embedding_stacked")
+    fig = plt.figure(figsize=(HALF_W, 16 * CM))
+    gs = fig.add_gridspec(2, 3, left=0.105, right=0.995, top=0.91, bottom=0.015, hspace=0.1, wspace=0.05)
     rng = np.random.default_rng(0)       # draw order only
-    for ax, k in zip(axes, (4, 5)):
+    for row, k in enumerate((4, 5)):
         with np.errstate(all="ignore"):
             X, lab, T, names, _ = tcs.load_k(k)
+            D = np.clip(1 - np.abs(X @ X.T), 0, None); np.fill_diagonal(D, 0)
             pca = PCA(n_components=2, random_state=tcs.SEED).fit(X)
-            Z, ev = pca.transform(X), pca.explained_variance_ratio_ * 100
-        cen = lambda st: Z[lab == names.index(st)].mean(0)
-        if cen("C")[0] < 0: Z[:, 0] *= -1        # PCA signs are arbitrary: C to the right, A to the top in both panels
-        if cen("A")[1] < 0: Z[:, 1] *= -1
-        order = rng.permutation(len(lab))
+            emb = {"PCA": pca.transform(X),
+                   "UMAP": tcs.umap.UMAP(n_neighbors=15, min_dist=0.1, metric="precomputed",
+                                         random_state=tcs.SEED).fit_transform(D),
+                   "t-SNE": TSNE(n_components=2, metric="precomputed", init="random", perplexity=30,
+                                 random_state=tcs.SEED).fit_transform(D)}
         cols = np.array([STATE["E" if names[i] == "Central" else names[i]] for i in lab])
-        ax.scatter(Z[order, 0], Z[order, 1], s=26, c=cols[order], alpha=0.6, lw=0)
+        order = rng.permutation(len(lab))
         for i, st in enumerate(names):
             ck.add("kval", str(int((lab == i).sum())), f"K{k} {st} maps")
-            c = np.median(Z[lab == i], axis=0)
-            txt = show["C4"] if (k == 4 and st == "C") else show.get(st, st)
-            ax.text(*c, txt, ha="center", va="center", fontsize=PT["annot"] + 4, fontweight="bold",
-                    color=STATE["E" if st == "Central" else st], linespacing=1.0,
-                    bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.85))
-        ax.set_title(f"K = {k} ({ck.add('kval', str(len(lab)), f'K{k} maps')} maps)", loc="left", pad=10,
-                     fontsize=PT["title"] - 4)
-        ax.set_xlabel(f"PC1 ({ck.add('kval', f'{ev[0]:.1f}', f'K{k} PC1')}%)")
-        ax.set_ylabel(f"PC2 ({ck.add('kval', f'{ev[1]:.1f}', f'K{k} PC2')}%)")
-        ax.set_xticks([]); ax.set_yticks([])
-    fig.subplots_adjust(left=0.07, right=0.99, top=0.87, bottom=0.16, wspace=0.14)
+        lab_y = 0.5 * (gs[row, 0].get_position(fig).y0 + gs[row, 0].get_position(fig).y1)
+        fig.text(0.005, lab_y + 0.03, f"K = {k}", ha="left", va="center", fontsize=PT["title"], fontweight="bold")
+        fig.text(0.005, lab_y - 0.05, f"{ck.add('kval', str(len(lab)), f'K{k} maps')}\nmaps", ha="left", va="center",
+                 fontsize=PT["annot"], color=GREY, linespacing=1.0)
+        for c, (method, Y) in enumerate(emb.items()):
+            ax = fig.add_subplot(gs[row, c])
+            ax.scatter(Y[order, 0], Y[order, 1], s=12, c=cols[order], alpha=0.6, lw=0)
+            ax.autoscale_view(); (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+            for i, st in enumerate(names):              # direct labels at each state's median, kept inside the panel
+                txt = "C+D" if (k == 4 and st == "C") else ("Cen\n(E)" if st == "Central" else st)
+                mx, my = np.median(Y[lab == i], axis=0)
+                mx = np.clip(mx, x0 + 0.1 * (x1 - x0), x1 - 0.1 * (x1 - x0))
+                my = np.clip(my, y0 + 0.16 * (y1 - y0), y1 - 0.16 * (y1 - y0))
+                ax.text(mx, my, txt, ha="center", va="center", fontsize=PT["annot"] + 2,
+                        fontweight="bold", color=STATE["E" if st == "Central" else st], linespacing=0.9,
+                        bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.8))
+            # PC variance (results_summary.md) is not drawn: it covered data points and is not needed to read the figure
+            if row == 0:
+                ax.set_title(method, fontsize=PT["title"] - 2, pad=8)
+            ax.set_xticks([]); ax.set_yticks([])
+            for sp in ax.spines.values():
+                sp.set_visible(True); sp.set_linewidth(1.5); sp.set_color("0.6")
     ck.run()
-    save(fig, "fig_K_embedding", HALF_W)
-
+    save(fig, "fig_K_embedding_stacked", HALF_W)
 
 FIGURES = [fig_templates, fig_subject_flow, fig_E_across_tasks, fig_conflict_N2_by_group,
            fig_conflict_timecourse_pooled, fig_prediction, fig_model_comparison, fig_subset_stability,
-           fig_K_progression, fig_K_embedding]
+           fig_K_progression, fig_K_embedding_stacked]
 
 if __name__ == "__main__":
     # optional: figure names to make only those, e.g. `poster_figures.py fig_subset_stability`
