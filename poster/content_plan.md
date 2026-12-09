@@ -117,7 +117,7 @@ The section reads left to right, top to bottom: **3a** what happened (maps), **3
 
 **3b: embeddings of the per-subject maps, K = 4 above K = 5** (Dec 8, Chuong's choice: the layout of the original `template_analysis/figures/template_K4_embedding.png` and `template_K5_embedding.png`, stacked; slot 38 × 16 cm)
 - Two rows (K = 4 on top, K = 5 below) × three projections (PCA, UMAP, t-SNE). What to see: at K = 4 the C cluster is the largest (241 maps) because it contains D; at K = 5 C and D are separate clusters.
-- The originals can only be a mock-up: their text is about 12 pt at this size, and their colours contradict the poster (K = 5 E red, D tan, C purple; K = 4 Central, which is E, in the tan K = 5 uses for D). The final version is redrawn in `scripts/poster_figures.py` with the same layout, the poster's state colours (K = 4 Central in E's purple, K = 4 C in C's green, labelled "C (+ D)") and ≥ 22 pt text. The PCA-only `fig_K_embedding` (Dec 8) is superseded.
+- The originals can only be a mock-up: their text is about 12 pt at this size, and their colours contradict the poster (K = 5 E red, D tan, C purple; K = 4 Central, which is E, in the tan K = 5 uses for D). The final version is redrawn in `scripts/poster_figures.py` with the same layout, the poster's state colours (K = 4 Central in E's purple, K = 4 C in C's green, labelled "C (+ D)") and ≥ 22 pt text. `fig_K_embedding_stacked` was made (Dec 8), but the Canva poster keeps the original `template_K4_embedding.png` / `template_K5_embedding.png` images in the 3b slot; the PCA-only `fig_K_embedding` was deleted.
 - Caption must say: in-sample (these are the maps the clustering was fit on), illustration only; UMAP and t-SNE distances are not meaningful; E has the lowest state silhouette (0.213).
 - The K = 4–7 metric table is dropped to make room (cut-order item 2). Its point goes into the "Why K = 5" box: silhouette ranks K = 4 first (0.642 vs 0.500 at K = 5).
 
@@ -142,11 +142,13 @@ Figure: `fig_conflict_N2_by_group` (drop the pooled time course; Q&A only). Text
 
 Robustness table (one row each, "holds / partly"), under the figure:
 
-| Check | Result |
+| Check | N2 ΔC result |
 |---|---|
-| Without state E (A–D templates) | N2 ΔC holds (+2.43 pp, p_FWER 0.0024); PD effect moves to D |
-| Blink-cleaned / blink-excluded | E increase, PD lower E and N2 ΔC hold; C decrease weakens |
-| Alpha + aperiodic adjustment (P2.8) | N2 ΔC (q 0.0068) and Rest E (q 0.0081) hold |
+| Without state E (A–D maps) | holds (+2.43 pp, p_FWER 0.0024) |
+| Blink: 9 Simon recordings excluded | holds (+2.47 pp, q 0.010) |
+| Alpha + aperiodic adjusted | holds (+2.70 pp, q 0.0068) |
+
+Sources and caveats in `results_summary.md` → "Robustness of N2 ΔC" (Dec 8). The alpha row runs on 111 people, and N2 ΔC is not significant in 2 of P2.8's 6 alternative specifications: say so if asked.
 
 (Cut to 3 rows on Dec 8 for space. The permutation row is already in the Finding 2 text, and "K = 4: Finding 1 same direction" goes into the Finding 1 text.)
 
@@ -175,10 +177,10 @@ Using `fig_model_comparison` plus a callout instead of the full `fig_prediction`
 - `fig_subject_flow` as a figure (replaced by the one-line flow).
 
 ## Open items before Dec 9
-- [ ] Pipeline schematic (section 2) does not exist yet.
-- [ ] Redraw the stacked K = 4 / K = 5 embeddings (PCA, UMAP, t-SNE) at 38 × 16 cm in the poster style (replaces `fig_K_embedding`).
+- [x] Pipeline schematic (section 2): built in Canva as six boxes with arrows (Seonwoo to review).
+- [x] Redraw the stacked K = 4 / K = 5 embeddings (PCA, UMAP, t-SNE) at 38 × 16 cm in the poster style. **Done Dec 8:** `fig_K_embedding_stacked` (replaces `fig_K_embedding`, deleted).
 - [x] Chuong: add the draft-template numbers to `results_summary.md` (section 3, "Numbers check"), then make `fig_K_progression` (3a) and `fig_K_embedding` (3b) in `scripts/poster_figures.py`, in the print style (Okabe-Ito state colours, ≥ 22 pt text, vector + 300 dpi) and with the number check. **Done Dec 8** (`scripts/poster_figures.py`; all ten figures pass the number check).
 - [x] Regenerate the existing figures at the sizes in `canva_plan.md` §3 (final sizes fitted to the built Canva skeleton, Dec 8: `fig_K_progression` 38 × 18, `fig_K_embedding` 38 × 12, `fig_subset_stability` 55 × 16, `fig_E_across_tasks` 78 × 14, `fig_conflict_N2_by_group` 38 × 14, `fig_model_comparison` 38 × 18.5). **Done Dec 8** (`scripts/poster_figures.py`; all ten figures pass the number check).
-- [ ] References list (Minseo).
-- [ ] Team number for `team#_poster.pdf`.
+- [x] References list (Minseo): on the poster at 24 px (team decision).
+- [x] Team number: UG5 (`UG5_poster.pdf`).
 - [ ] `talk_script.md` cites "Anjum et al., 2024": check that reference before it goes on the poster.

@@ -130,6 +130,21 @@ Source: `seonwoo_S1-S6_review/results/figures/seonwoo_state_probabilities.csv` (
 
 No pooled cluster lies inside the N2 window. The N2 effect is a group difference in window means, not a pooled time-resolved effect (D7, D8).
 
+### Robustness of N2 ΔC (poster section 5 table)
+
+Added Dec 8 for the poster's robustness table. All values read from committed files (no reruns). "Holds" = same sign and same side of q (or p_FWER) = 0.05 as the primary result (rule of `config.yaml` → `phase2.blink_sensitivity_reruns.holds_if`). Primary for reference: +2.46 pp, N = 136 (89 / 47).
+
+| Check | PD − control N2 ΔC | q / p | N (PD / control) | Holds | Source (commit) |
+|---|---|---|---|---|---|
+| Without state E (A–D templates) | +2.43 pp | p_FWER 0.0024 (2 tests) | 136 (89 / 47) | yes | `results/ablation_noE/conflict_noE.csv` (see "Ablation without E") |
+| Blink: Simon recordings with no eye component removed excluded (P2.7) | +2.47 pp | q 0.010 | 127 | yes | `results/features/p2_7_blink_sensitivity.csv` (`440c6a6`), row P2-B8 `group_6 \| adjusted_group \| n2 \| - \| delta_C` (q_check 0.010388) |
+| Alpha + aperiodic adjusted (P2.8, full model: alpha peak height, aperiodic exponent and offset) | +2.70 pp | q 0.0068 | 111 (72 / 39) | yes | `P2_8_Seonwoo/03_results/tables/p2_8_alpha_control_tests.csv` (`8ee14e7`), row `primary`, `B8_group_6`, `full`, `n2`, `delta_C` (q_bh 0.006819) |
+
+Caveats:
+- P2.8 runs on 111 people: Seonwoo's spectral-fit rule (R² ≥ 0.90) removes 25 of the 136. The same 111 without adjustment give +2.48 pp, q 0.0092.
+- N2 ΔC is not significant in two of P2.8's six alternative specifications: all-channel average q 0.064, and only Rest recordings with eye components removed q 0.056 (`PROGRESS.md`, P2.8 review note).
+- The q values are BH within the six B8 group tests (parametric, HC3). They are not the permutation p_FWER of the primary result.
+
 ---
 
 ## Finding 3: prediction null + EEGNet positive control
@@ -273,7 +288,7 @@ Draft K = 4 (rows) vs full-cohort K = 4 (columns):
 
 ### Embedding of the per-subject maps (PCA)
 
-Added Dec 8 for the poster (`fig_K_embedding`). Same maps, label matching and polarity alignment as `template_analysis/code/template_cluster_separation.py` (`load_k`), PCA with 2 components (seed 42). In-sample: these are the maps the group clustering was fit on.
+Added Dec 8 for the poster (`fig_K_embedding_stacked`: PCA, UMAP and t-SNE; K = 4 above K = 5). Same maps, label matching, polarity alignment, 1 − |r| distance and embedding settings as `template_analysis/code/template_cluster_separation.py` (PCA 2 components; UMAP 15 neighbours, min_dist 0.1; t-SNE perplexity 30; seed 42). The figure draws the map counts; the PC variances below are not drawn. In-sample: these are the maps the group clustering was fit on.
 
 | K | Maps | PC1 / PC2 variance | Maps per state |
 |---|---|---|---|
