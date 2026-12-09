@@ -86,7 +86,7 @@ Sizes updated Dec 8 (the placeholders and mock-ups in Canva are already at these
 | 3c | `fig_subset_stability` | placed | 55 × 16 | **55 × 16** | 2079 × 604 | 113, 1673 |
 | 4 | `fig_E_across_tasks` | placed | 78 × 14 | **78 × 14** | 2948 × 529 | 113, 2548 |
 | 5 | `fig_conflict_N2_by_group` | placed | 38 × 14 | **38 × 14** | 1436 × 529 | 113, 3407 |
-| 6 | `fig_model_comparison` | placed | 38 × 18.5 | **38 × 18.5** | 1436 × 699 | 1625, 3450 |
+| 6 | `fig_model_comparison_v2` (Dec 9; replace the placed `fig_model_comparison` with Canva's "Replace") | to replace | 38 × 18.5 | **38 × 18.5** | 1436 × 699 | 1625, 3450 |
 
 `fig_K_embedding.png` and `fig_K_embedding_stacked.png` are not used: 3b keeps the original `template_K4_embedding.png` above `template_K5_embedding.png`.
 
@@ -137,7 +137,7 @@ Every section starts with its header (72 px text + rule ≈ 2.5 cm = 95 px). The
 
 The p_FWER = 0.004 of the main test stays in the bullets and is the only p-value there. q 0.0068 is in `results_summary.md` (Robustness of N2 ΔC, P2.8 row).
 
-**6 Prediction (x 1625, y 3107 → 4185, w 1436).** Header, then the callout box (primary test M0 → M3, AUCs, **ΔAUC M3 − M2 = −0.011 [−0.051, +0.028]**, takeaway line), y 3207 → 3437. Then `fig_model_comparison` 1436 × 699 (18.5 cm) at y 3450 → 4149. At 19 cm the takeaway line ran about 10 px past the bottom of the section.
+**6 Prediction (x 1625, y 3107 → 4185, w 1436).** Header, then the callout box (primary test M0 → M3, AUCs, **ΔAUC M3 − M2 = −0.011 [−0.051, +0.028]**, takeaway line), y 3207 → 3437. Then `fig_model_comparison_v2` 1436 × 699 (18.5 cm) at y 3450 → 4149 (Dec 9: replaces `fig_model_comparison`, same size and position; update the takeaway line per `content_plan.md` §6). At 19 cm the takeaway line ran about 10 px past the bottom of the section.
 
 **7 Bottom band (y 4215 → 4438, full width).** Four columns separated by thin grey rules: Conclusion (w ~1000, 3 short bullets), Limitations (~700), Future work (~550), References (~600). At 37 px only about 4 lines fit in 5.9 cm, so this band uses **32 px** text. References need ~24 px (18 pt), which is under the 24 pt rule. The team decides: smaller references, or a QR code to a references/handout page.
 

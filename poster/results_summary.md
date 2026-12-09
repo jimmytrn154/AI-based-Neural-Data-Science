@@ -568,6 +568,15 @@ Bold = pre-specified (EEG_LogReg Rest + Simon, EEGNet Simon); the rest are explo
 - LaBraM shows no difference between inputs; the sign flips between repeat 1 and the 20-repeat mean.
 - EEGNet's Rest model barely trained (see above), so part of its gap may reflect the rest training data and not the input type alone.
 
+**Pre-specified head-to-head, v2 (added Dec 9).** Source: `results/exploratory/mc_prespecified_delta.csv` (`scripts/mc_prespecified.py`). EEGNet (Simon, v2, 62 channels; saved out-of-fold probabilities) minus EEG_LogReg (Rest + Simon; repeat-1 predictions regenerated with the same code, folds and seed, AUC identical to the table above), repeat 1, paired subject bootstrap. Replaces the v1 value in `fig_prediction` / P4b (MoCA Δ +0.004 [−0.130, +0.135]).
+
+| Target | N (pos) | EEGNet Simon | EEG_LogReg | Δ EEGNet − EEG_LogReg [95% CI] | Within-fold Δ |
+|---|---|---|---|---|---|
+| MoCA < 26 | 135 (57) | 0.597 | 0.520 | +0.078 [−0.054, +0.207] | +0.088 |
+| PD vs. control | 135 (88) | 0.806 | 0.687 | +0.119 [−0.005, +0.234] | +0.119 |
+
+- The two pre-specified models are not distinguishable for either target; for PD the CI only just includes 0.
+
 ---
 
 ## Discrepancies (decisions of Dec 5)
