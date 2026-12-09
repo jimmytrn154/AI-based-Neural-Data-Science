@@ -556,6 +556,18 @@ Bold = pre-specified (EEG_LogReg Rest + Simon, EEGNet Simon); the rest are explo
 - **Pooled vs. within-fold.** They differ by at most 0.066 in every row except EEGNet Rest for MoCA (pooled 0.587, within-fold 0.496). There the within-fold ranking is at chance, so treat that pooled value as chance too.
 - Caveat: EEGNet is a single repeat and its incremental row is stacked (†). Its Simon PD advantage over LaBraM Simon and Microstate Simon has not been tested pairwise here.
 
+**Paired Simon − Rest, PD vs. control (added Dec 9).** Source: `results/exploratory/mc_paired_simon_rest.csv` (`scripts/mc_paired_simon_rest.py`). EEG alone, same 135 (88) subjects and PD folds; paired subject bootstrap (2,000 resamples, seed 42, the same resamples as above). EEGNet uses its saved out-of-fold probabilities (repeat 1). The logistic out-of-fold predictions had not been saved, so they were regenerated with the same code, folds and seed (pooled AUCs identical to the table above) and saved to `results/exploratory/mc_logistic_oof_diagnosis.csv`.
+
+| Model | AUC Simon / Rest, repeat 1 | Δ Simon − Rest, repeat 1 [95% CI] | Within-fold Δ, repeat 1 | AUC Simon / Rest, 20-rep. mean | Δ Simon − Rest, 20-rep. mean [95% CI] |
+|---|---|---|---|---|---|
+| Microstate LogReg | 0.741 / 0.605 | +0.136 [+0.015, +0.254] | +0.087 | 0.689 / 0.580 | +0.109 [+0.001, +0.215] |
+| EEGNet | 0.806 / 0.578 | +0.228 [+0.098, +0.353] | +0.269 | — | — |
+| LaBraM | 0.749 / 0.691 | +0.057 [−0.047, +0.164] | +0.074 | 0.695 / 0.729 | −0.033 [−0.114, +0.057] |
+
+- Simon beats Rest for the microstate model (both summaries, the 20-repeat CI only just above 0) and for EEGNet (repeat 1).
+- LaBraM shows no difference between inputs; the sign flips between repeat 1 and the 20-repeat mean.
+- EEGNet's Rest model barely trained (see above), so part of its gap may reflect the rest training data and not the input type alone.
+
 ---
 
 ## Discrepancies (decisions of Dec 5)
