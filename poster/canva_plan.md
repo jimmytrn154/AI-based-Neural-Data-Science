@@ -86,7 +86,7 @@ Sizes updated Dec 8 (the placeholders and mock-ups in Canva are already at these
 | 3c | `fig_subset_stability` | placed | 55 × 16 | **55 × 16** | 2079 × 604 | 113, 1673 |
 | 4 | `fig_E_across_tasks` | placed | 78 × 14 | **78 × 14** | 2948 × 529 | 113, 2548 |
 | 5 | `fig_conflict_N2_by_group` | placed | 38 × 14 | **38 × 14** | 1436 × 529 | 113, 3407 |
-| 6 | `fig_model_comparison_v2` (Dec 9; replace the placed `fig_model_comparison` with Canva's "Replace") | to replace | 38 × 18.5 | **38 × 18.5** | 1436 × 699 | 1625, 3450 |
+| 6 | `fig_model_comparison_v2` (placed Dec 9, replacing `fig_model_comparison`; takeaway line and conclusion bullet 3 updated) | placed | 38 × 18.5 | **38 × 18.5** | 1436 × 699 | 1625, 3450 |
 
 `fig_K_embedding.png` and `fig_K_embedding_stacked.png` are not used: 3b keeps the original `template_K4_embedding.png` above `template_K5_embedding.png`.
 
