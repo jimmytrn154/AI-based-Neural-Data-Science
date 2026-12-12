@@ -155,17 +155,19 @@ Sources and caveats in `results_summary.md` → "Robustness of N2 ΔC" (Dec 8). 
 ### 6 Prediction: association ≠ prediction (requested component)
 Two parts:
 - **Callout box (pre-specified primary test):** nested logistic models M0 (age, sex, group) → M1 (+ behavior) → M2 (+ Rest microstates) → M3 (+ task microstates); repeated 5-fold CV × 20. AUC 0.723 → 0.719 → 0.707 → 0.696. **ΔAUC M3 − M2 = −0.011 [−0.051, +0.028]**: task microstates add nothing.
-- **Figure: `fig_model_comparison`** (EEG-only models, MoCA vs. PD diagnosis):
-  - MoCA < 26: EEG_LogReg 0.520, EEGNet 0.524, LaBraM 0.586, all at chance and below M0 0.708.
-  - PD vs. control (positive control): EEG_LogReg 0.697, EEGNet 0.734, LaBraM 0.712, all above age + sex (0.618).
-  - Spectral and LaBraM drawn hollow and labelled exploratory. EEGNet vs. EEG_LogReg: Δ +0.004 [−0.130, +0.135] (MoCA).
-- Takeaway line: *the pipeline and models work (they detect PD); the signal for cognition is not there at N = 135.*
+- **Figure: `fig_model_comparison_v2`** (updated Dec 9; replaces `fig_model_comparison` in the same 38 × 18.5 cm slot). Matched inputs (62 channels), evaluation v2 folds, repeat 1; `results_summary.md` → "Model comparison (matched inputs, v2)".
+  - Top row: the two pre-specified models side by side (filled): EEG_LogReg (Rest + Simon) and EEGNet (Simon). Below: exploratory models (hollow): microstates Rest / Simon, EEGNet Rest, LaBraM Rest / Simon, Spectral (n = 110), Cz delta (Singh 2023).
+  - MoCA < 26: EEG_LogReg 0.520, EEGNet 0.597, LaBraM 0.586 / 0.570; all below M0 0.708. **No EEG model adds to M0** (baseline + EEG minus baseline, Δ −0.100 to +0.003; no CI above 0).
+  - PD vs. control (positive control): EEG_LogReg 0.687, EEGNet 0.806, LaBraM Simon 0.749; age + sex 0.562 on the PD-stratified folds. Added to age + sex: EEG_LogReg +0.167 [+0.052, +0.288], EEGNet +0.271 [+0.169, +0.376] (stacked, mildly optimistic), LaBraM Simon +0.238.
+  - Pre-specified head-to-head, EEGNet − EEG_LogReg: MoCA +0.078 [−0.054, +0.207], PD +0.119 [−0.005, +0.234]: not distinguishable (replaces the v1 +0.004).
+  - If asked: for PD, Simon beats Rest (microstates +0.136 [+0.015, +0.254], EEGNet +0.228 [+0.098, +0.353]); LaBraM shows no difference.
+- Takeaway line: *the models work (they detect PD, mainly from the Simon task); EEG adds nothing to demographics and diagnosis for cognition at N = 135.*
 
-Using `fig_model_comparison` plus a callout instead of the full `fig_prediction` saves ~25 cm of height. If space allows, use `fig_prediction` instead.
+Using `fig_model_comparison_v2` plus a callout instead of the full `fig_prediction` saves ~25 cm of height. `fig_prediction` still draws the v1 values; do not use it without redrawing. The full grid (Rest / Simon / Rest + Simon × model, incremental Δ panel) is `fig_model_comparison_matched` (78 × 44 cm, handout / Q&A).
 
 ### 7 Conclusion / limitations / future work / references
-- **Conclusion (3 bullets):** (1) shared 5-state templates are stable and match normative maps; (2) PD differ consistently (less E, more B) and in conflict timing (no N2 C suppression); (3) none of four EEG representations predicts cognitive impairment beyond demographics and diagnosis.
-- **Limitations:** Rest–task order not documented (time-in-session effects possible); PD on medication; MoCA < 26 is a screen; N = 135; EEGNet single 5-fold repeat.
+- **Conclusion (3 bullets):** (1) shared 5-state templates are stable and match normative maps; (2) PD differ consistently (less E, more B) and in conflict timing (no N2 C suppression); (3) none of five EEG representations, from Rest or Simon, adds to demographics and diagnosis for cognitive impairment (MoCA < 26), while the same models detect PD.
+- **Limitations:** Rest–task order not documented (time-in-session effects possible); PD on medication; MoCA < 26 is a screen; N = 135; EEGNet single 5-fold repeat, and its incremental value is stacked on its own out-of-fold outputs (mildly optimistic); EEGNet trained poorly on 4-s Rest windows; all models beyond EEG_LogReg and EEGNet Simon are exploratory.
 - **Future work:** fine-tuned foundation models; pooled cohorts; continuous MoCA.
 - **References:** dataset, microstate method, Zanesco 2020, EEGNet, LaBraM, MoCA cut-off (Minseo's list; only checked references).
 

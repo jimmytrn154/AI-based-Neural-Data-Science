@@ -190,46 +190,51 @@ def logit(p):
     return np.log(p / (1 - p))
 
 
-for t in ("moca", "diagnosis"):
-    base_cache = {}
-    for sample in ("all", "spectral_qc"):
-        sid = SAMPLE_IDS[sample]
-        folds = pd.read_csv(FEAT / FOLD_FILE[(t, sample)])
-        y = Y[t].loc[sid]
-        yv = y.to_numpy()
-        b_oof, b_fid = run_cv(sid, folds, data, y, BASE[t])
-        base_cache[sample] = (b_oof, b_fid)
-        for fl, sl in (("repeat 1", slice(0, 1)), ("20-repeat mean", slice(None))):
-            add_row(t, sample, BASE_NAME[t], "non-EEG", "baseline", fl, yv, b_oof[sl], b_fid[sl], False)
-        for model, input_, cols, pca_cols, msample, expl in LOGISTIC:
-            if msample != sample:
-                continue
-            impute = model == "Spectral"
-            oof, fid = run_cv(sid, folds, data, y, cols, pca_cols, impute)
-            assert (fid == b_fid).all()
-            inc, _ = run_cv(sid, folds, data, y, list(cols) + BASE[t], pca_cols, impute)
+def main():
+    for t in ("moca", "diagnosis"):
+        base_cache = {}
+        for sample in ("all", "spectral_qc"):
+            sid = SAMPLE_IDS[sample]
+            folds = pd.read_csv(FEAT / FOLD_FILE[(t, sample)])
+            y = Y[t].loc[sid]
+            yv = y.to_numpy()
+            b_oof, b_fid = run_cv(sid, folds, data, y, BASE[t])
+            base_cache[sample] = (b_oof, b_fid)
             for fl, sl in (("repeat 1", slice(0, 1)), ("20-repeat mean", slice(None))):
-                add_row(t, sample, model, input_, "EEG alone vs baseline", fl, yv, oof[sl], fid[sl], expl,
-                        base_oof=b_oof[sl])
-                add_row(t, sample, model, input_, "baseline + EEG vs baseline", fl, yv, inc[sl], fid[sl], expl,
-                        base_oof=b_oof[sl])
-        if sample != "all":
-            continue
-        for model, input_, fn, expl in DEEP:
-            e = pd.read_csv(EXPL / fn)
-            e = e[e.target == t].set_index("subject_id").loc[sid]
-            f1 = folds[folds.repeat == 1].set_index("subject_id").loc[sid, "fold"].to_numpy()
-            assert (e["fold"].to_numpy() == f1).all(), f"{fn}: folds differ from {FOLD_FILE[(t, sample)]}"
-            p = e["prob"].to_numpy()[None, :]
-            add_row(t, sample, model, input_, "EEG alone vs baseline", "repeat 1", yv, p, f1[None, :], expl,
-                    base_oof=b_oof[:1])
-            Xs = data[BASE[t]].copy()
-            Xs["eegnet_logit"] = logit(e["prob"].to_numpy())
-            st, _ = run_cv(sid, folds, Xs, y, BASE[t] + ["eegnet_logit"], repeats=[1])
-            add_row(t, sample, model, input_, "baseline + EEG vs baseline", "repeat 1", yv, st, f1[None, :], expl,
-                    base_oof=b_oof[:1], note="stacking on EEGNet out-of-fold logit (reuses out-of-fold outputs; "
-                                             "mildly optimistic)")
+                add_row(t, sample, BASE_NAME[t], "non-EEG", "baseline", fl, yv, b_oof[sl], b_fid[sl], False)
+            for model, input_, cols, pca_cols, msample, expl in LOGISTIC:
+                if msample != sample:
+                    continue
+                impute = model == "Spectral"
+                oof, fid = run_cv(sid, folds, data, y, cols, pca_cols, impute)
+                assert (fid == b_fid).all()
+                inc, _ = run_cv(sid, folds, data, y, list(cols) + BASE[t], pca_cols, impute)
+                for fl, sl in (("repeat 1", slice(0, 1)), ("20-repeat mean", slice(None))):
+                    add_row(t, sample, model, input_, "EEG alone vs baseline", fl, yv, oof[sl], fid[sl], expl,
+                            base_oof=b_oof[sl])
+                    add_row(t, sample, model, input_, "baseline + EEG vs baseline", fl, yv, inc[sl], fid[sl], expl,
+                            base_oof=b_oof[sl])
+            if sample != "all":
+                continue
+            for model, input_, fn, expl in DEEP:
+                e = pd.read_csv(EXPL / fn)
+                e = e[e.target == t].set_index("subject_id").loc[sid]
+                f1 = folds[folds.repeat == 1].set_index("subject_id").loc[sid, "fold"].to_numpy()
+                assert (e["fold"].to_numpy() == f1).all(), f"{fn}: folds differ from {FOLD_FILE[(t, sample)]}"
+                p = e["prob"].to_numpy()[None, :]
+                add_row(t, sample, model, input_, "EEG alone vs baseline", "repeat 1", yv, p, f1[None, :], expl,
+                        base_oof=b_oof[:1])
+                Xs = data[BASE[t]].copy()
+                Xs["eegnet_logit"] = logit(e["prob"].to_numpy())
+                st, _ = run_cv(sid, folds, Xs, y, BASE[t] + ["eegnet_logit"], repeats=[1])
+                add_row(t, sample, model, input_, "baseline + EEG vs baseline", "repeat 1", yv, st, f1[None, :], expl,
+                        base_oof=b_oof[:1], note="stacking on EEGNet out-of-fold logit (reuses out-of-fold outputs; "
+                                                 "mildly optimistic)")
 
-out = pd.DataFrame(rows)
-out.to_csv(EXPL / "model_comparison_matched.csv", index=False)
-print(f"\nwrote results/exploratory/model_comparison_matched.csv ({len(out)} rows)")
+    out = pd.DataFrame(rows)
+    out.to_csv(EXPL / "model_comparison_matched.csv", index=False)
+    print(f"\nwrote results/exploratory/model_comparison_matched.csv ({len(out)} rows)")
+
+
+if __name__ == "__main__":   # importable (scripts/mc_paired_simon_rest.py) without running
+    main()
