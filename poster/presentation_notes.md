@@ -121,7 +121,31 @@ The silhouette scores were 0.642 for K = 4 and 0.500 for K = 5. E had the lowest
 
 **Does similar shape establish the same function?** No. The scalp maps alone cannot establish identical neural sources or cognitive roles. The 2020 comparison supports spatial resemblance. The attention hypothesis comes from separate work.
 
-## Section 4 — What does state E mean clinically?
+## Section 4 — Finding 1, state E across tasks
+
+![Coverage differences across all five states for Simon, Oddball and Timing](figures/print/fig_E_across_tasks.png)
+
+### What does one participant contribute?
+
+Imagine a participant who completed eyes-open rest, Simon (respond to color), Oddball (notice unusual cues) and Interval Timing (estimate time). We use the same five scalp maps to label their EEG across conditions. For each recording, **E coverage = time assigned to E ÷ total usable time × 100**. This lets us compare recordings of different lengths.
+
+If 20 of every 100 usable seconds at rest and 22 of every 100 seconds during Simon are assigned to E, the participant contributes **22% − 20% = +2 percentage points** to the left panel. This is an illustration. We repeat the calculation separately for each task. Participants need usable data for the comparison in question, so the sample can vary by task.
+
+### How do I read the two panels?
+
+| Feature | Left panel, Task − Rest | Right panel, PD − control |
+|---|---|---|
+| Question | Does the same person spend more time in a state during the task than at rest? | During the same task, does the PD group spend more time in a state than controls? |
+| One marker | Average within-person difference across participants in both groups | Group difference in task coverage adjusted for age and sex |
+| Above zero | Higher during the task | Higher in PD |
+| Below zero | Lower during the task | Lower in PD |
+
+- **Horizontal axis** shows states A–E. Find purple E on the far right of each panel. The two vertical scales differ, so read the numbers from each axis.
+- **Circles** represent Simon (139 participants), **squares** Oddball (142) and **triangles** Timing (136). Each marker summarizes a sample. In Section 5 the small dots represent individual people.
+- **Vertical bars** show 95% confidence intervals for the estimates. The horizontal zero line means no difference.
+- **Filled markers** have q < 0.05. **Hollow markers** have q ≥ 0.05. We corrected for 10 tests per task, five states in each of two panels, using the Benjamini–Hochberg false discovery rate procedure.
+
+### What do the numbers mean?
 
 **How do I read the group differences?** The first column compares each person’s task and resting coverage. The next two compare PD with controls during the task, adjusting for age and sex. All differences are in percentage points (pp).
 
@@ -132,6 +156,18 @@ The silhouette scores were 0.642 for K = 4 and 0.500 for K = 5. E had the lowest
 | Interval Timing | +1.73 | −3.73 | +2.56 |
 
 The [E results](../results/features/p4a_generalization.csv) survived correction in all three tasks. For B, Timing showed the same direction but missed the corrected threshold (q = 0.054). Recording order is partly unknown, so describe differences between conditions.
+
+**Follow the purple Simon circle.** On the left, +1.80 pp means participants averaged 1.80 points more E during Simon than at rest (95% CI +0.66 to +2.87). On the right, −4.03 pp means the PD group averaged 4.03 points less E than controls during Simon after adjustment (95% CI −6.58 to −1.48). Both can be true.
+
+**How can E be higher during tasks but lower in PD?** Imagine controls at 20% during rest and 22% during Simon, and PD at 16% and 18%. Both groups show +2 pp during Simon, while PD remains 4 pp lower. The right panel compares 18% with 22%. It cannot tell us whether the groups differ in how much they change. Section 5 directly compares two groups’ changes.
+
+**Why is the blue Timing triangle hollow even though its bar is above zero?** The ordinary 95% interval for B is +0.08 to +5.05 pp. The raw p-value is 0.043, but the multiple-test correction gives q = 0.054. Use the fill when deciding which effects survived correction.
+
+**Why highlight E?** All three purple markers are above zero on the left and below zero on the right, and all six are filled. State B has a less consistent group result. In the [analysis code](../scripts/p4a_stats.py), the left panel uses 10,000 paired sign flips and 2,000 bootstrap resamples for the intervals. The right uses regression with age and sex and robust standard errors.
+
+**Walk through the figure aloud.**
+
+> “Start with the purple markers for state E. On the left, we compare each participant with themselves. Across all three tasks, people spent more time in E than at rest. On the right, we compare people with Parkinson’s disease and controls doing the same task. The Parkinson’s group spent about four to six percentage points less time in E across all three tasks. We also saw more B in Parkinson’s during Simon and Oddball. Timing showed the same direction, but the result fell short after correction.”
 
 ### How does the team's attention hypothesis fit the evidence?
 
